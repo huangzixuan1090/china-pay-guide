@@ -1,5 +1,12 @@
 import Link from "next/link";
 
+export const metadata = {
+  title: "Alipay & WeChat Pay for Tourists in China — China Pay Guide",
+  description:
+    "Fix Alipay payment failures, link your foreign Visa/Mastercard, and set up WeChat Pay step by step. Free interactive diagnosis tool for foreign visitors.",
+  alternates: { canonical: "https://chinapayguide.com" },
+};
+
 const scenarios = [
   {
     label: "Payment scan works but gets declined",
@@ -63,9 +70,26 @@ const quickLinks = [
   { q: "Always turn off VPN first", slug: "vpn-warning", icon: "📡" },
 ];
 
+// HowTo JSON-LD: the 4-step setup section, for Google rich results
+const howToJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  name: "How to Set Up Alipay as a Foreign Tourist in China",
+  step: steps.map((s, i) => ({
+    "@type": "HowToStep",
+    name: s.title,
+    text: s.body,
+    position: i + 1,
+  })),
+};
+
 export default function HomePage() {
   return (
     <div className="bg-[#f5f5f2]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(howToJsonLd) }}
+      />
 
       {/* ── Hero ── */}
       <section

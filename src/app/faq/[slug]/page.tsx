@@ -37,6 +37,10 @@ export default async function FaqDetailPage({ params }: { params: Promise<{ slug
     .filter(Boolean);
 
   // JSON-LD: FAQPage schema — makes Google show rich results
+  const answerText = item.steps && item.steps.length > 0
+    ? `${item.shortAnswer} ${item.steps.map((s, i) => `${i + 1}. ${s}`).join(" ")}`
+    : item.shortAnswer;
+
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -46,7 +50,7 @@ export default async function FaqDetailPage({ params }: { params: Promise<{ slug
         name: item.question,
         acceptedAnswer: {
           "@type": "Answer",
-          text: [item.shortAnswer, ...(item.steps ?? [])].join(" "),
+          text: answerText,
         },
       },
     ],

@@ -15,7 +15,7 @@ export default function ErrorsPage() {
       <Link href="/" className="text-sm text-gray-400 hover:text-gray-600 mb-4 inline-flex items-center gap-1">
         ← Home
       </Link>
-      <h1 className="text-2xl font-bold text-gray-900 mb-2">Error message lookup</h1>
+      <h1 className="text-2xl font-bold text-gray-900 mb-2">Error &amp; Decline Message Lookup</h1>
       <p className="text-gray-500 text-sm mb-8">
         See a message on Alipay or WeChat Pay? Find it below for the cause and fix. Verified October 2026.
       </p>

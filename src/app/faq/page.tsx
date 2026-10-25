@@ -2,14 +2,31 @@ import Link from "next/link";
 import { faqItems, FAQ_CATEGORIES } from "@/data/faq";
 
 export const metadata = {
-  title: "FAQ",
+  title: "Alipay & WeChat Pay FAQ for Foreign Visitors — China Pay Guide",
   description: "Browse all Alipay and WeChat Pay questions for foreign visitors in China.",
   alternates: { canonical: "https://chinapayguide.com/faq" },
+};
+
+const faqPageJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqItems.map((item) => ({
+    "@type": "Question",
+    name: item.question,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: item.shortAnswer,
+    },
+  })),
 };
 
 export default function FaqPage() {
   return (
     <div className="max-w-3xl mx-auto px-4 py-10">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqPageJsonLd) }}
+      />
       <h1 className="text-2xl font-bold text-gray-900 mb-2">Frequently Asked Questions</h1>
       <p className="text-gray-500 text-sm mb-10">All {faqItems.length} questions, organized by topic.</p>
 

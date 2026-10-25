@@ -107,6 +107,12 @@ export default function DiagnoseTool({ path }: { path: string[] }) {
               Diagnose another issue
             </Link>
             <Link
+              href={`/diagnose/${currentId.replace(/^result_/, "").replace(/_/g, "-")}`}
+              className="text-sm border border-gray-200 hover:border-gray-300 text-gray-600 px-4 py-2 rounded-lg transition-colors"
+            >
+              🔗 Bookmark this fix
+            </Link>
+            <Link
               href="/errors"
               className="text-sm border border-gray-200 hover:border-gray-300 text-gray-600 px-4 py-2 rounded-lg transition-colors"
             >
