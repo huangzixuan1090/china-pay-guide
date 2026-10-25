@@ -1,0 +1,106 @@
+import Link from "next/link";
+
+export const metadata = {
+  title: "Fees & Limits — China Pay Guide",
+  description: "Clear breakdown of Alipay and WeChat Pay fees and limits for foreign tourist cards.",
+};
+
+export default function FeesPage() {
+  return (
+    <div className="max-w-2xl mx-auto px-4 py-10">
+      <Link href="/" className="text-sm text-gray-400 hover:text-gray-600 mb-4 inline-flex items-center gap-1">
+        ← Home
+      </Link>
+      <h1 className="text-2xl font-bold text-gray-900 mb-2">Fees &amp; Limits</h1>
+      <p className="text-gray-500 text-sm mb-8">
+        For foreign cards in tourist mode. Last verified October 2026.
+      </p>
+
+      {/* Fee table */}
+      <div className="bg-white border border-gray-200 rounded-xl overflow-hidden mb-6">
+        <div className="px-5 py-3 bg-gray-50 border-b border-gray-200">
+          <h2 className="text-xs font-semibold text-gray-600 uppercase tracking-wide">Service fees</h2>
+        </div>
+        <table className="w-full text-sm">
+          <tbody className="divide-y divide-gray-100">
+            <tr>
+              <td className="px-5 py-3 text-gray-700">Transactions under ¥200</td>
+              <td className="px-5 py-3 text-right font-medium text-green-700">Free</td>
+            </tr>
+            <tr>
+              <td className="px-5 py-3 text-gray-700">Transactions over ¥200</td>
+              <td className="px-5 py-3 text-right font-medium text-gray-900">~3% of total</td>
+            </tr>
+            <tr>
+              <td className="px-5 py-3 text-gray-700">P2P transfers to individuals</td>
+              <td className="px-5 py-3 text-right font-medium text-red-600">Not available</td>
+            </tr>
+            <tr>
+              <td className="px-5 py-3 text-gray-700">Red packets (hongbao)</td>
+              <td className="px-5 py-3 text-right font-medium text-red-600">Not available</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      {/* Limits table */}
+      <div className="bg-white border border-gray-200 rounded-xl overflow-hidden mb-6">
+        <div className="px-5 py-3 bg-gray-50 border-b border-gray-200">
+          <h2 className="text-xs font-semibold text-gray-600 uppercase tracking-wide">Transaction limits</h2>
+        </div>
+        <table className="w-full text-sm">
+          <tbody className="divide-y divide-gray-100">
+            <tr>
+              <td className="px-5 py-3 text-gray-700">Single transaction max</td>
+              <td className="px-5 py-3 text-right font-medium text-gray-900">¥5,000 (~$700 USD)</td>
+            </tr>
+            <tr>
+              <td className="px-5 py-3 text-gray-700">Daily limit</td>
+              <td className="px-5 py-3 text-right font-medium text-gray-900">¥5,000</td>
+            </tr>
+            <tr>
+              <td className="px-5 py-3 text-gray-700">Monthly limit</td>
+              <td className="px-5 py-3 text-right font-medium text-gray-900">¥20,000</td>
+            </tr>
+            <tr>
+              <td className="px-5 py-3 text-gray-700">Annual top-up limit</td>
+              <td className="px-5 py-3 text-right font-medium text-gray-900">¥50,000</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      {/* Merchant vs personal */}
+      <div className="bg-white border border-gray-200 rounded-xl overflow-hidden mb-6">
+        <div className="px-5 py-3 bg-gray-50 border-b border-gray-200">
+          <h2 className="text-xs font-semibold text-gray-600 uppercase tracking-wide">Merchant QR vs Personal QR</h2>
+        </div>
+        <table className="w-full text-sm">
+          <thead>
+            <tr className="border-b border-gray-100">
+              <th className="px-5 py-3 text-left text-xs text-gray-500 font-medium"></th>
+              <th className="px-5 py-3 text-center text-xs text-gray-500 font-medium">Merchant QR</th>
+              <th className="px-5 py-3 text-center text-xs text-gray-500 font-medium">Personal QR</th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-gray-100">
+            <tr>
+              <td className="px-5 py-3 text-gray-700">Foreign card (tourist mode)</td>
+              <td className="px-5 py-3 text-center text-green-700">✓ Works</td>
+              <td className="px-5 py-3 text-center text-red-600">✗ Usually fails</td>
+            </tr>
+            <tr>
+              <td className="px-5 py-3 text-gray-700">Available at</td>
+              <td className="px-5 py-3 text-center text-gray-600 text-xs">Shops, restaurants, transit</td>
+              <td className="px-5 py-3 text-center text-gray-600 text-xs">Individual people</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div className="bg-amber-50 border border-amber-200 rounded-xl px-5 py-4 text-sm text-amber-900">
+        <strong>Note:</strong> Fee policies can change. The free-under-¥200 rule has been in place since late 2023. Always check the Alipay or WeChat app's own fee disclosure for current terms.
+      </div>
+    </div>
+  );
+}

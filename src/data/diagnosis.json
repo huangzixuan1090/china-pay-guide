@@ -1,0 +1,336 @@
+{
+  "start": {
+    "id": "start",
+    "question": "What's your situation right now?",
+    "options": [
+      { "label": "I haven't arrived in China yet (setting up before I fly)", "next": "app_choice_setup" },
+      { "label": "I'm in China and payment isn't working", "next": "app_choice_failed" },
+      { "label": "My account got restricted or locked", "next": "restriction_type" }
+    ]
+  },
+
+  "app_choice_setup": {
+    "id": "app_choice_setup",
+    "question": "Which app are you trying to set up?",
+    "options": [
+      { "label": "Alipay", "next": "setup_step_alipay" },
+      { "label": "WeChat Pay", "next": "setup_step_wechat" },
+      { "label": "Not sure which to use", "next": "app_recommendation" }
+    ]
+  },
+
+  "app_recommendation": {
+    "id": "app_recommendation",
+    "question": "For first-time visitors, we recommend starting with Alipay. Want to set it up?",
+    "options": [
+      { "label": "Yes, set up Alipay", "next": "setup_step_alipay" },
+      { "label": "Set up WeChat Pay instead", "next": "setup_step_wechat" }
+    ]
+  },
+
+  "app_choice_failed": {
+    "id": "app_choice_failed",
+    "question": "Which app is failing?",
+    "options": [
+      { "label": "Alipay", "next": "failed_step_alipay" },
+      { "label": "WeChat Pay", "next": "failed_step_wechat" },
+      { "label": "Both / I haven't set up either", "next": "setup_step_alipay" }
+    ]
+  },
+
+  "setup_step_alipay": {
+    "id": "setup_step_alipay",
+    "question": "Where are you stuck in the Alipay setup?",
+    "options": [
+      { "label": "Can't download the app", "next": "result_download" },
+      { "label": "Can't register an account", "next": "result_register" },
+      { "label": "Passport verification failed", "next": "result_passport_verify" },
+      { "label": "Can't link my foreign bank card", "next": "result_link_card" },
+      { "label": "Everything's set up, want to test", "next": "result_test" }
+    ]
+  },
+
+  "setup_step_wechat": {
+    "id": "setup_step_wechat",
+    "question": "Where are you stuck in the WeChat Pay setup?",
+    "options": [
+      { "label": "Can't download the app", "next": "result_download" },
+      { "label": "Can't register / WeChat requires a Chinese contact", "next": "result_wechat_register" },
+      { "label": "Passport verification failed", "next": "result_passport_verify" },
+      { "label": "Can't link my foreign bank card", "next": "result_link_card" },
+      { "label": "Everything's set up, want to test", "next": "result_test" }
+    ]
+  },
+
+  "failed_step_alipay": {
+    "id": "failed_step_alipay",
+    "question": "What exactly happens when Alipay fails?",
+    "options": [
+      { "label": "Can't open the QR scanner / app crashes", "next": "result_app_issue" },
+      { "label": "Scan works but payment gets declined", "next": "result_payment_declined" },
+      { "label": "Merchant can't scan me (I show my QR)", "next": "result_merchant_scan" },
+      { "label": "Asked to re-verify my identity", "next": "restriction_type" },
+      { "label": "Says my account is restricted", "next": "restriction_type" }
+    ]
+  },
+
+  "failed_step_wechat": {
+    "id": "failed_step_wechat",
+    "question": "What exactly happens when WeChat Pay fails?",
+    "options": [
+      { "label": "Can't open WeChat Pay / it's not available", "next": "result_wechat_pay_missing" },
+      { "label": "Scan works but payment gets declined", "next": "result_payment_declined" },
+      { "label": "Asked to re-verify my identity", "next": "restriction_type" },
+      { "label": "Says my account is restricted", "next": "restriction_type" }
+    ]
+  },
+
+  "restriction_type": {
+    "id": "restriction_type",
+    "question": "What kind of restriction is it?",
+    "options": [
+      { "label": "Suddenly can't pay, no clear reason", "next": "result_restricted_sudden" },
+      { "label": "Asked to re-verify identity / upload passport again", "next": "result_restricted_verify" },
+      { "label": "Says I need a Chinese bank card", "next": "result_restricted_china_card" }
+    ]
+  },
+
+  "result_download": {
+    "id": "result_download",
+    "isResult": true,
+    "title": "Can't download the app",
+    "cause": "Both Alipay and WeChat are available worldwide, but the Chinese mainland versions (needed for local merchant payments) sometimes don't show up on foreign app stores, or the international version lacks mainland payment features.",
+    "steps": [
+      "On iOS: change your App Store region to Mainland China temporarily, or search 'Alipay' / 'WeChat' directly — the mainland versions usually appear.",
+      "On Android: download the APK directly from Alipay (alipay.com) or WeChat (weixin.qq.com) official sites instead of Google Play.",
+      "Make sure you get the mainland version, not 'AlipayHK' or 'WeChat OUT' — those don't work with most Chinese merchants.",
+      "Reopen the app after install. If it prompts for region, select Mainland China."
+    ],
+    "alternatives": [
+      "If you can't download at all, bring enough cash (RMB) for your first 2-3 days and set up once a local helps you.",
+      "Ask your hotel front desk — many will help you download and set up on arrival."
+    ]
+  },
+
+  "result_register": {
+    "id": "result_register",
+    "isResult": true,
+    "title": "Can't register an account",
+    "cause": "Alipay registration usually requires a phone number. Foreign numbers work, but SMS delivery can be unreliable, and some users hit a 'region not supported' wall during initial signup.",
+    "steps": [
+      "Use your home country phone number with the correct country code — Alipay accepts most international numbers.",
+      "If SMS doesn't arrive, wait 60 seconds and tap 'resend'. After 3 failed attempts, switch networks (turn off VPN, try mobile data instead of Wi-Fi, or vice versa).",
+      "Make sure you're using the mainland Alipay app (blue icon), not AlipayHK.",
+      "If it still fails, try registering with an email address instead of a phone number — some regions allow this.",
+      "As a last resort, borrow a phone from a friend who already has Alipay and register on their device, then log in on yours."
+    ],
+    "alternatives": [
+      "WeChat Pay is the natural backup — set it up instead if Alipay registration keeps failing.",
+      "Cash for the first day or two while you sort this out."
+    ]
+  },
+
+  "result_wechat_register": {
+    "id": "result_wechat_register",
+    "isResult": true,
+    "title": "WeChat registration / requires a Chinese contact",
+    "cause": "WeChat increasingly requires an existing WeChat user to 'verify' or 'sponsor' a new account registration, especially for non-Chinese numbers. This is a friction point many foreigners hit.",
+    "steps": [
+      "If WeChat asks you to invite a friend to verify, ask any WeChat user (a Chinese friend, hotel staff, or someone in a travel group) to scan your verification QR code within 1 hour.",
+      "The helper must have WeChat Pay enabled and an account older than 6 months.",
+      "If you have no contact in China, register with your home number first — sometimes verification is skipped, sometimes it's mandatory. It varies.",
+      "Once registered, set up WeChat Pay separately: Me → Services → Wallet → add a bank card.",
+      "Don't repeat failed registration attempts more than 3-4 times — WeChat may temporarily block the number for 24 hours."
+    ],
+    "alternatives": [
+      "Alipay is generally easier for foreigners to register without a sponsor — start there instead.",
+      "If you're already in China and stuck, your hotel front desk can usually act as your verification contact."
+    ]
+  },
+
+  "result_passport_verify": {
+    "id": "result_passport_verify",
+    "isResult": true,
+    "title": "Passport verification failed",
+    "cause": "The most common failure is a photo of the passport that doesn't meet the app's requirements — glare, blurry text, cropped edges, or wrong page. Alipay and WeChat both use OCR that's strict about legibility.",
+    "steps": [
+      "Photograph the passport photo page (the one with your face and details), not a random page.",
+      "Lay the passport flat on a dark, non-reflective surface. Avoid holding it up — reflections on the laminate cause glare that fails OCR.",
+      "Take the photo in bright, even light — daylight or a well-lit room. No direct sunlight on the page.",
+      "Make sure all four corners of the page are visible in the frame and the text is sharp.",
+      "If it keeps failing, try a different light angle to eliminate glare, or have someone else take the photo.",
+      "Match the name exactly as written on the passport — middle names matter. Alipay compares this against the card you'll link."
+    ],
+    "alternatives": [
+      "If verification fails repeatedly over a day, wait 24 hours and try again — sometimes it's a temporary server-side issue.",
+      "Use the other app as backup while you sort this one out."
+    ]
+  },
+
+  "result_link_card": {
+    "id": "result_link_card",
+    "isResult": true,
+    "title": "Can't link your foreign bank card",
+    "cause": "Alipay and WeChat Pay support Visa and Mastercard for tourists, but card acceptance depends on your issuing bank's country and whether 3D Secure (Verified by Visa / Mastercard ID Check) is enabled. American Express and some prepaid/travel cards are often rejected.",
+    "steps": [
+      "Confirm your card is Visa or Mastercard. Amex, JCB, Discover, and most prepaid travel cards (like Travelex) frequently fail.",
+      "Enable 3D Secure on your card through your bank's app or website before retrying — this is the #1 hidden cause of rejection.",
+      "Make sure international/online transactions are allowed on the card. Some banks block them by default.",
+      "Enter your card details exactly as printed, including the middle name if it's on the card.",
+      "Use a card from a major bank (Chase, HSBC, Barclays, etc.) if you have one — smaller credit unions and online-only banks have higher failure rates.",
+      "Try a different Visa/Mastercard if the first one is rejected — the issue is often card-specific, not account-specific."
+    ],
+    "alternatives": [
+      "Link a Wise or Revolut Visa card — these work reliably for Alipay/WeChat tourist mode.",
+      "If all cards fail, switch to cash for now and try linking again over Wi-Fi later."
+    ]
+  },
+
+  "result_test": {
+    "id": "result_test",
+    "isResult": true,
+    "title": "Ready to test your setup",
+    "cause": "Testing before you depend on it is smart. A small real transaction confirms your card is linked correctly and verification passed end-to-end.",
+    "steps": [
+      "Find a merchant that accepts Alipay or WeChat Pay — a convenience store (FamilyMart, 7-Eleven), bakery, or coffee chain like Luckin or Starbucks.",
+      "Make a small purchase (a drink or snack, under ¥10-20) and pay with your chosen app.",
+      "Scan the merchant's QR code (Alipay: 'Scan', WeChat: '+' → 'Scan'). Don't let them scan you unless it's a personal collection code.",
+      "If the payment goes through, your setup is complete. Keep a screenshot of the success screen for reference.",
+      "If it fails, run the 'Payment not working' diagnosis from the start — you're now in Path 2."
+    ],
+    "alternatives": [
+      "Always carry ¥200-500 cash as backup for the first few days even after a successful test.",
+      "Save a screenshot of your payment QR in case your phone has no signal later."
+    ]
+  },
+
+  "result_app_issue": {
+    "id": "result_app_issue",
+    "isResult": true,
+    "title": "App won't open or crashes",
+    "cause": "Most commonly a network or VPN issue. Alipay and WeChat both struggle to reach servers reliably through VPNs, and some VPN configs block the apps entirely. Outdated app versions also cause crashes.",
+    "steps": [
+      "Turn off your VPN completely and retry. Alipay/WeChat work fine on Chinese networks without a VPN — the Great Firewall doesn't block payment apps.",
+      "Update the app to the latest version from the App Store / official site.",
+      "Force-close the app and reopen it.",
+      "Check your connection — switch between Wi-Fi and mobile data.",
+      "If the app refuses to open at all, uninstall and reinstall, then log back in.",
+      "Restart your phone if nothing else works."
+    ],
+    "alternatives": [
+      "If the app won't cooperate, pay cash for this transaction and try again later.",
+      "Ask the merchant if they also accept the other app — many accept both."
+    ]
+  },
+
+  "result_payment_declined": {
+    "id": "result_payment_declined",
+    "isResult": true,
+    "title": "Scan works but payment gets declined",
+    "cause": "This usually points to the linked card, not the app. Common causes: 3D Secure not enabled, the issuing bank blocked the cross-border transaction, the card hit a foreign-spend limit, or the merchant's code triggered a higher-fee tier your card rejected.",
+    "steps": [
+      "Check the error message — 'payment declined by bank' means your bank rejected it (call them or check the app); 'insufficient funds' is self-explanatory; 'verification needed' means re-link the card.",
+      "Call your bank's fraud line if you're traveling — many decline first foreign transactions as a fraud safeguard and lift it immediately on request.",
+      "Try a different linked card if you have one, or link a backup card now.",
+      "For amounts over ¥200, a ~3% fee applies — your bank may decline if it treats this as a cash advance. Confirm the transaction type with your bank.",
+      "Retry with the VPN fully off — bank anti-fraud systems sometimes flag VPN-assisted transactions.",
+      "If it still fails, unlink and re-link the card, making sure 3D Secure is enabled."
+    ],
+    "alternatives": [
+      "Pay cash for this transaction and sort out the card issue later.",
+      "Ask a companion with a working setup to pay, and reimburse them."
+    ]
+  },
+
+  "result_merchant_scan": {
+    "id": "result_merchant_scan",
+    "isResult": true,
+    "title": "Merchant can't scan your QR",
+    "cause": "You're probably showing a personal collection QR (for receiving money) instead of a payment QR. On Alipay, 'Receive' generates a code that lets others pay you — it does NOT let you pay a merchant. To pay, you must scan the merchant's code.",
+    "steps": [
+      "To pay a merchant, you scan THEM — open Alipay → tap 'Scan' at the top → point at the merchant's QR code.",
+      "In WeChat, tap the '+' top-right → 'Scan' → point at the merchant's code.",
+      "Only show your own QR when a person is transferring money TO you (friends, reimbursements). Merchagers never scan customers in normal retail.",
+      "If the merchant insists you show your code (rare, usually at small stalls), they may be using a personal code — tap 'Show Payment QR' in Alipay, not 'Receive Money'.",
+      "Confirm the amount on your screen before entering your payment PIN."
+    ],
+    "alternatives": [
+      "Cash always works at small stalls and night markets."
+    ]
+  },
+
+  "result_wechat_pay_missing": {
+    "id": "result_wechat_pay_missing",
+    "isResult": true,
+    "title": "WeChat Pay not showing / unavailable",
+    "cause": "WeChat Pay is a feature inside WeChat, not a standalone app. It only appears once you've set it up: link a bank card in WeChat → the 'Pay' option unlocks. If you registered but never added a card, 'Services' → 'Wallet' won't show payment options.",
+    "steps": [
+      "Open WeChat → Me → Services → Wallet → Bank Cards → add your foreign Visa/Mastercard.",
+      "Complete the card binding (this is the same passport-verification + 3D Secure flow as Alipay — see the card-linking guide if it fails).",
+      "Once a card is linked, 'Pay' appears under the '+' menu and in 'Services'.",
+      "If Wallet doesn't appear at all, your WeChat region may be set wrong — log out, change region to the country matching your phone number, and re-add the card.",
+      "Update WeChat to the latest version if Wallet is still missing."
+    ],
+    "alternatives": [
+      "Use Alipay as your primary — it's more straightforward for tourists.",
+      "Cash until WeChat Pay is unlocked."
+    ]
+  },
+
+  "result_restricted_sudden": {
+    "id": "result_restricted_sudden",
+    "isResult": true,
+    "title": "Account suddenly restricted",
+    "cause": "Alipay and WeChat both restrict foreign accounts that show unusual activity: rapid repeated failed payments, login from a new device/location, transactions flagged by anti-fraud, or simply being a new tourist account that made too many payments in a short window. Restriction is usually temporary and reversible.",
+    "steps": [
+      "STOP retrying payments immediately — repeated failed attempts extend the restriction.",
+      "Open the app and look for a banner or notification explaining the restriction. It usually says 'verify identity' or 'wait 24 hours'.",
+      "If it asks for identity re-verification, upload your passport photo again (follow the passport-verification guide — clean photo, no glare).",
+      "If it says 'try again later', wait the full time shown (often 24 hours) without attempting any payment.",
+      "Don't switch cards repeatedly or unlink/relink during a restriction — this looks like fraud and deepens it.",
+      "If 24 hours pass with no change, contact Alipay/WeChat support via the in-app help center, or message them on Twitter/X (AlipayGlobal / WeChatPay) — they respond to tourist account issues."
+    ],
+    "alternatives": [
+      "Use the other app as your primary while one is restricted — set it up now if you haven't.",
+      "Cash for all transactions during the restriction window.",
+      "Ask hotel staff to help you pay larger amounts (hotels, tickets) with their own account, and reimburse them."
+    ]
+  },
+
+  "result_restricted_verify": {
+    "id": "result_restricted_verify",
+    "isResult": true,
+    "title": "Asked to re-verify identity",
+    "cause": "This is the most common restriction type for tourists. The app wants a fresh passport upload to confirm you're the account holder, often triggered after a few days of use or a flagged transaction. It's not a ban — just a security check.",
+    "steps": [
+      "Follow the in-app prompt to re-upload your passport photo page.",
+      "Use the same photo technique as initial verification: flat on a dark surface, even light, no glare, all corners visible, sharp text.",
+      "Make sure the name matches your account and linked card exactly.",
+      "If verification keeps failing, the most common cause is glare on the passport laminate — change the light angle or take it in daylight near a window (not in direct sun).",
+      "Submit and wait — verification usually completes in minutes but can take a few hours.",
+      "Do not make payments until verification confirms."
+    ],
+    "alternatives": [
+      "Switch to your backup app while verification processes.",
+      "Cash for immediate needs."
+    ]
+  },
+
+  "result_restricted_china_card": {
+    "id": "result_restricted_china_card",
+    "isResult": true,
+    "title": "Told you need a Chinese bank card",
+    "cause": "Some merchants and transaction types only accept Chinese bank cards — notably P2P transfers to individuals, red packets (hongbao), and a few personal QR-code payments. Tourist-mode foreign cards simply can't do these. This isn't an account problem; it's a feature limitation of foreign-card tourist mode.",
+    "steps": [
+      "Accept that foreign-card tourist mode can't do P2P transfers or red packets — these require a Chinese bank account.",
+      "For paying a person (not a merchant): ask them to use a merchant code instead, or pay them cash.",
+      "For red packets: skip them — they're a social feature, not a payment necessity.",
+      "For everything else (retail, food, transport, hotels), your foreign card works fine — keep using it.",
+      "If you genuinely need a Chinese bank account, ICBC and Bank of China allow foreigners to open accounts with a passport, but it takes a few hours at a branch and isn't worth it for a short trip."
+    ],
+    "alternatives": [
+      "Cash for person-to-person payments.",
+      "Hotel front desk can often make a transfer on your behalf for a fee."
+    ]
+  }
+}
