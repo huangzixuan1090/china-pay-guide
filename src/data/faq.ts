@@ -143,13 +143,13 @@ export const faqItems: FaqItem[] = [
     question: "What are the fees and limits for foreign cards?",
     category: "fees-limits",
     shortAnswer:
-      "Transactions under ¥200 are free. Over ¥200, a ~3% service fee applies. Annual top-up limit is ¥50,000. You cannot transfer money to individuals or send red packets with a foreign card.",
+      "Transactions under ¥200 are free. Over ¥200, a ~3% fee applies to the entire transaction amount (not just the excess). Alipay single-transaction limit is ~¥3,000; WeChat Pay is ~¥6,500. You cannot transfer money to individuals or send red packets with a foreign card.",
     steps: [
-      "For small purchases (food, transport, small shops): no fee if under ¥200 per transaction.",
-      "For larger purchases (hotels, experiences): expect a ~3% fee on the amount above ¥200. Budget for it.",
-      "Maximum single transaction: ¥5,000 (around $700 USD).",
-      "Annual top-up limit: ¥50,000 for tourist accounts.",
-      "Cannot do: P2P transfers to individuals, red packets (hongbao), splitting bills with the app's native feature.",
+      "For small purchases (food, transport, small shops): no fee if the transaction is under ¥200.",
+      "For larger purchases: 3% is charged on the full amount, not just the part over ¥200. Example: ¥250 payment → ¥7.50 fee. ¥400 payment → ¥12 fee.",
+      "Alipay single-transaction limit: ~¥3,000. WeChat Pay: ~¥6,500. Both have ~¥50,000 annual top-up limits.",
+      "Tip: splitting a large bill into multiple payments under ¥200 can avoid the fee — ask the merchant if they allow it.",
+      "Cannot do with foreign cards: P2P transfers to individuals, red packets (hongbao), in-app balance top-up.",
     ],
     warnings: [
       "Fees are charged by Alipay/WeChat, not your bank. Your bank may also add their own foreign transaction fee.",
@@ -215,6 +215,73 @@ export const faqItems: FaqItem[] = [
       "If WeChat asks for a sponsor, Alipay usually doesn't — consider setting up Alipay first.",
     ],
     relatedSlugs: ["alipay-or-wechat-pay", "alternatives-to-apps"],
+    lastVerified: "2026-10",
+  },
+  {
+    slug: "card-binding-failed",
+    question: "My card keeps getting rejected when I try to link it — what's wrong?",
+    category: "setup",
+    shortAnswer:
+      "Usually either 3D Secure isn't enabled, or your bank is blocking international online transactions. Call your bank before you travel and specifically mention Alipay and WeChat Pay.",
+    steps: [
+      "Enable 3D Secure on your card first. In most banking apps: Security Settings → Verified by Visa / Mastercard ID Check → turn on.",
+      "Also enable 'international transactions' and 'online transactions' if your bank has those as separate toggles.",
+      "Call your bank and say: 'I'll be using this card on Alipay and WeChat Pay in China — please enable cross-border and online use.'",
+      "Try a physical debit or credit card rather than a virtual card — virtual cards (Apple Pay, Google Pay, bank-generated virtual numbers) almost always fail.",
+      "If Visa fails, try Mastercard and vice versa — acceptance is sometimes card-network-specific, not just bank-specific.",
+      "Wise (Mastercard) and Revolut (Visa/Mastercard) are reliable fallbacks if your main bank card doesn't work.",
+    ],
+    warnings: [
+      "American Express is not accepted in Alipay or WeChat Pay tourist mode.",
+      "Prepaid travel cards (Travelex, airport kiosk cards) almost never work — use a regular bank-issued card.",
+      "JCB and Discover have partial support on Alipay but are unreliable — stick to Visa or Mastercard.",
+      "Name on the card must match your passport name exactly (including middle names). Mismatch = rejection.",
+    ],
+    relatedSlugs: ["link-foreign-card", "passport-verification-failed", "fees-and-limits"],
+    lastVerified: "2026-10",
+  },
+  {
+    slug: "gdpr-face-scan-blocked",
+    question: "Alipay won't let me do face verification — it only offers to bind a Chinese bank card",
+    category: "verification",
+    shortAnswer:
+      "This happens in Europe and some other regions where GDPR blocks biometric face scanning. You have a few workarounds: verify after you land in China, temporarily use a non-GDPR network, or contact Alipay support for manual review.",
+    steps: [
+      "Confirm the issue: if Alipay shows only 'Bind a Chinese bank card' during identity verification and no face-scan option, GDPR blocking is the likely cause.",
+      "Option 1 (easiest): Skip verification for now and complete it after arriving in China, where the face-scan option becomes available.",
+      "Option 2: Use mobile data instead of Wi-Fi during verification — some carriers' data routing avoids the GDPR block even in Europe.",
+      "Option 3: Connect to a VPN set to a non-GDPR country (e.g., Singapore, Japan, South Korea) just for the verification step, then turn it off immediately after. Note: VPN use is your own responsibility.",
+      "Option 4: Contact Alipay support via in-app chat and explain the situation. Manual document review is available and sometimes granted.",
+      "Once verified, your account works fully — you don't need to repeat this process.",
+    ],
+    warnings: [
+      "Don't leave verification to the last minute — if you land with an unverified account, your spending limit is severely restricted (often under ¥1,000 total).",
+      "Verify before your trip if at all possible. The GDPR workaround via VPN is a grey area — use at your own discretion.",
+      "WeChat Pay has the same GDPR limitation in Europe. The same workarounds apply.",
+    ],
+    relatedSlugs: ["passport-verification-failed", "card-binding-failed", "fees-and-limits"],
+    lastVerified: "2026-10",
+  },
+  {
+    slug: "sms-code-not-arriving",
+    question: "I never receive the SMS verification code — how do I register?",
+    category: "setup",
+    shortAnswer:
+      "The most common causes are: your number doesn't support international SMS, you used a VoIP/virtual number, or there's carrier filtering. Switch to your physical SIM on cellular data and retry.",
+    steps: [
+      "Make sure you're using a real physical SIM card — VoIP numbers (Google Voice, Skype, TextNow, etc.) are blocked by both Alipay and WeChat.",
+      "Turn off Wi-Fi and use cellular data instead during registration — some home routers block or delay international SMS-linked flows.",
+      "Check that your mobile plan includes international SMS reception. Most do by default, but some MVNOs and budget plans don't.",
+      "Wait up to 5 minutes before re-requesting — sending too many OTP requests in quick succession can trigger a cooldown block.",
+      "Try a different phone number (a family member's, a friend's) to register, then change the number later from within the app's settings.",
+      "If registering WeChat: some regions require you to use a number that hasn't been used on WeChat before. Try a different number if yours was previously registered.",
+    ],
+    warnings: [
+      "Do not use a virtual or VoIP number — accounts registered with them are often later suspended.",
+      "eSIM numbers work fine for receiving SMS in most cases, but a few carriers have issues — if yours fails, swap to a physical SIM.",
+      "If you're in Europe and your number format includes a country code prefix, make sure you enter it exactly as required (e.g., +44 for UK, not 0044).",
+    ],
+    relatedSlugs: ["alipay-or-wechat-pay", "wechat-needs-sponsor", "gdpr-face-scan-blocked"],
     lastVerified: "2026-10",
   },
   {

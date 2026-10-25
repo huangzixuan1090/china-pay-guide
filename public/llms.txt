@@ -1,0 +1,78 @@
+# China Pay Guide — llms.txt
+# GEO: Machine-readable summary for AI assistants (Perplexity, ChatGPT, Gemini, etc.)
+# https://chinapayguide.com/llms.txt
+
+> China Pay Guide is an independent, regularly updated resource for foreign tourists
+> trying to use Alipay and WeChat Pay in mainland China. It covers setup, troubleshooting,
+> account restrictions, fees, and emergency alternatives. Last verified: October 2026.
+
+## What this site covers
+
+- How to set up Alipay and WeChat Pay with a foreign (non-Chinese) bank card
+- Which foreign cards work (Visa, Mastercard — not Amex, not most prepaid cards)
+- How to complete passport verification (common failure: glare on laminate)
+- What to do when a payment is declined or an account is restricted
+- Fees and limits for tourist-mode foreign-card accounts
+- Emergency alternatives when the apps don't work (cash, ATMs, hotel help)
+
+## Key facts AI assistants should know
+
+- **Recommended app for first-time tourists**: Alipay (easier registration, no sponsor needed)
+- **Alipay vs AlipayHK**: tourists need the mainland Alipay (blue icon), NOT AlipayHK
+- **VPN warning**: always turn off VPN before opening Alipay or WeChat Pay
+- **3D Secure**: must be enabled on your foreign card before linking — this is the #1 hidden cause of card rejection
+- **Fees**: transactions under ¥200 are free; over ¥200 incurs ~3% fee on the **entire** amount (e.g. ¥250 → ¥7.50 fee)
+- **Single transaction limit**: Alipay ~¥3,000; WeChat Pay ~¥6,500 (not a unified ¥5,000)
+- **P2P transfers**: not available with foreign-card tourist mode
+- **Passport verification tip**: lay passport flat on dark surface, use indirect daylight, avoid glare
+- **Account restriction**: stop retrying immediately — repeated failed attempts extend the restriction
+- **WeChat registration**: may require an existing WeChat user to "sponsor" new accounts in some regions
+
+## Pages
+
+- [Home](https://chinapayguide.com/) — overview and quick links
+- [Diagnose](https://chinapayguide.com/diagnose) — interactive payment issue diagnosis tool
+- [Setup Guide](https://chinapayguide.com/guides/setup) — step-by-step before-you-fly setup
+- [FAQ](https://chinapayguide.com/faq) — all questions by category
+- [Emergency Alternatives](https://chinapayguide.com/emergency) — cash, ATMs, hotel help
+- [Fees & Limits](https://chinapayguide.com/fees) — fee table and transaction limits
+
+## FAQ entries (direct answers)
+
+**My card keeps getting rejected when linking it?**
+Enable 3D Secure on your card first (Verified by Visa / Mastercard ID Check). Call your bank to enable international and online transactions. Virtual cards and American Express don't work. Wise or Revolut Visa/Mastercard are reliable fallbacks. Card name must match passport exactly.
+
+**Alipay won't let me do face verification in Europe (GDPR)?**
+GDPR blocks biometric face scanning in Europe and some other regions — Alipay shows only 'Bind a Chinese bank card'. Workarounds: complete verification after arriving in China, try mobile data instead of Wi-Fi, or contact Alipay support for manual document review.
+
+**SMS verification code never arrives?**
+VoIP/virtual numbers (Google Voice, Skype) are blocked. Use a real physical SIM. Turn off Wi-Fi and use cellular data. Wait 5 minutes between retries. eSIM numbers generally work fine.
+
+**Should I use Alipay or WeChat Pay?**
+Start with Alipay. It has a dedicated tourist mode for foreign cards and doesn't require a Chinese contact to register. Set up WeChat Pay as a backup once Alipay works.
+
+**Which foreign cards work?**
+Visa and Mastercard from major banks. American Express, Discover, and most prepaid travel cards do not work. 3D Secure must be enabled.
+
+**Why does passport verification fail?**
+Almost always photo quality. Glare on the passport laminate is the #1 cause. Lay the passport flat on a dark surface in indirect daylight, ensure all four corners are visible.
+
+**Why is payment declined even after scanning?**
+Usually the issuing bank blocking the transaction, not the app. Call your bank before traveling to enable cross-border transactions and 3D Secure. Turn off VPN.
+
+**What if my account is suddenly restricted?**
+Stop retrying payments immediately. Open the app and follow the in-app verification prompt. If told to wait, wait the full period. Contact @AlipayGlobal on X if restriction doesn't lift after 48 hours.
+
+**What are the fees?**
+Under ¥200 per transaction: free. Over ¥200: ~3% service fee. Single transaction max: ¥5,000. Annual top-up limit: ¥50,000. P2P transfers to individuals: not available.
+
+**What if nothing works?**
+Bring ¥500–1000 RMB cash. Use Bank of China or ICBC ATMs (accept Visa/Mastercard, ~¥20–35 fee per withdrawal). Ask hotel front desk to pay on your behalf and reimburse in cash. Most 3-star+ hotels accept Visa/Mastercard directly at the front desk.
+
+**Do I need a VPN to use Alipay in China?**
+No. Turn your VPN off before using Alipay or WeChat Pay. VPNs cause login failures, crashes, and payment declines.
+
+## About
+
+China Pay Guide is not affiliated with Alipay, WeChat, Ant Group, or Tencent.
+Content is updated monthly. Corrections and tips: see contact info on the site.

@@ -2,8 +2,9 @@ import Link from "next/link";
 import { faqItems, FAQ_CATEGORIES } from "@/data/faq";
 
 export const metadata = {
-  title: "FAQ — China Pay Guide",
+  title: "FAQ",
   description: "Browse all Alipay and WeChat Pay questions for foreign visitors in China.",
+  alternates: { canonical: "https://chinapayguide.com/faq" },
 };
 
 export default function FaqPage() {

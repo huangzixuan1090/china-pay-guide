@@ -2,18 +2,27 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { faqItems } from "@/data/faq";
 
+const BASE_URL = "https://chinapayguide.com";
+
 export function generateStaticParams() {
   return faqItems.map((item) => ({ slug: item.slug }));
 }
 
 export function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
-  // params is a Promise in Next 16; resolve it.
   return params.then((p) => {
     const item = faqItems.find((f) => f.slug === p.slug);
     if (!item) return { title: "Not found" };
+    const url = `${BASE_URL}/faq/${item.slug}`;
     return {
-      title: `${item.question} — China Pay Guide`,
+      title: item.question,
       description: item.shortAnswer,
+      alternates: { canonical: url },
+      openGraph: {
+        type: "article",
+        url,
+        title: item.question,
+        description: item.shortAnswer,
+      },
     };
   });
 }
@@ -27,8 +36,28 @@ export default async function FaqDetailPage({ params }: { params: Promise<{ slug
     .map((s) => faqItems.find((f) => f.slug === s))
     .filter(Boolean);
 
+  // JSON-LD: FAQPage schema — makes Google show rich results
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: [
+      {
+        "@type": "Question",
+        name: item.question,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: [item.shortAnswer, ...(item.steps ?? [])].join(" "),
+        },
+      },
+    ],
+  };
+
   return (
     <div className="max-w-2xl mx-auto px-4 py-10">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <Link href="/faq" className="text-sm text-gray-400 hover:text-gray-600 mb-4 inline-flex items-center gap-1">
         ← All FAQs
       </Link>

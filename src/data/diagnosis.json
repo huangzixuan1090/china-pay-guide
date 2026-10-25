@@ -44,8 +44,8 @@
     "options": [
       { "label": "Can't download the app", "next": "result_download" },
       { "label": "Can't register an account", "next": "result_register" },
-      { "label": "Passport verification failed", "next": "result_passport_verify" },
-      { "label": "Can't link my foreign bank card", "next": "result_link_card" },
+      { "label": "Passport verification failed", "next": "passport_location" },
+      { "label": "Can't link my foreign bank card", "next": "card_bind_vpn" },
       { "label": "Everything's set up, want to test", "next": "result_test" }
     ]
   },
@@ -56,8 +56,8 @@
     "options": [
       { "label": "Can't download the app", "next": "result_download" },
       { "label": "Can't register / WeChat requires a Chinese contact", "next": "result_wechat_register" },
-      { "label": "Passport verification failed", "next": "result_passport_verify" },
-      { "label": "Can't link my foreign bank card", "next": "result_link_card" },
+      { "label": "Passport verification failed", "next": "passport_location" },
+      { "label": "Can't link my foreign bank card", "next": "card_bind_vpn" },
       { "label": "Everything's set up, want to test", "next": "result_test" }
     ]
   },
@@ -67,7 +67,7 @@
     "question": "What exactly happens when Alipay fails?",
     "options": [
       { "label": "Can't open the QR scanner / app crashes", "next": "result_app_issue" },
-      { "label": "Scan works but payment gets declined", "next": "result_payment_declined" },
+      { "label": "Scan works but payment gets declined", "next": "declined_vpn_check" },
       { "label": "Merchant can't scan me (I show my QR)", "next": "result_merchant_scan" },
       { "label": "Asked to re-verify my identity", "next": "restriction_type" },
       { "label": "Says my account is restricted", "next": "restriction_type" }
@@ -79,7 +79,7 @@
     "question": "What exactly happens when WeChat Pay fails?",
     "options": [
       { "label": "Can't open WeChat Pay / it's not available", "next": "result_wechat_pay_missing" },
-      { "label": "Scan works but payment gets declined", "next": "result_payment_declined" },
+      { "label": "Scan works but payment gets declined", "next": "declined_vpn_check" },
       { "label": "Asked to re-verify my identity", "next": "restriction_type" },
       { "label": "Says my account is restricted", "next": "restriction_type" }
     ]
@@ -331,6 +331,227 @@
     "alternatives": [
       "Cash for person-to-person payments.",
       "Hotel front desk can often make a transfer on your behalf for a fee."
+    ]
+  },
+
+  "declined_vpn_check": {
+    "id": "declined_vpn_check",
+    "question": "Is your VPN completely turned off right now?",
+    "options": [
+      { "label": "VPN is on (or I'm not sure)", "next": "result_vpn_on" },
+      { "label": "VPN is off", "next": "declined_error_check" }
+    ]
+  },
+
+  "declined_error_check": {
+    "id": "declined_error_check",
+    "question": "What does the error message on screen say?",
+    "options": [
+      { "label": "\"Declined by bank\" / \"Payment failed by issuer\"", "next": "result_declined_bank" },
+      { "label": "\"Insufficient funds\" / \"Cash advance declined\"", "next": "result_declined_cashadvance" },
+      { "label": "\"Verification needed\" / \"Please re-link your card\"", "next": "result_verification_relink" },
+      { "label": "\"Personal account\" / \"Can't pay this QR\"", "next": "result_merchant_scan" },
+      { "label": "No clear message / just fails silently", "next": "declined_card_type" }
+    ]
+  },
+
+  "declined_card_type": {
+    "id": "declined_card_type",
+    "question": "What kind of card do you have linked?",
+    "options": [
+      { "label": "Visa or Mastercard from a regular bank", "next": "result_declined_bank" },
+      { "label": "American Express", "next": "result_amex_unsupported" },
+      { "label": "Prepaid, travel, or virtual card", "next": "result_prepaid_unsupported" },
+      { "label": "Wise or Revolut", "next": "result_declined_bank" }
+    ]
+  },
+
+  "card_bind_vpn": {
+    "id": "card_bind_vpn",
+    "question": "Is your VPN completely turned off?",
+    "options": [
+      { "label": "VPN is on (or I'm not sure)", "next": "result_vpn_on" },
+      { "label": "VPN is off", "next": "card_bind_type" }
+    ]
+  },
+
+  "card_bind_type": {
+    "id": "card_bind_type",
+    "question": "What type of card are you trying to link?",
+    "options": [
+      { "label": "Visa or Mastercard (physical card)", "next": "card_bind_3ds" },
+      { "label": "American Express", "next": "result_amex_unsupported" },
+      { "label": "Prepaid or travel card (Travelex, airport-issued, etc.)", "next": "result_prepaid_unsupported" },
+      { "label": "Virtual card (Apple Pay number, bank-generated)", "next": "result_prepaid_unsupported" }
+    ]
+  },
+
+  "card_bind_3ds": {
+    "id": "card_bind_3ds",
+    "question": "Have you enabled 3D Secure on this card?",
+    "options": [
+      { "label": "Yes — I turned on Verified by Visa / Mastercard ID Check", "next": "card_bind_name" },
+      { "label": "No / not sure what 3D Secure is", "next": "result_enable_3ds" }
+    ]
+  },
+
+  "card_bind_name": {
+    "id": "card_bind_name",
+    "question": "Does your card name match your passport name exactly — including middle names and spacing?",
+    "options": [
+      { "label": "Yes, they match exactly", "next": "result_link_card" },
+      { "label": "No / not sure — there might be a difference", "next": "result_name_mismatch_bind" }
+    ]
+  },
+
+  "passport_location": {
+    "id": "passport_location",
+    "question": "Where are you right now when trying to verify?",
+    "options": [
+      { "label": "In Europe (EU / UK / EEA)", "next": "result_gdpr_face_scan" },
+      { "label": "In the US or Canada", "next": "result_gdpr_face_scan" },
+      { "label": "In China or Southeast Asia", "next": "result_passport_verify" },
+      { "label": "Elsewhere / not sure", "next": "result_passport_verify" }
+    ]
+  },
+
+  "result_vpn_on": {
+    "id": "result_vpn_on",
+    "isResult": true,
+    "title": "VPN is causing the failure",
+    "cause": "Alipay and WeChat both route through Chinese servers. A VPN adds a foreign hop that trips risk control, fails location checks, and causes banks to flag the transaction as fraud. This is the single most common avoidable failure for tourists.",
+    "steps": [
+      "Turn your VPN completely off — not just paused, fully disconnected.",
+      "Close the payment app completely (force-quit on iOS/Android).",
+      "Reopen the app with the VPN off and retry.",
+      "Turn the VPN back on after the payment completes if you need it for other apps.",
+      "If you have an always-on corporate VPN: contact IT to whitelist alipay.com and weixin.qq.com, or disconnect entirely during payments."
+    ],
+    "alternatives": [
+      "The apps work perfectly on Chinese networks without a VPN. The Great Firewall doesn't block payment apps.",
+      "If the app crashes on open, VPN is almost certainly the cause."
+    ]
+  },
+
+  "result_declined_bank": {
+    "id": "result_declined_bank",
+    "isResult": true,
+    "title": "Your bank declined the transaction",
+    "cause": "The transaction was declined by your issuing bank, not by Alipay or WeChat. Banks routinely block the first foreign-card transaction on Chinese payment apps as a fraud safeguard — one phone call usually fixes this immediately.",
+    "steps": [
+      "Call your bank's international fraud line right now. The number is on the back of your card.",
+      "Say: 'I'm in China and trying to use my card on Alipay/WeChat Pay. Please approve these transactions.'",
+      "Most banks lift the block within minutes of confirming it's you.",
+      "Also ask them to: enable cross-border transactions, enable online transactions, and confirm 3D Secure is active.",
+      "Retry the payment after hanging up. If it still declines, try linking a second card — acceptance is often card-specific."
+    ],
+    "alternatives": [
+      "Wise or Revolut Visa/Mastercard are reliable fallbacks if your main bank keeps blocking.",
+      "Cash for this transaction while you sort out the card."
+    ]
+  },
+
+  "result_declined_cashadvance": {
+    "id": "result_declined_cashadvance",
+    "isResult": true,
+    "title": "Bank is treating this as a cash advance",
+    "cause": "Your bank classified the Alipay/WeChat payment as a cash advance instead of a regular purchase. Cash advances have separate lower limits, instant fees, and are often declined by default.",
+    "steps": [
+      "Call your bank and ask: 'How are you coding Alipay/WeChat Pay transactions — as purchases or cash advances?'",
+      "Ask them to reclassify these as regular purchase transactions, or enable cash advance if that's how they code it.",
+      "For amounts over ¥200, a 3% service fee is added by Alipay/WeChat. Your bank sees a slightly higher amount — confirm your purchase limit covers it.",
+      "US credit unions and some Discover cards are the most common culprits. Debit cards and Chase/Citi cards usually code correctly."
+    ],
+    "alternatives": [
+      "Use a debit card instead — debit transactions are almost never classified as cash advances.",
+      "Wise (Mastercard debit) is a reliable fallback."
+    ]
+  },
+
+  "result_amex_unsupported": {
+    "id": "result_amex_unsupported",
+    "isResult": true,
+    "title": "American Express is not supported",
+    "cause": "American Express is not accepted in Alipay or WeChat Pay tourist mode. This is a hard limitation — not a bug or a settings issue. Only Visa and Mastercard work reliably.",
+    "steps": [
+      "Get a Visa or Mastercard — most major banks issue both.",
+      "Wise (free, instant to get): sign up at wise.com, get a Mastercard debit card issued within days. Works reliably on Alipay and WeChat.",
+      "Revolut: Visa/Mastercard debit, also works well. Apply before your trip.",
+      "If you have a bank that issues Visa/Mastercard in addition to Amex, use that card instead."
+    ],
+    "alternatives": [
+      "Cash for now. Get a Visa or Mastercard debit before your next trip.",
+      "Wise and Revolut can usually be set up in 1-2 days — worth doing before you fly."
+    ]
+  },
+
+  "result_prepaid_unsupported": {
+    "id": "result_prepaid_unsupported",
+    "isResult": true,
+    "title": "Prepaid and virtual cards don't work",
+    "cause": "Alipay and WeChat Pay tourist mode requires a real bank-issued physical Visa or Mastercard. Prepaid travel cards, virtual card numbers (Apple Pay, Google Pay, bank-generated), and airport-issued forex cards almost always fail — they lack the real-name binding that the apps require.",
+    "steps": [
+      "You need a physical Visa or Mastercard from a real bank — not a prepaid or virtual card.",
+      "If you have a regular bank debit/credit card at home, use that instead.",
+      "Wise: sign up at wise.com before your trip. They issue a real physical Mastercard debit that works on Alipay/WeChat.",
+      "Revolut: same — sign up, get a physical card, and link it.",
+      "Both Wise and Revolut offer 0% foreign transaction fees, which also avoids your bank's additional charge on top of the 3% Alipay/WeChat fee."
+    ],
+    "alternatives": [
+      "Cash until you can get a physical card.",
+      "Order a Wise card online — it ships in 1-2 weeks for most countries, so plan ahead."
+    ]
+  },
+
+  "result_enable_3ds": {
+    "id": "result_enable_3ds",
+    "isResult": true,
+    "title": "Enable 3D Secure on your card first",
+    "cause": "3D Secure (branded as Verified by Visa or Mastercard ID Check) is a card security feature that Alipay and WeChat require before they'll accept your card. If it's not enabled, the card binding step silently fails or gives a generic error.",
+    "steps": [
+      "Open your bank's mobile app or website.",
+      "Find the security settings for your card — look for 'Verified by Visa', 'Mastercard ID Check', '3D Secure', or 'Online payment security'.",
+      "Toggle it on. Some banks enable it instantly; others send a text to confirm.",
+      "Return to Alipay/WeChat and retry adding the card — you'll now see a 3D Secure verification prompt (OTP by SMS or in-app approval) during card binding.",
+      "Complete that prompt within 60 seconds.",
+      "If you can't find the 3D Secure setting, call your bank and ask them to enable it."
+    ],
+    "alternatives": [
+      "Wise and Revolut have 3D Secure enabled by default — use them if your bank makes this difficult."
+    ]
+  },
+
+  "result_name_mismatch_bind": {
+    "id": "result_name_mismatch_bind",
+    "isResult": true,
+    "title": "Card name and passport name must match exactly",
+    "cause": "Alipay and WeChat compare the name on your card against the name on the passport you uploaded for verification. Even small differences — a missing middle name, a different spelling, or different spacing — cause the card binding to fail.",
+    "steps": [
+      "Look at your passport: note the full name exactly as printed (including middle names, order, and spacing).",
+      "Look at your card: check if the name matches exactly — some cards print only initials for middle names.",
+      "In the app, enter the card details with the name exactly as printed on the card — not your full passport name.",
+      "If the card uses a different format (e.g. 'J SMITH' but passport says 'JOHN ALAN SMITH'), use a different card whose name matches your passport fully.",
+      "Try a card that prints your full name as it appears in your passport — travel credit cards often do this."
+    ],
+    "alternatives": [
+      "Wise and Revolut cards print your name as you register (which you control) — sign up using exactly the name on your passport."
+    ]
+  },
+
+  "result_gdpr_face_scan": {
+    "id": "result_gdpr_face_scan",
+    "isResult": true,
+    "title": "GDPR is blocking face verification",
+    "cause": "In Europe, the US, and some other regions, GDPR and similar privacy laws block the biometric face-scanning step. Instead of the face-scan option, Alipay shows only 'Bind a Chinese bank card' — which you can't do as a tourist. This is a known limitation for EU/US users.",
+    "steps": [
+      "Option 1 — Wait until you land: Complete passport verification after you arrive in China. The face-scan option becomes available on Chinese networks. This is the simplest approach.",
+      "Option 2 — Switch to mobile data: Turn off Wi-Fi and use your cellular data connection instead. Some carriers' data routing is not GDPR-blocked and the face scan may appear.",
+      "Option 3 — Contact Alipay support: Go to the in-app Help Center, tap 'Contact Us', and explain you're in Europe and face scan isn't available. Manual document review is available for some accounts.",
+      "Important: Complete verification before departure if at all possible. An unverified account has severely restricted spending limits (often under ¥1,000 total)."
+    ],
+    "alternatives": [
+      "WeChat Pay has the same GDPR limitation — same workarounds apply.",
+      "If you land unverified, prioritize verification from your hotel on Chinese Wi-Fi before making any large payments."
     ]
   }
 }

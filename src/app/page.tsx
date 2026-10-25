@@ -1,78 +1,288 @@
 import Link from "next/link";
-import { faqItems } from "@/data/faq";
+
+const scenarios = [
+  {
+    label: "Payment scan works but gets declined",
+    icon: "❌",
+    start: "app_choice_failed",
+  },
+  {
+    label: "Can't link my foreign card",
+    icon: "💳",
+    start: "card_bind_vpn",
+  },
+  {
+    label: "Account restricted or locked",
+    icon: "🔒",
+    start: "restriction_type",
+  },
+  {
+    label: "Setting up Alipay / WeChat Pay",
+    icon: "📲",
+    start: "app_choice_setup",
+  },
+];
+
+const tools = [
+  {
+    href: "/diagnose",
+    icon: "🔍",
+    label: "Diagnose",
+    desc: "Answer 2–3 questions, get your exact fix.",
+    cta: "Start diagnosis",
+  },
+  {
+    href: "/errors",
+    icon: "⚠️",
+    label: "Error Lookup",
+    desc: "Know the error message? Find the fix instantly.",
+    cta: "Look up error",
+  },
+  {
+    href: "/emergency",
+    icon: "🆘",
+    label: "Emergency Cash",
+    desc: "App won't work at all? Get cash another way.",
+    cta: "See options",
+  },
+];
+
+const steps = [
+  { n: "01", title: "Download Alipay", body: "Get the mainland China version (blue icon). Not AlipayHK." },
+  { n: "02", title: "Verify passport", body: "Flat on dark surface, indirect light. Glare is the #1 failure cause." },
+  { n: "03", title: "Link your card", body: "Visa or Mastercard. Enable 3D Secure on the card first." },
+  { n: "04", title: "Test & go", body: "A ¥10 coffee confirms the whole chain works before you need it." },
+];
 
 const quickLinks = [
-  { q: "Should I use Alipay or WeChat Pay?", slug: "alipay-or-wechat-pay" },
-  { q: "Which foreign cards work?", slug: "link-foreign-card" },
-  { q: "Passport verification failed", slug: "passport-verification-failed" },
-  { q: "Payment scan works but gets declined", slug: "payment-declined" },
-  { q: "Account suddenly restricted", slug: "account-restricted-sudden" },
-  { q: "Turn off VPN first!", slug: "vpn-warning" },
+  { q: "Should I use Alipay or WeChat Pay?", slug: "alipay-or-wechat-pay", icon: "💳" },
+  { q: "Which foreign cards work?", slug: "link-foreign-card", icon: "🏦" },
+  { q: "Passport verification failed", slug: "passport-verification-failed", icon: "🪪" },
+  { q: "Payment scan works but gets declined", slug: "payment-declined", icon: "❌" },
+  { q: "Account suddenly restricted", slug: "account-restricted-sudden", icon: "🔒" },
+  { q: "Always turn off VPN first", slug: "vpn-warning", icon: "📡" },
 ];
 
 export default function HomePage() {
   return (
-    <div className="max-w-3xl mx-auto px-4 py-10">
-      {/* Hero */}
-      <div className="text-center mb-12">
-        <div className="inline-block bg-blue-50 text-blue-700 text-xs font-medium px-3 py-1 rounded-full mb-4">
-          Last verified: October 2026
+    <div className="bg-[#f5f5f2]">
+
+      {/* ── Hero ── */}
+      <section
+        className="relative overflow-hidden"
+        style={{
+          background: "radial-gradient(ellipse 80% 60% at 60% 40%, #1a3d2b 0%, #0d1f14 50%, #060f0a 100%)",
+          paddingBottom: "80px",
+        }}
+      >
+        {/* mesh blobs */}
+        <div
+          className="absolute inset-0 pointer-events-none opacity-40"
+          style={{
+            background:
+              "radial-gradient(ellipse 50% 50% at 80% 20%, #3aff8022 0%, transparent 70%), " +
+              "radial-gradient(ellipse 40% 40% at 20% 80%, #00ccff15 0%, transparent 70%)",
+          }}
+        />
+
+        <div className="relative max-w-6xl mx-auto px-6 pt-20 pb-16 lg:pt-28 lg:pb-24 flex flex-col lg:flex-row items-center gap-10 lg:gap-12">
+
+          {/* Left copy */}
+          <div className="flex-1 text-white">
+            <div
+              className="inline-flex items-center gap-2 text-xs font-semibold px-3 py-1.5 rounded-full mb-8"
+              style={{ background: "#c8ff0020", color: "#c8ff00", border: "1px solid #c8ff0040" }}
+            >
+              ✦ Interactive Diagnostic Tool
+            </div>
+
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.08] tracking-tight mb-6">
+              Payment not<br />
+              working in China?<br />
+              <span style={{ color: "#c8ff00" }}>Get the fix now.</span>
+            </h1>
+
+            <p className="text-white/60 text-lg max-w-md leading-relaxed mb-8">
+              Not a tutorial — a real diagnostic tool. Answer 2–3 questions and get
+              step-by-step instructions for your exact issue.
+            </p>
+
+            <div className="flex flex-wrap gap-3 mb-10">
+              <Link
+                href="/diagnose"
+                className="inline-flex items-center gap-2 font-semibold px-6 py-3.5 rounded-full text-sm transition-opacity hover:opacity-90"
+                style={{ background: "#c8ff00", color: "#111" }}
+              >
+                Start diagnosis →
+              </Link>
+              <Link
+                href="/guides/setup"
+                className="inline-flex items-center gap-2 font-medium px-6 py-3.5 rounded-full text-sm text-white"
+                style={{ border: "1px solid rgba(255,255,255,0.2)", background: "rgba(255,255,255,0.06)" }}
+              >
+                Setup before you fly
+              </Link>
+            </div>
+
+            {/* trust bar */}
+            <div className="flex flex-wrap gap-x-6 gap-y-1 text-xs text-white/40">
+              <span>✓ 38 diagnostic paths</span>
+              <span>✓ Updated Oct 2026</span>
+              <span>✓ Alipay &amp; WeChat Pay</span>
+            </div>
+          </div>
+
+          {/* Right — quick scenario picker */}
+          <div className="flex-shrink-0 w-full max-w-sm">
+            <div
+              className="rounded-2xl overflow-hidden"
+              style={{ background: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.12)" }}
+            >
+              <div className="px-5 pt-5 pb-3">
+                <div className="text-white/50 text-xs font-semibold uppercase tracking-widest mb-1">
+                  Quick diagnosis
+                </div>
+                <p className="text-white font-semibold text-base">What&apos;s happening?</p>
+              </div>
+
+              <div className="divide-y divide-white/10">
+                {scenarios.map((s) => (
+                  <Link
+                    key={s.start}
+                    href={`/diagnose?start=${s.start}`}
+                    className="flex items-center gap-4 px-5 py-3.5 text-white/75 hover:bg-[#c8ff00]/10 hover:text-white transition-colors group"
+                  >
+                    <span className="text-lg flex-shrink-0">{s.icon}</span>
+                    <span className="text-sm leading-snug flex-1">{s.label}</span>
+                    <span className="text-white/25 group-hover:text-white/60 transition-colors text-xs flex-shrink-0">→</span>
+                  </Link>
+                ))}
+              </div>
+
+              <div className="px-5 py-3.5" style={{ borderTop: "1px solid rgba(255,255,255,0.08)" }}>
+                <Link
+                  href="/diagnose"
+                  className="text-xs font-medium transition-colors"
+                  style={{ color: "#c8ff00" }}
+                >
+                  See all situations →
+                </Link>
+              </div>
+            </div>
+          </div>
+
         </div>
-        <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-4 leading-tight">
-          Payments in China for Foreigners
-        </h1>
-        <p className="text-gray-600 text-lg max-w-xl mx-auto">
-          Interactive guides for Alipay &amp; WeChat Pay — from first setup to fixing failures on the ground.
-        </p>
-      </div>
+      </section>
 
-      {/* Two main CTAs */}
-      <div className="grid sm:grid-cols-2 gap-4 mb-12">
-        <Link
-          href="/guides/setup"
-          className="group flex flex-col gap-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl p-6 transition-colors"
-        >
-          <span className="text-2xl">✈️</span>
-          <span className="font-semibold text-lg">Set up before you fly</span>
-          <span className="text-blue-200 text-sm">
-            Step-by-step: download, register, verify, link card, test
-          </span>
-        </Link>
-        <Link
-          href="/diagnose"
-          className="group flex flex-col gap-2 bg-red-50 hover:bg-red-100 border border-red-200 text-red-900 rounded-xl p-6 transition-colors"
-        >
-          <span className="text-2xl">🔧</span>
-          <span className="font-semibold text-lg">Payment not working</span>
-          <span className="text-red-600 text-sm">
-            Answer 2–3 questions, get your specific fix
-          </span>
-        </Link>
-      </div>
+      {/* ── Tool strip ── */}
+      <section className="bg-white py-16 border-b border-gray-100">
+        <div className="max-w-6xl mx-auto px-6">
+          <div className="text-xs font-semibold text-gray-400 uppercase tracking-widest mb-8 text-center">
+            Tools on this site
+          </div>
+          <div className="grid sm:grid-cols-3 gap-4">
+            {tools.map((t) => (
+              <Link
+                key={t.href}
+                href={t.href}
+                className="group rounded-2xl p-6 transition-shadow hover:shadow-md"
+                style={{ background: "#f5f5f2" }}
+              >
+                <div className="text-2xl mb-3">{t.icon}</div>
+                <h3 className="font-bold text-gray-900 mb-1">{t.label}</h3>
+                <p className="text-sm text-gray-500 leading-relaxed mb-4">{t.desc}</p>
+                <span
+                  className="text-xs font-semibold inline-flex items-center gap-1 transition-colors"
+                  style={{ color: "#111" }}
+                >
+                  {t.cta} →
+                </span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
 
-      {/* Quick FAQ links */}
-      <div className="mb-12">
-        <h2 className="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-4">
-          Common questions
-        </h2>
-        <div className="grid sm:grid-cols-2 gap-2">
+      {/* ── Setup steps ── */}
+      <section className="bg-white py-20">
+        <div className="max-w-6xl mx-auto px-6">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+            <div>
+              <div className="text-xs font-semibold text-gray-400 uppercase tracking-widest mb-2">Before you fly</div>
+              <h2 className="text-3xl font-bold text-gray-900">Set up in 4 steps</h2>
+            </div>
+            <Link
+              href="/guides/setup"
+              className="text-sm font-medium text-gray-900 underline underline-offset-4 hover:opacity-70"
+            >
+              Full guide →
+            </Link>
+          </div>
+
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {steps.map((s) => (
+              <div
+                key={s.n}
+                className="rounded-2xl p-6"
+                style={{ background: "#f5f5f2" }}
+              >
+                <div
+                  className="text-xs font-bold mb-4 inline-block px-2 py-0.5 rounded-full"
+                  style={{ background: "#c8ff00", color: "#111" }}
+                >
+                  {s.n}
+                </div>
+                <h3 className="font-semibold text-gray-900 mb-2">{s.title}</h3>
+                <p className="text-sm text-gray-500 leading-relaxed">{s.body}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── FAQ grid ── */}
+      <section className="max-w-6xl mx-auto px-6 py-16">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+          <div>
+            <div className="text-xs font-semibold text-gray-400 uppercase tracking-widest mb-2">Common questions</div>
+            <h2 className="text-3xl font-bold text-gray-900">Quick answers</h2>
+          </div>
+          <Link href="/faq" className="text-sm font-medium text-gray-900 underline underline-offset-4 hover:opacity-70">
+            View all →
+          </Link>
+        </div>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
           {quickLinks.map((item) => (
             <Link
               key={item.slug}
               href={`/faq/${item.slug}`}
-              className="flex items-start gap-3 bg-white border border-gray-200 hover:border-blue-300 rounded-lg px-4 py-3 text-sm text-gray-700 hover:text-blue-700 transition-colors"
+              className="group flex items-start gap-4 bg-white rounded-2xl p-5 hover:shadow-md transition-shadow"
             >
-              <span className="text-gray-300 mt-0.5">›</span>
-              {item.q}
+              <span className="text-xl flex-shrink-0 mt-0.5">{item.icon}</span>
+              <span className="text-sm font-medium text-gray-700 group-hover:text-gray-900 leading-snug">
+                {item.q}
+              </span>
             </Link>
           ))}
         </div>
-      </div>
+      </section>
 
-      {/* Info strip */}
-      <div className="bg-amber-50 border border-amber-200 rounded-xl p-5 text-sm text-amber-900">
-        <strong>Quick tip:</strong> Turn off your VPN before opening Alipay or WeChat Pay. VPNs cause the most common payment failures and app crashes.
-      </div>
+      {/* ── Bottom tip ── */}
+      <section className="max-w-6xl mx-auto px-6 pb-20">
+        <div
+          className="rounded-2xl px-6 py-5 flex items-start gap-4 text-sm"
+          style={{ background: "#fffbe6", border: "1px solid #f5e050" }}
+        >
+          <span className="text-xl flex-shrink-0">⚡</span>
+          <div>
+            <strong className="text-gray-900">Always turn off VPN before opening Alipay or WeChat Pay.</strong>
+            <span className="text-gray-600">
+              {" "}VPNs cause the most common payment failures and app crashes. Turn it off, pay, then turn it back on.
+            </span>
+          </div>
+        </div>
+      </section>
+
     </div>
   );
 }

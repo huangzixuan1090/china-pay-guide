@@ -1,9 +1,10 @@
 import Link from "next/link";
 
 export const metadata = {
-  title: "Before You Fly — Setup Guide — China Pay Guide",
+  title: "Set Up Before You Fly",
   description:
     "Complete step-by-step guide to setting up Alipay and WeChat Pay before you arrive in China.",
+  alternates: { canonical: "https://chinapayguide.com/guides/setup" },
 };
 
 export default function SetupGuidePage() {
