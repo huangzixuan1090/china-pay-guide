@@ -91,7 +91,7 @@ export const faqItems: FaqItem[] = [
       "Read the error message carefully: 'declined by bank' → call your bank. 'Verification needed' → re-link the card. 'Account restricted' → see the restriction guide.",
       "Call your bank's international number and ask them to enable: cross-border transactions, online transactions, 3D Secure.",
       "Turn off VPN — some banks flag VPN-assisted transactions as fraud.",
-      "For amounts over ¥200, a ~3% fee applies. Some banks decline if they classify this as a cash advance — confirm transaction type with your bank.",
+      "For amounts over ¥200, a 3% fee applies. Some banks decline if they classify this as a cash advance — confirm transaction type with your bank.",
       "Try linking a second card as backup and test with that.",
     ],
     warnings: [
@@ -143,17 +143,16 @@ export const faqItems: FaqItem[] = [
     question: "What are the fees and limits for foreign cards?",
     category: "fees-limits",
     shortAnswer:
-      "Transactions under ¥200 are free. Over ¥200, a ~3% fee applies to the entire transaction amount (not just the excess). Alipay single-transaction limit is ~¥3,000; WeChat Pay is ~¥6,500. You cannot transfer money to individuals or send red packets with a foreign card.",
+      "Payments of ¥200 or less are free. Over ¥200, a 3% fee applies to the entire transaction amount (not just the excess). For foreign nationals the regulator-set limits are US$5,000 per transaction and US$50,000 per year; the limit shown in your own app can be lower. You cannot transfer money to individuals or send red packets with a foreign card.",
     steps: [
-      "For small purchases (food, transport, small shops): no fee if the transaction is under ¥200.",
+      "For small purchases (food, transport, small shops): no fee if the transaction is ¥200 or less.",
       "For larger purchases: 3% is charged on the full amount, not just the part over ¥200. Example: ¥250 payment → ¥7.50 fee. ¥400 payment → ¥12 fee.",
-      "Alipay single-transaction limit: ~¥3,000. WeChat Pay: ~¥6,500. Both have ~¥50,000 annual top-up limits.",
-      "Tip: splitting a large bill into multiple payments under ¥200 can avoid the fee — ask the merchant if they allow it.",
+      "Limits for foreign nationals: US$5,000 per transaction and US$50,000 per year (People's Bank of China, March 2024). The limit shown in your own app depends on how your account is verified.",
       "Cannot do with foreign cards: P2P transfers to individuals, red packets (hongbao), in-app balance top-up.",
     ],
     warnings: [
       "Fees are charged by Alipay/WeChat, not your bank. Your bank may also add their own foreign transaction fee.",
-      "The free-under-¥200 policy has been in effect since late 2023 and may change — check the app for current terms.",
+      "Fee rules can change — check the app for current terms.",
     ],
     relatedSlugs: ["alternatives-to-apps"],
     lastVerified: "2026-10",
@@ -182,12 +181,12 @@ export const faqItems: FaqItem[] = [
     question: "What if I can't get Alipay or WeChat Pay working?",
     category: "alternatives",
     shortAnswer:
-      "Bring ¥500–1000 RMB cash as a backup. Most large hotels and malls accept international cards. Convenience stores and sit-down restaurants almost always accept cash.",
+      "Bring some RMB cash as a backup. Most large hotels and malls accept international cards. Convenience stores and sit-down restaurants almost always accept cash.",
     steps: [
-      "Cash: exchange at the airport (rates are worse but convenient) or at a Bank of China branch. ¥500 is enough for 2–3 days of daily expenses.",
+      "Cash: exchange at the airport (rates are worse but convenient) or at a Bank of China branch.",
       "UnionPay: if your bank card has UnionPay (common outside the US), it's accepted at many POS terminals without a separate app setup.",
       "International card at hotels: most 3-star+ hotels accept Visa/Mastercard directly at the front desk — useful for accommodation.",
-      "ATMs: Bank of China, ICBC, and China Construction Bank ATMs accept foreign Visa/Mastercard with a flat fee (~¥20–35 per withdrawal). Withdraw ¥1000–2000 at a time to minimize fees.",
+      "ATMs: Bank of China, ICBC, and China Construction Bank ATMs accept foreign Visa/Mastercard and the fee is set by your card-issuing bank. Bank of China limits a single foreign-card ATM withdrawal to ¥3,000.",
       "Ask your hotel or host: they can often pay for things on your behalf and take cash reimbursement, which is common and accepted practice.",
     ],
     warnings: [
@@ -255,7 +254,7 @@ export const faqItems: FaqItem[] = [
       "Once verified, your account works fully — you don't need to repeat this process.",
     ],
     warnings: [
-      "Don't leave verification to the last minute — if you land with an unverified account, your spending limit is severely restricted (often under ¥1,000 total).",
+      "Don't leave verification to the last minute — if you land with an unverified account, your spending limit may be restricted.",
       "Verify before your trip if at all possible. The GDPR workaround via VPN is a grey area — use at your own discretion.",
       "WeChat Pay has the same GDPR limitation in Europe. The same workarounds apply.",
     ],

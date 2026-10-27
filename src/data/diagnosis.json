@@ -107,7 +107,7 @@
       "Reopen the app after install. If it prompts for region, select Mainland China."
     ],
     "alternatives": [
-      "If you can't download at all, bring enough cash (RMB) for your first 2-3 days and set up once a local helps you.",
+      "If you can't download at all, bring enough cash (RMB) for your first few days and set up once a local helps you.",
       "Ask your hotel front desk — many will help you download and set up on arrival."
     ]
   },
@@ -193,13 +193,13 @@
     "cause": "Testing before you depend on it is smart. A small real transaction confirms your card is linked correctly and verification passed end-to-end.",
     "steps": [
       "Find a merchant that accepts Alipay or WeChat Pay — a convenience store (FamilyMart, 7-Eleven), bakery, or coffee chain like Luckin or Starbucks.",
-      "Make a small purchase (a drink or snack, under ¥10-20) and pay with your chosen app.",
+      "Make a small purchase (a drink or snack) and pay with your chosen app.",
       "Scan the merchant's QR code (Alipay: 'Scan', WeChat: '+' → 'Scan'). Don't let them scan you unless it's a personal collection code.",
       "If the payment goes through, your setup is complete. Keep a screenshot of the success screen for reference.",
       "If it fails, run the 'Payment not working' diagnosis from the start — you're now in Path 2."
     ],
     "alternatives": [
-      "Always carry ¥200-500 cash as backup for the first few days even after a successful test.",
+      "Always carry some cash as backup for the first few days even after a successful test.",
       "Save a screenshot of your payment QR in case your phone has no signal later."
     ]
   },
@@ -232,7 +232,7 @@
       "Check the error message — 'payment declined by bank' means your bank rejected it (call them or check the app); 'insufficient funds' is self-explanatory; 'verification needed' means re-link the card.",
       "Call your bank's fraud line if you're traveling — many decline first foreign transactions as a fraud safeguard and lift it immediately on request.",
       "Try a different linked card if you have one, or link a backup card now.",
-      "For amounts over ¥200, a ~3% fee applies — your bank may decline if it treats this as a cash advance. Confirm the transaction type with your bank.",
+      "For amounts over ¥200, a 3% fee applies — your bank may decline if it treats this as a cash advance. Confirm the transaction type with your bank.",
       "Retry with the VPN fully off — bank anti-fraud systems sometimes flag VPN-assisted transactions.",
       "If it still fails, unlink and re-link the card, making sure 3D Secure is enabled."
     ],
@@ -495,7 +495,7 @@
       "If you have a regular bank debit/credit card at home, use that instead.",
       "Wise: sign up at wise.com before your trip. They issue a real physical Mastercard debit that works on Alipay/WeChat.",
       "Revolut: same — sign up, get a physical card, and link it.",
-      "Both Wise and Revolut offer 0% foreign transaction fees, which also avoids your bank's additional charge on top of the 3% Alipay/WeChat fee."
+      "A card that charges no foreign transaction fee (check your card's own terms) avoids your bank's additional charge on top of the Alipay/WeChat fee."
     ],
     "alternatives": [
       "Cash until you can get a physical card.",
@@ -547,7 +547,7 @@
       "Option 1 — Wait until you land: Complete passport verification after you arrive in China. The face-scan option becomes available on Chinese networks. This is the simplest approach.",
       "Option 2 — Switch to mobile data: Turn off Wi-Fi and use your cellular data connection instead. Some carriers' data routing is not GDPR-blocked and the face scan may appear.",
       "Option 3 — Contact Alipay support: Go to the in-app Help Center, tap 'Contact Us', and explain you're in Europe and face scan isn't available. Manual document review is available for some accounts.",
-      "Important: Complete verification before departure if at all possible. An unverified account has severely restricted spending limits (often under ¥1,000 total)."
+      "Important: Complete verification before departure if at all possible. An unverified account may have restricted spending limits."
     ],
     "alternatives": [
       "WeChat Pay has the same GDPR limitation — same workarounds apply.",

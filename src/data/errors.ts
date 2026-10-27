@@ -94,7 +94,7 @@ export const errorEntries: ErrorEntry[] = [
       "Tap the affected card → Remove / Unlink.",
       "Re-add the same card. The 3D Secure prompt will reappear — complete it.",
       "Make sure your passport verification is still valid. If the app also asks to re-verify identity, do that first (see the identity re-verify guide).",
-      "Test with a small payment (under ¥20) before relying on it.",
+      "Test with a small payment before relying on it.",
     ],
     relatedSlugs: ["3d-secure-failed", "passport-verification-failed", "account-restricted-verify"],
     lastVerified: "2026-10",

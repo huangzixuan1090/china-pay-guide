@@ -5,13 +5,13 @@ export const metadata = {
   title: "Alipay & WeChat Pay Fees for Tourists in China",
   // H7: expanded to ~150 chars with concrete data points
   description:
-    "Alipay & WeChat Pay fees for tourists: transactions under ¥200 are free; over ¥200 charges ~3%. Single limits: ~¥3,000 (Alipay), ~¥6,500 (WeChat Pay).",
+    "Alipay & WeChat Pay fees for tourists: foreign-card payments up to ¥200 are free; above ¥200 a 3% fee applies to the full amount. Limit: US$5,000 per payment.",
   alternates: { canonical: "https://payinchina.app/fees" },
   // H9: page-level OG/Twitter
   openGraph: {
     title: "Alipay & WeChat Pay Fees for Tourists in China — China Pay Guide",
     description:
-      "Alipay & WeChat Pay fees for tourists: transactions under ¥200 are free; over ¥200 charges ~3%. Single limits: ~¥3,000 (Alipay), ~¥6,500 (WeChat Pay).",
+      "Alipay & WeChat Pay fees for tourists: foreign-card payments up to ¥200 are free; above ¥200 a 3% fee applies to the full amount. Limit: US$5,000 per payment.",
     url: "https://payinchina.app/fees",
     images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Alipay & WeChat Pay Fees & Limits" }],
   },
@@ -19,7 +19,7 @@ export const metadata = {
     card: "summary_large_image" as const,
     title: "Alipay & WeChat Pay Fees for Tourists in China — China Pay Guide",
     description:
-      "Alipay & WeChat Pay fees for tourists: transactions under ¥200 are free; over ¥200 charges ~3%. Single limits: ~¥3,000 (Alipay), ~¥6,500 (WeChat Pay).",
+      "Alipay & WeChat Pay fees for tourists: foreign-card payments up to ¥200 are free; above ¥200 a 3% fee applies to the full amount. Limit: US$5,000 per payment.",
     images: ["/og-image.jpg"],
   },
 };
@@ -44,15 +44,15 @@ export default function FeesPage() {
         <table className="w-full text-sm">
           <tbody className="divide-y divide-gray-100">
             <tr>
-              <td className="px-5 py-3 text-gray-700">Transactions under ¥200</td>
+              <td className="px-5 py-3 text-gray-700">Payments up to ¥200</td>
               <td className="px-5 py-3 text-right font-medium text-green-700">Free</td>
             </tr>
             <tr>
               <td className="px-5 py-3 text-gray-700">
-                Transactions over ¥200
+                Payments over ¥200
                 <span className="block text-xs text-gray-400 mt-0.5">3% on the <em>entire</em> amount — e.g. ¥250 → ¥7.50 fee</span>
               </td>
-              <td className="px-5 py-3 text-right font-medium text-gray-900">~3% of total</td>
+              <td className="px-5 py-3 text-right font-medium text-gray-900">3% of total</td>
             </tr>
             <tr>
               <td className="px-5 py-3 text-gray-700">P2P transfers to individuals</td>
@@ -64,25 +64,25 @@ export default function FeesPage() {
             </tr>
           </tbody>
         </table>
-        {/* H5: source citation for the ¥200 free threshold and ~3% fee */}
+        {/* Sources: ¥200 free threshold and 3% fee */}
         <div className="px-5 py-2.5 border-t border-gray-100 text-xs text-gray-400">
-          Source:{" "}
+          Sources:{" "}
           <a
-            href="https://global.alipay.com/platform/site/ihome"
+            href="https://posts.tenpay.com/posts/9e70c66564910e6002958e997eabb18b.html"
             target="_blank"
             rel="noopener noreferrer"
             className="underline hover:text-gray-600"
           >
-            Alipay help centre
+            WeChat Pay (Tenpay) notice, 15 Jan 2026
           </a>
           {" "}·{" "}
           <a
-            href="https://pay.weixin.qq.com/"
+            href="http://english.bjsjs.gov.cn/visitorguide/shoppinglist/202411/t20241112_87229.html"
             target="_blank"
             rel="noopener noreferrer"
             className="underline hover:text-gray-600"
           >
-            WeChat Pay official site
+            National Immigration Administration visitor guide, 12 Nov 2024 (covers Alipay and WeChat Pay)
           </a>
         </div>
       </div>
@@ -90,56 +90,72 @@ export default function FeesPage() {
       {/* Limits table */}
       <div className="bg-white border border-gray-200 rounded-xl overflow-hidden mb-6">
         <div className="px-5 py-3 bg-gray-50 border-b border-gray-200">
-          <h2 className="text-xs font-semibold text-gray-600 uppercase tracking-wide">Transaction limits (verified accounts)</h2>
+          <h2 className="text-xs font-semibold text-gray-600 uppercase tracking-wide">Transaction limits for foreign nationals</h2>
         </div>
         <table className="w-full text-sm">
-          <thead>
-            <tr className="border-b border-gray-100">
-              <th className="px-5 py-3 text-left text-xs text-gray-500 font-medium">Limit</th>
-              <th className="px-5 py-3 text-center text-xs text-gray-500 font-medium">Alipay</th>
-              <th className="px-5 py-3 text-center text-xs text-gray-500 font-medium">WeChat Pay</th>
-            </tr>
-          </thead>
           <tbody className="divide-y divide-gray-100">
             <tr>
               <td className="px-5 py-3 text-gray-700">Single transaction</td>
-              <td className="px-5 py-3 text-center font-medium text-gray-900">~¥3,000</td>
-              <td className="px-5 py-3 text-center font-medium text-gray-900">~¥6,500</td>
+              <td className="px-5 py-3 text-right font-medium text-gray-900">US$5,000</td>
             </tr>
             <tr>
-              <td className="px-5 py-3 text-gray-700">Monthly limit</td>
-              <td className="px-5 py-3 text-center font-medium text-gray-900">~¥50,000</td>
-              <td className="px-5 py-3 text-center font-medium text-gray-900">~¥50,000</td>
-            </tr>
-            <tr>
-              <td className="px-5 py-3 text-gray-700">Annual top-up limit</td>
-              <td className="px-5 py-3 text-center font-medium text-gray-900">¥60,000</td>
-              <td className="px-5 py-3 text-center font-medium text-gray-900">¥65,000</td>
+              <td className="px-5 py-3 text-gray-700">Annual cumulative</td>
+              <td className="px-5 py-3 text-right font-medium text-gray-900">US$50,000</td>
             </tr>
           </tbody>
         </table>
-        {/* H5: source citation for the ~¥3,000/~¥6,500 single-transaction limits */}
         <div className="px-5 py-2.5 border-t border-gray-100 text-xs text-gray-400">
-          Source:{" "}
+          Regulator-set limits for Alipay and WeChat Pay. The limit shown in your own app can be lower
+          depending on how your account is verified. Sources:{" "}
           <a
-            href="https://global.alipay.com/platform/site/ihome"
+            href="https://www.gov.cn/xinwen/jdzc/202403/content_6935621.htm"
             target="_blank"
             rel="noopener noreferrer"
             className="underline hover:text-gray-600"
           >
-            Alipay help centre
+            People's Bank of China briefing, 1 Mar 2024
           </a>
           {" "}·{" "}
           <a
-            href="https://pay.weixin.qq.com/"
+            href="http://english.bjsjs.gov.cn/visitorguide/shoppinglist/202411/t20241112_87229.html"
             target="_blank"
             rel="noopener noreferrer"
             className="underline hover:text-gray-600"
           >
-            WeChat Pay official site
+            National Immigration Administration visitor guide
+          </a>
+          {" "}·{" "}
+          <a
+            href="https://pay.weixin.qq.com/doc/user/4021838768"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline hover:text-gray-600"
+          >
+            WeChat Pay user manual
           </a>
         </div>
       </div>
+
+      <p className="text-xs text-gray-400 mb-6 -mt-2">
+        Transfers and red packets are not supported with foreign cards. Sources:{" "}
+          <a
+            href="https://www.alipayplus.com/pay-in-the-chinese-mainland/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline hover:text-gray-600"
+          >
+            Alipay+
+          </a>
+        {" "}·{" "}
+          <a
+            href="https://pay.weixin.qq.com/doc/user/4021838768"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline hover:text-gray-600"
+          >
+            WeChat Pay user manual
+          </a>
+      </p>
 
       {/* Merchant vs personal */}
       <div className="bg-white border border-gray-200 rounded-xl overflow-hidden mb-6">
@@ -170,7 +186,7 @@ export default function FeesPage() {
       </div>
 
       <div className="bg-amber-50 border border-amber-200 rounded-xl px-5 py-4 text-sm text-amber-900">
-        <strong>Note:</strong> Fee policies can change. The free-under-¥200 rule has been in place since late 2023. Always check the Alipay or WeChat app's own fee disclosure for current terms.
+        <strong>Note:</strong> Fee policies can change. Always check the Alipay or WeChat app's own fee disclosure for current terms.
       </div>
     </div>
   );

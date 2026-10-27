@@ -5,13 +5,13 @@ export const metadata = {
   title: { absolute: "Alipay & WeChat Pay Not Working? Emergency Options for Tourists" },
   // H7: expanded to ~159 chars
   description:
-    "Alipay and WeChat Pay not working? Six emergency options for tourists: cash from ATMs (¥20–35 fee), card payments at hotels, and more backup methods explained.",
+    "Alipay and WeChat Pay not working? Six emergency options for tourists: cash from ATMs, card payments at hotels, the other app, and more backup methods explained.",
   alternates: { canonical: "https://payinchina.app/emergency" },
   // H9: page-level OG/Twitter
   openGraph: {
     title: "Alipay & WeChat Pay Not Working? Emergency Options for Tourists",
     description:
-      "Alipay and WeChat Pay not working? Six emergency options for tourists: cash from ATMs (¥20–35 fee), card payments at hotels, and more backup methods explained.",
+      "Alipay and WeChat Pay not working? Six emergency options for tourists: cash from ATMs, card payments at hotels, the other app, and more backup methods explained.",
     url: "https://payinchina.app/emergency",
     images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Emergency payment options in China" }],
   },
@@ -19,7 +19,7 @@ export const metadata = {
     card: "summary_large_image" as const,
     title: "Alipay & WeChat Pay Not Working? Emergency Options for Tourists",
     description:
-      "Alipay and WeChat Pay not working? Six emergency options for tourists: cash from ATMs (¥20–35 fee), card payments at hotels, and more backup methods explained.",
+      "Alipay and WeChat Pay not working? Six emergency options for tourists: cash from ATMs, card payments at hotels, the other app, and more backup methods explained.",
     images: ["/og-image.jpg"],
   },
 };
@@ -47,7 +47,7 @@ export default function EmergencyPage() {
             </div>
           </div>
           <ul className="text-sm text-gray-700 space-y-1.5">
-            <li className="flex gap-2"><span className="text-gray-300">•</span> Carry ¥500–1000 (about $70–140 USD) for the first few days.</li>
+            <li className="flex gap-2"><span className="text-gray-300">•</span> Carry some cash for the first few days.</li>
             <li className="flex gap-2"><span className="text-gray-300">•</span> Exchange at the airport on arrival (worse rate but convenient), or at Bank of China / ICBC branches in the city.</li>
             <li className="flex gap-2"><span className="text-gray-300">•</span> Works at: restaurants, taxis, large stores, convenience stores, and most hotels.</li>
             <li className="flex gap-2"><span className="text-gray-300 text-amber-500">!</span> <span className="text-amber-800">Doesn't work for: shared bikes, shared power banks, some small street stalls that went fully cashless.</span></li>
@@ -64,22 +64,22 @@ export default function EmergencyPage() {
           </div>
           <ul className="text-sm text-gray-700 space-y-1.5">
             <li className="flex gap-2"><span className="text-gray-300">•</span> Bank of China, ICBC, China Construction Bank ATMs accept Visa and Mastercard.</li>
-            <li className="flex gap-2"><span className="text-gray-300">•</span> Fee: roughly ¥20–35 per withdrawal. Withdraw ¥1000–2000 at a time to minimize fee-per-yuan.</li>
+            <li className="flex gap-2"><span className="text-gray-300">•</span> Fees are set by your card-issuing bank. Bank of China limits a single foreign-card ATM withdrawal to ¥3,000.</li>
             <li className="flex gap-2"><span className="text-gray-300">•</span> Look for the Visa/Mastercard logos on the ATM before inserting your card.</li>
             <li className="flex gap-2"><span className="text-gray-300 text-amber-500">!</span> <span className="text-amber-800">Your home bank may also charge a foreign ATM fee on top. Check before your trip.</span></li>
           </ul>
-          {/* H5: source citation for the ¥20–35 ATM fee estimate */}
+          {/* Source: BoC ATM page */}
           <p className="text-xs text-gray-400 mt-2">
-            ATM fee estimate.{" "}
+            Source:{" "}
             <a
-              href="https://global.alipay.com/platform/site/ihome"
+              href="https://www.bankofchina.com/english/individuals/pbk/sch/202601/t20260105_25639179.html"
               target="_blank"
               rel="noopener noreferrer"
               className="underline hover:text-gray-600"
             >
-              See the official help centre
-            </a>{" "}
-            for current Alipay guidance, and verify ATM fees with your bank before travel.
+              Bank of China, ATM services for foreign cards
+            </a>
+            .
           </p>
         </div>
 

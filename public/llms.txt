@@ -21,8 +21,8 @@
 - **Alipay vs AlipayHK**: tourists need the mainland Alipay (blue icon), NOT AlipayHK
 - **VPN warning**: always turn off VPN before opening Alipay or WeChat Pay
 - **3D Secure**: must be enabled on your foreign card before linking — this is the #1 hidden cause of card rejection
-- **Fees**: transactions under ¥200 are free; over ¥200 incurs ~3% fee on the **entire** amount (e.g. ¥250 → ¥7.50 fee)
-- **Single transaction limit**: Alipay ~¥3,000; WeChat Pay ~¥6,500 (not a unified ¥5,000)
+- **Fees**: payments of ¥200 or less are free; over ¥200 incurs a 3% fee on the **entire** amount (e.g. ¥250 → ¥7.50 fee)
+- **Limits for foreign nationals**: US$5,000 per transaction, US$50,000 per year (People's Bank of China, March 2024); the limit shown in your own app can be lower
 - **P2P transfers**: not available with foreign-card tourist mode
 - **Passport verification tip**: lay passport flat on dark surface, use indirect daylight, avoid glare
 - **Account restriction**: stop retrying immediately — repeated failed attempts extend the restriction
@@ -64,10 +64,10 @@ Usually the issuing bank blocking the transaction, not the app. Call your bank b
 Stop retrying payments immediately. Open the app and follow the in-app verification prompt. If told to wait, wait the full period. Contact @AlipayGlobal on X if restriction doesn't lift after 48 hours.
 
 **What are the fees?**
-Under ¥200 per transaction: free. Over ¥200: ~3% service fee. Single transaction max: ¥5,000. Annual top-up limit: ¥50,000. P2P transfers to individuals: not available.
+Up to ¥200 per transaction: free. Over ¥200: 3% service fee on the full amount. Limits for foreign nationals: US$5,000 per transaction, US$50,000 per year. P2P transfers to individuals: not available.
 
 **What if nothing works?**
-Bring ¥500–1000 RMB cash. Use Bank of China or ICBC ATMs (accept Visa/Mastercard, ~¥20–35 fee per withdrawal). Ask hotel front desk to pay on your behalf and reimburse in cash. Most 3-star+ hotels accept Visa/Mastercard directly at the front desk.
+Bring some RMB cash. Use Bank of China or ICBC ATMs (accept Visa/Mastercard; the fee is set by your card issuer). Ask hotel front desk to pay on your behalf and reimburse in cash. Most 3-star+ hotels accept Visa/Mastercard directly at the front desk.
 
 **Do I need a VPN to use Alipay in China?**
 No. Turn your VPN off before using Alipay or WeChat Pay. VPNs cause login failures, crashes, and payment declines.
