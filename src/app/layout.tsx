@@ -85,6 +85,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 <a href="/emergency" className="hover:text-white transition-colors">Emergency</a>
                 <a href="/fees" className="hover:text-white transition-colors">Fees &amp; Limits</a>
               </div>
+              <div className="flex flex-col gap-2">
+                <span className="text-white/20 text-xs uppercase tracking-widest mb-1">Site</span>
+                <a href="/about" className="hover:text-white transition-colors">About</a>
+                <a href="/privacy" className="hover:text-white transition-colors">Privacy</a>
+              </div>
             </div>
           </div>
         </footer>
