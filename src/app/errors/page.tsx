@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { errorEntries, ERROR_CATEGORIES } from "@/data/errors";
 import type { Metadata } from "next";
+import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 
 export const metadata: Metadata = {
   title: "Error & Decline Message Lookup",
@@ -12,10 +13,18 @@ export const metadata: Metadata = {
 export default function ErrorsPage() {
   return (
     <div className="max-w-3xl mx-auto px-4 py-10">
+      {/* M1: BreadcrumbList JSON-LD */}
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Home", url: "https://payinchina.app" },
+          { name: "Error & Decline Message Lookup", url: "https://payinchina.app/errors" },
+        ]}
+      />
       <Link href="/" className="text-sm text-gray-400 hover:text-gray-600 mb-4 inline-flex items-center gap-1">
         ← Home
       </Link>
       <h1 className="text-2xl font-bold text-gray-900 mb-2">Error &amp; Decline Message Lookup</h1>
+      {/* M7: subtitle already contains "Verified October 2026" */}
       <p className="text-gray-500 text-sm mb-8">
         See a message on Alipay or WeChat Pay? Find it below for the cause and fix. Verified October 2026.
       </p>

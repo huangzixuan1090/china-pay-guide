@@ -1,6 +1,7 @@
-import Link from "next/link";
 import { notFound } from "next/navigation";
+import Link from "next/link";
 import { faqItems } from "@/data/faq";
+import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 
 const BASE_URL = "https://payinchina.app";
 
@@ -36,31 +37,45 @@ export default async function FaqDetailPage({ params }: { params: Promise<{ slug
     .map((s) => faqItems.find((f) => f.slug === s))
     .filter(Boolean);
 
-  // JSON-LD: FAQPage schema — makes Google show rich results
-  const answerText = item.steps && item.steps.length > 0
-    ? `${item.shortAnswer} ${item.steps.map((s, i) => `${i + 1}. ${s}`).join(" ")}`
-    : item.shortAnswer;
+  const url = `${BASE_URL}/faq/${item.slug}`;
 
-  const jsonLd = {
+  // M2: Article schema replaces per-question FAQPage on detail pages
+  const dateModified = /^\d{4}-\d{2}-\d{2}$/.test(item.lastVerified)
+    ? item.lastVerified
+    : "2026-10-27";
+
+  const articleJsonLd = {
     "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: [
-      {
-        "@type": "Question",
-        name: item.question,
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: answerText,
-        },
-      },
-    ],
+    "@type": "Article",
+    headline: item.question,
+    url,
+    dateModified,
+    author: {
+      "@type": "Organization",
+      name: "China Pay Guide",
+      url: BASE_URL,
+    },
+    publisher: {
+      "@type": "Organization",
+      name: "China Pay Guide",
+      url: BASE_URL,
+    },
   };
 
   return (
     <div className="max-w-2xl mx-auto px-4 py-10">
+      {/* M1: BreadcrumbList JSON-LD */}
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Home", url: BASE_URL },
+          { name: "FAQ", url: `${BASE_URL}/faq` },
+          { name: item.question, url },
+        ]}
+      />
+      {/* M2: Article schema */}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
       />
       <Link href="/faq" className="text-sm text-gray-400 hover:text-gray-600 mb-4 inline-flex items-center gap-1">
         ← All FAQs

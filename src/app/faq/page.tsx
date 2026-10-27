@@ -1,9 +1,10 @@
 import Link from "next/link";
 import { faqItems, FAQ_CATEGORIES } from "@/data/faq";
+import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 
 export const metadata = {
   // H6: title without duplicate suffix (template appends " — China Pay Guide")
-  title: "Alipay & WeChat Pay FAQ for China Tourists",
+  title: "Alipay & WeChat Pay FAQ for Tourists in China",
   // H7: expanded to 150-160 chars
   description:
     "All Alipay and WeChat Pay questions for tourists in China, by topic: card linking, account restrictions, fees, setup steps, and common payment failures.",
@@ -41,12 +42,21 @@ const faqPageJsonLd = {
 export default function FaqPage() {
   return (
     <div className="max-w-3xl mx-auto px-4 py-10">
+      {/* M1: BreadcrumbList JSON-LD */}
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Home", url: "https://payinchina.app" },
+          { name: "FAQ", url: "https://payinchina.app/faq" },
+        ]}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqPageJsonLd) }}
       />
       {/* H8: keyword-rich H1 */}
-      <h1 className="text-2xl font-bold text-gray-900 mb-2">Alipay &amp; WeChat Pay FAQ for Tourists in China</h1>
+      <h1 className="text-2xl font-bold text-gray-900 mb-1">Alipay &amp; WeChat Pay FAQ for Tourists in China</h1>
+      {/* M7: visible last-updated date */}
+      <p className="text-gray-400 text-xs mb-2">Last updated: October 2026</p>
       <p className="text-gray-500 text-sm mb-10">All {faqItems.length} questions, organized by topic.</p>
 
       <div className="space-y-10">
@@ -78,6 +88,21 @@ export default function FaqPage() {
             </div>
           );
         })}
+      </div>
+
+      {/* M8: CTA to diagnostic tool */}
+      <div
+        className="mt-12 rounded-xl px-5 py-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3"
+        style={{ background: "#111" }}
+      >
+        <p className="text-white text-sm">Still stuck? The step-by-step diagnostic tool gives you a specific fix.</p>
+        <Link
+          href="/diagnose"
+          className="text-sm font-semibold px-4 py-2 rounded-full flex-shrink-0"
+          style={{ background: "#c8ff00", color: "#111" }}
+        >
+          Still stuck? Use the diagnostic tool →
+        </Link>
       </div>
     </div>
   );

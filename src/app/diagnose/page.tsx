@@ -1,11 +1,45 @@
 import { Suspense } from "react";
 import DiagnoseTool from "@/components/DiagnoseTool";
+import type { Metadata } from "next";
+import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 
-export const metadata = {
-  title: "Diagnose Payment Issues",
-  description:
-    "Answer a few questions and get a specific fix for your Alipay or WeChat Pay problem in China.",
-  alternates: { canonical: "https://payinchina.app/diagnose" },
+const BASE_URL = "https://payinchina.app";
+
+// M9: noindex,follow when ?start= or ?path= params are present
+export async function generateMetadata({
+  searchParams,
+}: {
+  searchParams: Promise<{ start?: string; path?: string }>;
+}): Promise<Metadata> {
+  const params = await searchParams;
+  const hasQueryParams = !!(params.start || params.path);
+  return {
+    title: "Diagnose Payment Issues",
+    description:
+      "Answer a few questions and get a specific fix for your Alipay or WeChat Pay problem in China.",
+    alternates: { canonical: `${BASE_URL}/diagnose` },
+    ...(hasQueryParams ? { robots: { index: false, follow: true } } : {}),
+  };
+}
+
+// M4: WebApplication schema for the diagnostic tool
+const webAppJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  name: "China Pay Diagnostic Tool",
+  url: `${BASE_URL}/diagnose`,
+  applicationCategory: "UtilityApplication",
+  operatingSystem: "Web",
+  offers: {
+    "@type": "Offer",
+    price: "0",
+    priceCurrency: "USD",
+  },
+  publisher: {
+    "@type": "Organization",
+    name: "China Pay Guide",
+    url: BASE_URL,
+  },
 };
 
 // searchParams must be read inside a Suspense boundary so Next.js doesn't
@@ -37,9 +71,27 @@ export default function DiagnosePage({
   searchParams: Promise<{ path?: string; start?: string }>;
 }) {
   return (
-    <Suspense fallback={<DiagnoseSkeleton />}>
-      <DiagnoseContent searchParams={searchParams} />
-    </Suspense>
+    <>
+      {/* M4: WebApplication JSON-LD */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(webAppJsonLd) }}
+      />
+      {/* M1: BreadcrumbList JSON-LD */}
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Home", url: BASE_URL },
+          { name: "Diagnose Payment Issues", url: `${BASE_URL}/diagnose` },
+        ]}
+      />
+      {/* M7: last-updated visible to crawlers above the interactive tool */}
+      <p className="max-w-2xl mx-auto px-4 pt-6 pb-0 text-gray-400 text-xs">
+        Last updated: October 2026
+      </p>
+      <Suspense fallback={<DiagnoseSkeleton />}>
+        <DiagnoseContent searchParams={searchParams} />
+      </Suspense>
+    </>
   );
 }
 

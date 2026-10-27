@@ -1,4 +1,5 @@
 import Link from "next/link";
+import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 
 export const metadata = {
   // H6: standalone absolute title (no template suffix) — 63 chars
@@ -27,14 +28,31 @@ export const metadata = {
 export default function EmergencyPage() {
   return (
     <div className="max-w-2xl mx-auto px-4 py-10">
+      {/* M1: BreadcrumbList JSON-LD */}
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Home", url: "https://payinchina.app" },
+          { name: "Emergency payment options", url: "https://payinchina.app/emergency" },
+        ]}
+      />
       <Link href="/" className="text-sm text-gray-400 hover:text-gray-600 mb-4 inline-flex items-center gap-1">
         ← Home
       </Link>
       {/* H8: keyword-rich H1 */}
-      <h1 className="text-2xl font-bold text-gray-900 mb-2">Payment Not Working in China? Emergency Alternatives</h1>
+      <h1 className="text-2xl font-bold text-gray-900 mb-1">Payment Not Working in China? Emergency Alternatives</h1>
+      {/* M7: visible last-updated date */}
+      <p className="text-gray-400 text-xs mb-2">Last updated: October 2026</p>
       <p className="text-gray-500 text-sm mb-8">
-        If both apps are down or restricted, here's how to get through the day.
+        If both apps are down or restricted, here&apos;s how to get through the day.
       </p>
+
+      {/* M8: CTA at top — try diagnosing first */}
+      <div className="bg-blue-50 border border-blue-200 rounded-xl px-5 py-4 mb-8 text-sm text-blue-900">
+        Not sure it&apos;s really an emergency?{" "}
+        <Link href="/diagnose" className="font-semibold underline hover:text-blue-700">
+          Try diagnosing your problem first →
+        </Link>
+      </div>
 
       <div className="space-y-4">
 
@@ -50,7 +68,7 @@ export default function EmergencyPage() {
             <li className="flex gap-2"><span className="text-gray-300">•</span> Carry some cash for the first few days.</li>
             <li className="flex gap-2"><span className="text-gray-300">•</span> Exchange at the airport on arrival (worse rate but convenient), or at Bank of China / ICBC branches in the city.</li>
             <li className="flex gap-2"><span className="text-gray-300">•</span> Works at: restaurants, taxis, large stores, convenience stores, and most hotels.</li>
-            <li className="flex gap-2"><span className="text-gray-300 text-amber-500">!</span> <span className="text-amber-800">Doesn't work for: shared bikes, shared power banks, some small street stalls that went fully cashless.</span></li>
+            <li className="flex gap-2"><span className="text-gray-300 text-amber-500">!</span> <span className="text-amber-800">Doesn&apos;t work for: shared bikes, shared power banks, some small street stalls that went fully cashless.</span></li>
           </ul>
         </div>
 
@@ -103,12 +121,12 @@ export default function EmergencyPage() {
             <span className="text-2xl">💳</span>
             <div>
               <h2 className="font-semibold text-gray-900">International card at POS terminals</h2>
-              <p className="text-xs text-gray-500">Works in more places than you'd expect</p>
+              <p className="text-xs text-gray-500">Works in more places than you&apos;d expect</p>
             </div>
           </div>
           <ul className="text-sm text-gray-700 space-y-1.5">
             <li className="flex gap-2"><span className="text-gray-300">•</span> International hotels, large mall chains, and upscale restaurants accept Visa/Mastercard directly.</li>
-            <li className="flex gap-2"><span className="text-gray-300">•</span> If your card has UnionPay (common outside the US), it's even more widely accepted at Chinese POS terminals.</li>
+            <li className="flex gap-2"><span className="text-gray-300">•</span> If your card has UnionPay (common outside the US), it&apos;s even more widely accepted at Chinese POS terminals.</li>
             <li className="flex gap-2"><span className="text-gray-300">•</span> Apple Pay / Google Pay work wherever contactless terminals exist, using your linked Visa/Mastercard.</li>
           </ul>
         </div>
@@ -122,7 +140,7 @@ export default function EmergencyPage() {
             </div>
           </div>
           <ul className="text-sm text-gray-700 space-y-1.5">
-            <li className="flex gap-2"><span className="text-gray-300">•</span> Always have both apps set up if possible — they're independent systems with separate restriction logic.</li>
+            <li className="flex gap-2"><span className="text-gray-300">•</span> Always have both apps set up if possible — they&apos;re independent systems with separate restriction logic.</li>
             <li className="flex gap-2"><span className="text-gray-300">•</span> If one account gets restricted, the other usually still works.</li>
             <li className="flex gap-2"><span className="text-gray-300">•</span> Most merchants with a QR code display both — look for the second QR on the same device/stand.</li>
           </ul>
@@ -146,7 +164,7 @@ export default function EmergencyPage() {
 
         {/* eSIM natural placement */}
         <div className="bg-blue-50 border border-blue-200 rounded-xl px-5 py-4 text-sm text-blue-900">
-          <strong>A note on connectivity:</strong> Many payment failures happen when you're on weak hotel Wi-Fi. A China eSIM keeps you on a reliable 4G/5G connection everywhere.{" "}
+          <strong>A note on connectivity:</strong> Many payment failures happen when you&apos;re on weak hotel Wi-Fi. A China eSIM keeps you on a reliable 4G/5G connection everywhere.{" "}
           <a
             href="https://www.airalo.com/china"
             target="_blank"
@@ -156,6 +174,19 @@ export default function EmergencyPage() {
             Airalo China eSIM
           </a>{" "}
           is a simple option. (Affiliate link.)
+        </div>
+      </div>
+
+      {/* M12: contextual cross-links */}
+      <div className="mt-10 border-t border-gray-200 pt-6">
+        <h2 className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-3">Related</h2>
+        <div className="flex flex-col gap-2 text-sm">
+          <Link href="/diagnose" className="text-blue-700 hover:text-blue-900">
+            › Run the step-by-step diagnosis to pinpoint your issue
+          </Link>
+          <Link href="/guides/setup" className="text-blue-700 hover:text-blue-900">
+            › Haven&apos;t set up Alipay or WeChat Pay yet? Start here
+          </Link>
         </div>
       </div>
     </div>

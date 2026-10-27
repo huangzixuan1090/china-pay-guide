@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import diagnosisData from "@/data/diagnosis.json";
 import type { Metadata } from "next";
+import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 
 const BASE_URL = "https://payinchina.app";
 
@@ -78,6 +79,14 @@ export default async function DiagnoseSlugPage({
 
   return (
     <>
+      {/* M1: BreadcrumbList JSON-LD */}
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Home", url: BASE_URL },
+          { name: "Diagnose Payment Issues", url: `${BASE_URL}/diagnose` },
+          { name: node.title ?? slug, url: `${BASE_URL}/diagnose/${slug}` },
+        ]}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -96,6 +105,8 @@ export default async function DiagnoseSlugPage({
               Diagnosis result
             </div>
             <h1 className="text-2xl font-bold text-gray-900">{node.title}</h1>
+            {/* M7: last-updated date */}
+            <p className="text-gray-400 text-xs mt-1">Last updated: October 2026</p>
           </div>
 
           <div className="px-6 py-5 space-y-6">

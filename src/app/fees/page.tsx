@@ -1,4 +1,5 @@
 import Link from "next/link";
+import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 
 export const metadata = {
   // H6: keyword-rich title, ~64 chars with template suffix
@@ -27,6 +28,13 @@ export const metadata = {
 export default function FeesPage() {
   return (
     <div className="max-w-2xl mx-auto px-4 py-10">
+      {/* M1: BreadcrumbList JSON-LD */}
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Home", url: "https://payinchina.app" },
+          { name: "Fees & Limits", url: "https://payinchina.app/fees" },
+        ]}
+      />
       <Link href="/" className="text-sm text-gray-400 hover:text-gray-600 mb-4 inline-flex items-center gap-1">
         ← Home
       </Link>
@@ -113,7 +121,7 @@ export default function FeesPage() {
             rel="noopener noreferrer"
             className="underline hover:text-gray-600"
           >
-            People's Bank of China briefing, 1 Mar 2024
+            People&apos;s Bank of China briefing, 1 Mar 2024
           </a>
           {" "}·{" "}
           <a
@@ -185,8 +193,36 @@ export default function FeesPage() {
         </table>
       </div>
 
-      <div className="bg-amber-50 border border-amber-200 rounded-xl px-5 py-4 text-sm text-amber-900">
-        <strong>Note:</strong> Fee policies can change. Always check the Alipay or WeChat app's own fee disclosure for current terms.
+      <div className="bg-amber-50 border border-amber-200 rounded-xl px-5 py-4 text-sm text-amber-900 mb-8">
+        <strong>Note:</strong> Fee policies can change. Always check the Alipay or WeChat app&apos;s own fee disclosure for current terms.
+      </div>
+
+      {/* M12: contextual cross-links */}
+      <div className="border-t border-gray-200 pt-6 mb-8">
+        <h2 className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-3">Related</h2>
+        <div className="flex flex-col gap-2 text-sm">
+          <Link href="/faq/fees-and-limits" className="text-blue-700 hover:text-blue-900">
+            › FAQ: What are the fees and limits for foreign cards?
+          </Link>
+          <Link href="/guides/setup" className="text-blue-700 hover:text-blue-900">
+            › Setup guide: how to link your card before you travel
+          </Link>
+        </div>
+      </div>
+
+      {/* M8: CTA to emergency page */}
+      <div
+        className="rounded-xl px-5 py-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3"
+        style={{ background: "#111" }}
+      >
+        <p className="text-white text-sm">Fees not the issue? Check the emergency backup options.</p>
+        <Link
+          href="/emergency"
+          className="text-sm font-semibold px-4 py-2 rounded-full flex-shrink-0"
+          style={{ background: "#c8ff00", color: "#111" }}
+        >
+          Need emergency alternatives? →
+        </Link>
       </div>
     </div>
   );

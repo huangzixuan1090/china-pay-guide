@@ -35,8 +35,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }));
 
+  // M9: exclude /diagnose/test from sitemap — "result_test" is the "ready to test
+  // your setup" leaf node, not a dev/test route (the page is live and user-facing),
+  // but its short slug looks spammy and it is reachable via the interactive tool.
   const diagnoseResultRoutes: MetadataRoute.Sitemap = Object.values(diagnosis)
-    .filter((n) => n.isResult)
+    .filter((n) => n.isResult && n.id !== "result_test")
     .map((n) => ({
       url: `${BASE_URL}/diagnose/${n.id.replace(/^result_/, "").replace(/_/g, "-")}`,
       lastModified: new Date("2026-10-25"),

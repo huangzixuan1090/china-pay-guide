@@ -3,6 +3,7 @@ import Link from "next/link";
 import { errorEntries } from "@/data/errors";
 import { faqItems } from "@/data/faq";
 import type { Metadata } from "next";
+import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 
 export async function generateStaticParams() {
   return errorEntries.map((e) => ({ slug: e.slug }));
@@ -71,6 +72,14 @@ export default async function ErrorPage({
 
   return (
     <>
+      {/* M1: BreadcrumbList JSON-LD */}
+      <BreadcrumbJsonLd
+        items={[
+          { name: "Home", url: "https://payinchina.app" },
+          { name: "Error & Decline Message Lookup", url: "https://payinchina.app/errors" },
+          { name: entry.message, url: `https://payinchina.app/errors/${slug}` },
+        ]}
+      />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <div className="max-w-2xl mx-auto px-4 py-10">
         <Link href="/errors" className="text-sm text-gray-400 hover:text-gray-600 mb-4 inline-flex items-center gap-1">
@@ -155,4 +164,3 @@ export default async function ErrorPage({
     </>
   );
 }
-
