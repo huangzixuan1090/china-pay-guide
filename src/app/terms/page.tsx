@@ -6,7 +6,7 @@ const BASE_URL = "https://payinchina.app";
 export const metadata = {
   title: "Terms of Use",
   description:
-    "Terms of use for China Pay Guide — informational purposes, disclaimers, affiliate links, and limitation of liability.",
+    "Terms of use for China Pay Guide — informational purposes, disclaimers, and limitation of liability.",
   alternates: { canonical: `${BASE_URL}/terms` },
 };
 
@@ -59,21 +59,6 @@ export default function TermsPage() {
           China Pay Guide is an independently operated reference site. It is not affiliated with,
           sponsored by, or endorsed by Alipay, WeChat Pay, Ant Group, Tencent, or any payment
           provider. Brand names are used purely for descriptive identification.
-        </p>
-      </div>
-
-      {/* Affiliate links */}
-      <div className="bg-white border border-gray-200 rounded-xl px-5 py-5 mb-5">
-        <h2 className="text-xs font-semibold text-gray-600 uppercase tracking-wide mb-3">
-          Affiliate link disclosure
-        </h2>
-        <p className="text-sm text-gray-700 leading-relaxed">
-          Some links on this site — for example links to eSIM providers — are affiliate links
-          marked with{" "}
-          <code className="bg-gray-100 px-1 rounded text-xs">rel=&quot;sponsored&quot;</code> and
-          an inline note. If you make a purchase through one of those links, this site may earn a
-          small commission at no extra cost to you. Affiliate links do not influence which products
-          or services are described in the guides.
         </p>
       </div>
 

@@ -84,17 +84,6 @@ export default function AboutPage() {
           github.com/huangzixuan1090/china-pay-guide/issues →
         </a>
       </div>
-
-      {/* Affiliate disclosure */}
-      <div className="bg-amber-50 border border-amber-200 rounded-xl px-5 py-4 text-sm text-amber-900">
-        <strong>Affiliate link disclosure.</strong> Some pages on this site include links to
-        Airalo (an eSIM provider) marked with{" "}
-        <code className="bg-amber-100 px-1 rounded text-xs">rel=&quot;sponsored&quot;</code> and
-        an inline note. If you purchase through one of those links we may receive a small
-        commission at no additional cost to you. Airalo is mentioned because a stable data
-        connection matters for mobile payments — not as an endorsement of any specific product.
-        Non-affiliate alternatives are not excluded from the content.
-      </div>
     </div>
   );
 }

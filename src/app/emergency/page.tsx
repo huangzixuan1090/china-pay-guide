@@ -161,20 +161,6 @@ export default function EmergencyPage() {
             <li className="flex gap-2"><span className="text-gray-300">•</span> For these, rely on hotel concierge, a local friend, or a tour guide.</li>
           </ul>
         </div>
-
-        {/* eSIM natural placement */}
-        <div className="bg-blue-50 border border-blue-200 rounded-xl px-5 py-4 text-sm text-blue-900">
-          <strong>A note on connectivity:</strong> Many payment failures happen when you&apos;re on weak hotel Wi-Fi. A China eSIM keeps you on a reliable 4G/5G connection everywhere.{" "}
-          <a
-            href="https://www.airalo.com/china"
-            target="_blank"
-            rel="noopener noreferrer sponsored"
-            className="underline hover:text-blue-700"
-          >
-            Airalo China eSIM
-          </a>{" "}
-          is a simple option. (Affiliate link.)
-        </div>
       </div>
 
       {/* M12: contextual cross-links */}

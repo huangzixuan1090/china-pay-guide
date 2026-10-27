@@ -250,21 +250,6 @@ export default function SetupGuidePage() {
           </ul>
         </div>
 
-        {/* M10: Airalo affiliate disclosure — wording matches /about */}
-        <div className="bg-blue-50 border border-blue-200 rounded-xl px-5 py-4 text-sm text-blue-900">
-          <strong>Stable data matters for payments.</strong> Alipay and WeChat Pay require a live internet connection to process. A China eSIM avoids depending on hotel Wi-Fi at checkout.{" "}
-          <a
-            href="https://www.airalo.com/china"
-            target="_blank"
-            rel="noopener noreferrer sponsored"
-            className="underline hover:text-blue-700"
-          >
-            Airalo China eSIM
-          </a>{" "}
-          works well for most devices.{" "}
-          <span className="italic">(Affiliate link — we may receive a small commission at no additional cost to you.)</span>
-        </div>
-
         {/* M12: cross-links to relevant FAQ pages */}
         <div className="border-t border-gray-200 pt-6">
           <h2 className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-3">Common questions about setup</h2>

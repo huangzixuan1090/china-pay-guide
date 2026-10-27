@@ -110,7 +110,7 @@ export default function PrivacyPage() {
           Third-party links
         </h2>
         <p className="text-sm text-gray-700 leading-relaxed">
-          Some pages contain links to external sites (for example Airalo). When you follow an
+          Some pages contain links to external sites. When you follow an
           external link you leave this site, and the third party's own privacy policy applies.
           This site has no control over, and accepts no responsibility for, the content or
           privacy practices of any linked external site.
