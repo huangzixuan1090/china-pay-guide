@@ -137,7 +137,7 @@ export default function PrivacyPage() {
         <p className="text-sm text-gray-700 leading-relaxed">
           In practice, the feedback widget does not collect any identifier that would let us
           link a record back to you. If you submitted free-text feedback and wish to have it
-          removed, please open an issue (see Contact below) with the approximate date and page
+          removed, please email us or open an issue (see Contact below) with the approximate date and page
           URL, and we will delete the record to the extent it is still accessible.
         </p>
       </div>
@@ -148,7 +148,11 @@ export default function PrivacyPage() {
           Contact
         </h2>
         <p className="text-sm text-gray-700 leading-relaxed mb-2">
-          For any privacy-related questions or requests, please use the public issue tracker:
+          For any privacy-related questions or requests, please email{" "}
+          <a href="mailto:19921836525@163.com" className="underline hover:text-gray-900">
+            19921836525@163.com
+          </a>{" "}
+          or use the public issue tracker:
         </p>
         <a
           href="https://github.com/huangzixuan1090/china-pay-guide/issues"

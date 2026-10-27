@@ -43,7 +43,7 @@ export default function AboutPage() {
         <p className="text-sm text-gray-700 leading-relaxed">
           Every page shows a "Last verified" date so you can tell how recently the information
           was checked. Payment app policies change without notice — if something looks out of
-          date, please file an issue (see below).
+          date, please email us or file an issue (see below).
         </p>
       </div>
 
@@ -53,7 +53,8 @@ export default function AboutPage() {
           Project &amp; contact
         </h2>
         <p className="text-sm text-gray-700 leading-relaxed mb-3">
-          The site is maintained as an open project on GitHub under the account{" "}
+          China Pay Guide is written and maintained by Zixuan Huang (黄紫玄), an independent
+          developer based in Guangzhou, China. The source is hosted on GitHub under the account{" "}
           <a
             href="https://github.com/huangzixuan1090"
             target="_blank"
@@ -64,8 +65,15 @@ export default function AboutPage() {
           </a>
           .
         </p>
+        <p className="text-sm text-gray-700 leading-relaxed mb-1">
+          Email:{" "}
+          <a href="mailto:19921836525@163.com" className="underline hover:text-gray-900">
+            19921836525@163.com
+          </a>
+        </p>
         <p className="text-sm text-gray-700 leading-relaxed">
-          The only public contact channel is the issue tracker:
+          You can also report outdated information, suggest missing topics, or flag technical
+          problems on the public issue tracker:
         </p>
         <a
           href="https://github.com/huangzixuan1090/china-pay-guide/issues"
@@ -75,10 +83,6 @@ export default function AboutPage() {
         >
           github.com/huangzixuan1090/china-pay-guide/issues →
         </a>
-        <p className="text-sm text-gray-500 mt-3 leading-relaxed">
-          Use the issue tracker to report outdated information, suggest missing topics, or flag
-          technical problems. There is no private email or phone contact.
-        </p>
       </div>
 
       {/* Affiliate disclosure */}
