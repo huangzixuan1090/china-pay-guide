@@ -116,10 +116,10 @@
     "id": "result_register",
     "isResult": true,
     "title": "Can't register an account",
-    "cause": "Alipay registration usually requires a phone number. Foreign numbers work, but SMS delivery can be unreliable, and some users hit a 'region not supported' wall during initial signup.",
+    "cause": "Alipay registration usually requires a phone number. Foreign numbers work, but SMS delivery can be delayed or fail in some cases, and some users hit a 'region not supported' wall during initial signup.",
     "steps": [
       "Use your home country phone number with the correct country code — Alipay accepts most international numbers.",
-      "If SMS doesn't arrive, wait 60 seconds and tap 'resend'. After 3 failed attempts, switch networks (turn off VPN, try mobile data instead of Wi-Fi, or vice versa).",
+      "If SMS doesn't arrive, wait a moment and tap 'resend'. If it keeps failing, switch networks (turn off VPN, try mobile data instead of Wi-Fi, or vice versa).",
       "Make sure you're using the mainland Alipay app (blue icon), not AlipayHK.",
       "If it still fails, try registering with an email address instead of a phone number — some regions allow this.",
       "As a last resort, borrow a phone from a friend who already has Alipay and register on their device, then log in on yours."
@@ -140,7 +140,7 @@
       "The helper must have WeChat Pay enabled and an account older than 6 months.",
       "If you have no contact in China, register with your home number first — sometimes verification is skipped, sometimes it's mandatory. It varies.",
       "Once registered, set up WeChat Pay separately: Me → Services → Wallet → add a bank card.",
-      "Don't repeat failed registration attempts more than 3-4 times — WeChat may temporarily block the number for 24 hours."
+      "Don't repeat failed registration attempts — WeChat may temporarily block the number."
     ],
     "alternatives": [
       "Alipay is generally easier for foreigners to register without a sponsor — start there instead.",
@@ -152,7 +152,7 @@
     "id": "result_passport_verify",
     "isResult": true,
     "title": "Passport verification failed",
-    "cause": "The most common failure is a photo of the passport that doesn't meet the app's requirements — glare, blurry text, cropped edges, or wrong page. Alipay and WeChat both use OCR that's strict about legibility.",
+    "cause": "A common failure is a photo of the passport that doesn't meet the app's requirements — glare, blurry text, cropped edges, or wrong page. Alipay and WeChat both use OCR that's strict about legibility.",
     "steps": [
       "Photograph the passport photo page (the one with your face and details), not a random page.",
       "Lay the passport flat on a dark, non-reflective surface. Avoid holding it up — reflections on the laminate cause glare that fails OCR.",
@@ -162,7 +162,7 @@
       "Match the name exactly as written on the passport — middle names matter. Alipay compares this against the card you'll link."
     ],
     "alternatives": [
-      "If verification fails repeatedly over a day, wait 24 hours and try again — sometimes it's a temporary server-side issue.",
+      "If verification fails repeatedly, wait and try again after a break — sometimes it's a temporary server-side issue.",
       "Use the other app as backup while you sort this one out."
     ]
   },
@@ -171,17 +171,17 @@
     "id": "result_link_card",
     "isResult": true,
     "title": "Can't link your foreign bank card",
-    "cause": "Alipay and WeChat Pay support Visa and Mastercard for tourists, but card acceptance depends on your issuing bank's country and whether 3D Secure (Verified by Visa / Mastercard ID Check) is enabled. American Express and some prepaid/travel cards are often rejected.",
+    "cause": "Alipay and WeChat Pay support Visa and Mastercard for tourists, but card acceptance depends on your issuing bank's country and whether 3D Secure (Verified by Visa / Mastercard ID Check) is enabled. The official visitor guide also lists JCB, Diners Club, and Discover; American Express is not on that list. Prepaid and travel cards may be rejected.",
     "steps": [
-      "Confirm your card is Visa or Mastercard. Amex, JCB, Discover, and most prepaid travel cards (like Travelex) frequently fail.",
-      "Enable 3D Secure on your card through your bank's app or website before retrying — this is the #1 hidden cause of rejection.",
+      "Confirm your card is Visa or Mastercard (most widely supported). American Express is not on the official supported card list; prepaid travel cards may be rejected.",
+      "Enable 3D Secure on your card through your bank's app or website before retrying — this is a common hidden cause of rejection.",
       "Make sure international/online transactions are allowed on the card. Some banks block them by default.",
       "Enter your card details exactly as printed, including the middle name if it's on the card.",
       "Use a card from a major bank (Chase, HSBC, Barclays, etc.) if you have one — smaller credit unions and online-only banks have higher failure rates.",
       "Try a different Visa/Mastercard if the first one is rejected — the issue is often card-specific, not account-specific."
     ],
     "alternatives": [
-      "Link a Wise or Revolut Visa card — these work reliably for Alipay/WeChat tourist mode.",
+      "If your card is rejected, try a different Visa or Mastercard if you have one.",
       "If all cards fail, switch to cash for now and try linking again over Wi-Fi later."
     ]
   },
@@ -208,7 +208,7 @@
     "id": "result_app_issue",
     "isResult": true,
     "title": "App won't open or crashes",
-    "cause": "Most commonly a network or VPN issue. Alipay and WeChat both struggle to reach servers reliably through VPNs, and some VPN configs block the apps entirely. Outdated app versions also cause crashes.",
+    "cause": "Often a network or VPN issue. Alipay and WeChat both struggle to reach servers through VPNs, and some VPN configs block the apps entirely. Outdated app versions also cause crashes.",
     "steps": [
       "Turn off your VPN completely and retry. Alipay/WeChat work fine on Chinese networks without a VPN — the Great Firewall doesn't block payment apps.",
       "Update the app to the latest version from the App Store / official site.",
@@ -288,7 +288,7 @@
       "If it asks for identity re-verification, upload your passport photo again (follow the passport-verification guide — clean photo, no glare).",
       "If it says 'try again later', wait the full time shown (often 24 hours) without attempting any payment.",
       "Don't switch cards repeatedly or unlink/relink during a restriction — this looks like fraud and deepens it.",
-      "If 24 hours pass with no change, contact Alipay/WeChat support via the in-app help center, or message them on Twitter/X (AlipayGlobal / WeChatPay) — they respond to tourist account issues."
+      "If the restriction doesn't lift after the stated period, contact Alipay/WeChat support via the in-app help center, or message them on Twitter/X (AlipayGlobal / WeChatPay) — they respond to tourist account issues."
     ],
     "alternatives": [
       "Use the other app as your primary while one is restricted — set it up now if you haven't.",
@@ -301,12 +301,12 @@
     "id": "result_restricted_verify",
     "isResult": true,
     "title": "Asked to re-verify identity",
-    "cause": "This is the most common restriction type for tourists. The app wants a fresh passport upload to confirm you're the account holder, often triggered after a few days of use or a flagged transaction. It's not a ban — just a security check.",
+    "cause": "A common restriction type for tourists. The app wants a fresh passport upload to confirm you're the account holder, often triggered after a few days of use or a flagged transaction. It's not a ban — just a security check.",
     "steps": [
       "Follow the in-app prompt to re-upload your passport photo page.",
       "Use the same photo technique as initial verification: flat on a dark surface, even light, no glare, all corners visible, sharp text.",
       "Make sure the name matches your account and linked card exactly.",
-      "If verification keeps failing, the most common cause is glare on the passport laminate — change the light angle or take it in daylight near a window (not in direct sun).",
+      "If verification keeps failing, glare on the passport laminate is a common cause — change the light angle or take it in daylight near a window (not in direct sun).",
       "Submit and wait — verification usually completes in minutes but can take a few hours.",
       "Do not make payments until verification confirms."
     ],
@@ -419,7 +419,7 @@
     "id": "result_vpn_on",
     "isResult": true,
     "title": "VPN is causing the failure",
-    "cause": "Alipay and WeChat both route through Chinese servers. A VPN adds a foreign hop that trips risk control, fails location checks, and causes banks to flag the transaction as fraud. This is the single most common avoidable failure for tourists.",
+    "cause": "Alipay and WeChat both route through Chinese servers. A VPN adds a foreign hop that trips risk control, fails location checks, and causes banks to flag the transaction as fraud. This is a common avoidable failure for tourists.",
     "steps": [
       "Turn your VPN completely off — not just paused, fully disconnected.",
       "Close the payment app completely (force-quit on iOS/Android).",
@@ -429,7 +429,7 @@
     ],
     "alternatives": [
       "The apps work perfectly on Chinese networks without a VPN. The Great Firewall doesn't block payment apps.",
-      "If the app crashes on open, VPN is almost certainly the cause."
+      "If the app crashes on open, VPN is a likely cause — turn it off and retry."
     ]
   },
 
@@ -446,7 +446,7 @@
       "Retry the payment after hanging up. If it still declines, try linking a second card — acceptance is often card-specific."
     ],
     "alternatives": [
-      "Wise or Revolut Visa/Mastercard are reliable fallbacks if your main bank keeps blocking.",
+      "If your main bank keeps blocking, try a different Visa or Mastercard if you have one.",
       "Cash for this transaction while you sort out the card."
     ]
   },
@@ -460,28 +460,27 @@
       "Call your bank and ask: 'How are you coding Alipay/WeChat Pay transactions — as purchases or cash advances?'",
       "Ask them to reclassify these as regular purchase transactions, or enable cash advance if that's how they code it.",
       "For amounts over ¥200, a 3% service fee is added by Alipay/WeChat. Your bank sees a slightly higher amount — confirm your purchase limit covers it.",
-      "US credit unions and some Discover cards are the most common culprits. Debit cards and Chase/Citi cards usually code correctly."
+      "US credit unions and some Discover cards have been reported to miscode. Debit cards and major-bank cards tend to code correctly."
     ],
     "alternatives": [
       "Use a debit card instead — debit transactions are almost never classified as cash advances.",
-      "Wise (Mastercard debit) is a reliable fallback."
+      "A debit card from another major bank may code differently — try one if you have it."
     ]
   },
 
   "result_amex_unsupported": {
     "id": "result_amex_unsupported",
     "isResult": true,
-    "title": "American Express is not supported",
-    "cause": "American Express is not accepted in Alipay or WeChat Pay tourist mode. This is a hard limitation — not a bug or a settings issue. Only Visa and Mastercard work reliably.",
+    "title": "American Express may not be supported",
+    "cause": "American Express is not listed in the official visitor guide for Alipay or WeChat Pay tourist mode. Visa and Mastercard are the most widely supported options.",
     "steps": [
       "Get a Visa or Mastercard — most major banks issue both.",
-      "Wise (free, instant to get): sign up at wise.com, get a Mastercard debit card issued within days. Works reliably on Alipay and WeChat.",
-      "Revolut: Visa/Mastercard debit, also works well. Apply before your trip.",
+      "If you need an additional card, options like Wise (Mastercard debit) or Revolut (Visa/Mastercard debit) can be applied for before your trip.",
       "If you have a bank that issues Visa/Mastercard in addition to Amex, use that card instead."
     ],
     "alternatives": [
-      "Cash for now. Get a Visa or Mastercard debit before your next trip.",
-      "Wise and Revolut can usually be set up in 1-2 days — worth doing before you fly."
+      "Cash for now. Get a Visa or Mastercard before your next trip.",
+      "If you decide to get a Wise or Revolut card, apply before your trip to allow time for delivery."
     ]
   },
 
@@ -489,7 +488,7 @@
     "id": "result_prepaid_unsupported",
     "isResult": true,
     "title": "Prepaid and virtual cards don't work",
-    "cause": "Alipay and WeChat Pay tourist mode requires a real bank-issued physical Visa or Mastercard. Prepaid travel cards, virtual card numbers (Apple Pay, Google Pay, bank-generated), and airport-issued forex cards almost always fail — they lack the real-name binding that the apps require.",
+    "cause": "Alipay and WeChat Pay tourist mode requires a real bank-issued physical Visa or Mastercard. Prepaid travel cards, virtual card numbers (Apple Pay, Google Pay, bank-generated), and airport-issued forex cards may be rejected — they often lack the real-name binding that the apps require.",
     "steps": [
       "You need a physical Visa or Mastercard from a real bank — not a prepaid or virtual card.",
       "If you have a regular bank debit/credit card at home, use that instead.",
@@ -513,11 +512,11 @@
       "Find the security settings for your card — look for 'Verified by Visa', 'Mastercard ID Check', '3D Secure', or 'Online payment security'.",
       "Toggle it on. Some banks enable it instantly; others send a text to confirm.",
       "Return to Alipay/WeChat and retry adding the card — you'll now see a 3D Secure verification prompt (OTP by SMS or in-app approval) during card binding.",
-      "Complete that prompt within 60 seconds.",
+      "Complete that prompt promptly when it appears.",
       "If you can't find the 3D Secure setting, call your bank and ask them to enable it."
     ],
     "alternatives": [
-      "Wise and Revolut have 3D Secure enabled by default — use them if your bank makes this difficult."
+      "If your bank makes enabling 3D Secure difficult, try a different Visa or Mastercard."
     ]
   },
 

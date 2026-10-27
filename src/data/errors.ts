@@ -43,9 +43,9 @@ export const errorEntries: ErrorEntry[] = [
       "The 3D Secure (Verified by Visa / Mastercard ID Check) step didn't complete. Either it's not enabled on the card, your bank's 3DS server timed out, or you dismissed the bank's OTP/SMS prompt.",
     steps: [
       "Enable 3D Secure in your bank's app: usually Security → Verified by Visa / Mastercard ID Check → turn on.",
-      "Retry the payment — when the bank's verification screen pops up (OTP by SMS or in-app approve), complete it within 60 seconds.",
+      "Retry the payment — when the bank's verification screen pops up (OTP by SMS or in-app approve), complete it promptly.",
       "If your bank's 3D Secure is via a separate authenticator app, make sure that app is installed and logged in before paying.",
-      "Cards with weak 3DS implementation (some prepaid, some credit-union cards) fail repeatedly — switch to a major-bank Visa/Mastercard or Wise/Revolut.",
+      "Cards with weak 3DS implementation (some prepaid, some credit-union cards) may fail repeatedly — switch to a major-bank Visa/Mastercard.",
     ],
     relatedSlugs: ["payment-declined-by-bank", "card-binding-failed", "name-mismatch"],
     lastVerified: "2026-10",
@@ -56,7 +56,7 @@ export const errorEntries: ErrorEntry[] = [
     app: "both",
     category: "card-binding",
     cause:
-      "The name on your bank card doesn't match the name on your passport exactly. This is one of the most common and most overlooked failure points — middle names, name order, and spacing all matter.",
+      "The name on your bank card doesn't match the name on your passport exactly. Middle names, name order, and spacing all matter — this is often overlooked.",
     steps: [
       "Compare the card name and passport name character by character, including middle names and spaces.",
       "Alipay/WeChat compare against the passport you uploaded for verification. If your card prints 'JOHN A SMITH' but your passport says 'John Alan Smith', that's a mismatch.",
@@ -75,7 +75,7 @@ export const errorEntries: ErrorEntry[] = [
       "Your bank classified the Alipay/WeChat transaction as a cash advance (not a purchase). Cash advances trigger immediate fees, a separate lower limit, and often a hard decline if cash-advance is disabled on your card.",
     steps: [
       "Call your bank and ask how they code Alipay/WeChat foreign-card transactions. If they treat it as cash advance, ask them to reclassify or enable cash advance.",
-      "Cards that commonly miscode: some Capital One, Discover, and certain US credit-union cards. Debit cards and Chase/Amex-Visa usually code correctly as purchase.",
+      "Cards that have been reported to miscode: some Capital One, Discover, and certain US credit-union cards. Debit cards and major-bank cards tend to code correctly as purchase.",
       "For amounts over ¥200, the 3% service fee is added — some banks decline the combined amount against a purchase limit. Confirm your card's foreign-spend limit with the bank.",
       "Use a debit card or a different credit card if your bank won't reclassify.",
     ],
@@ -112,7 +112,7 @@ export const errorEntries: ErrorEntry[] = [
       "Do not unlink/relink cards or switch cards repeatedly during the restriction — it looks like fraud.",
       "Wait the full stated period (usually 24 hours) without making any payment.",
       "When it lifts, make one small test payment first. If it works, your account is fully back.",
-      "If 48 hours pass with no change, contact support via in-app help (China business hours) or message @AlipayGlobal / @WeChatPay on X.",
+      "If the restriction doesn't lift after the stated period, contact support via in-app help (China business hours) or message @AlipayGlobal / @WeChatPay on X.",
     ],
     relatedSlugs: ["account-restricted-sudden", "vpn-payment-fail", "alternatives-to-apps"],
     lastVerified: "2026-10",
@@ -129,7 +129,7 @@ export const errorEntries: ErrorEntry[] = [
       "Use the clean-photo technique: passport flat on a dark matte surface, even indirect light, no glare on the laminate, all four corners visible, sharp text.",
       "Make sure the name matches your linked card exactly.",
       "Submit and wait — usually completes in minutes, occasionally a few hours. Do not make payments while pending.",
-      "If it fails repeatedly, change the light angle to kill glare — that's the #1 cause of repeated failures.",
+      "If it fails repeatedly, change the light angle to kill glare — glare is a common cause of repeated failures.",
     ],
     relatedSlugs: ["passport-verification-failed", "account-restricted-sudden", "account-restricted-24h"],
     lastVerified: "2026-10",
@@ -156,7 +156,7 @@ export const errorEntries: ErrorEntry[] = [
     app: "both",
     category: "declined",
     cause:
-      "Alipay and WeChat route through Chinese servers. A VPN adds a foreign hop that trips risk control, fails location checks, and makes banks flag the transaction as fraud. This is one of the single most common avoidable payment failures.",
+      "Alipay and WeChat route through Chinese servers. A VPN adds a foreign hop that trips risk control, fails location checks, and makes banks flag the transaction as fraud. This is a common avoidable payment failure.",
     steps: [
       "Turn the VPN completely off before opening Alipay or WeChat Pay.",
       "Make the payment with the VPN off. The apps work fine on Chinese networks without a VPN — the Great Firewall does not block payment apps.",
@@ -175,11 +175,11 @@ export const errorEntries: ErrorEntry[] = [
     cause:
       "Card linking rejects the card before you ever get to pay. Most often 3D Secure isn't enabled, the bank blocks international/online use, or the card type isn't supported (Amex, prepaid, virtual cards).",
     steps: [
-      "Enable 3D Secure (Verified by Visa / Mastercard ID Check) in your bank app first — this is the #1 hidden cause.",
+      "Enable 3D Secure (Verified by Visa / Mastercard ID Check) in your bank app first — this is a common hidden cause of card rejection.",
       "Call your bank: enable 'international transactions' and 'online transactions', and mention you'll use it on Alipay/WeChat in China.",
       "Use a physical Visa or Mastercard, not a virtual card (Apple Pay numbers, Google Pay, bank-generated virtual numbers fail).",
-      "American Express, JCB, Discover, and prepaid travel cards (Travelex) frequently fail — switch to Visa/Mastercard.",
-      "Wise (Mastercard) and Revolut (Visa/Mastercard) are reliable fallbacks if your main bank card rejects.",
+      "Visa and Mastercard are the most widely supported; the official visitor guide also lists JCB, Diners Club, and Discover; American Express is not on that list.",
+      "If your main bank card is rejected, try a different Visa or Mastercard if you have one.",
     ],
     relatedSlugs: ["3d-secure-failed", "name-mismatch", "link-foreign-card"],
     lastVerified: "2026-10",

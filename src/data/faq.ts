@@ -43,7 +43,7 @@ export const faqItems: FaqItem[] = [
     question: "Which foreign cards work with Alipay and WeChat Pay?",
     category: "setup",
     shortAnswer:
-      "Visa and Mastercard from most major banks work. American Express, Discover, and most prepaid travel cards do not. The card must have 3D Secure enabled.",
+      "Visa and Mastercard from most major banks work. The official visitor guide also lists JCB, Diners Club, and Discover; American Express is not on that list. The card must have 3D Secure enabled.",
     steps: [
       "Use a Visa or Mastercard from a major bank (Chase, HSBC, Barclays, Citibank, Standard Chartered, etc.).",
       "Before linking: enable 3D Secure (Verified by Visa / Mastercard ID Check) through your bank's app or website.",
@@ -52,9 +52,9 @@ export const faqItems: FaqItem[] = [
       "If rejected, try a different Visa/Mastercard — success is often card-specific, not account-specific.",
     ],
     warnings: [
-      "American Express is generally not accepted in tourist mode.",
-      "Prepaid travel cards (Travelex, airport-issued cards) frequently fail — use a regular debit or credit card.",
-      "Wise and Revolut Visa cards work reliably if your primary card fails.",
+      "American Express is not on the official visitor guide's supported card list — check in the app before relying on it.",
+      "Prepaid travel cards may be rejected — use a regular bank-issued debit or credit card.",
+      "If your card is rejected, try a different Visa or Mastercard card if you have one.",
     ],
     relatedSlugs: ["alipay-or-wechat-pay", "payment-declined"],
     lastVerified: "2026-10",
@@ -64,7 +64,7 @@ export const faqItems: FaqItem[] = [
     question: "My passport verification keeps failing — what am I doing wrong?",
     category: "verification",
     shortAnswer:
-      "Almost always a photo quality issue. Glare on the passport laminate is the #1 cause. Take the photo on a dark surface in even, indirect light.",
+      "Usually a photo quality issue. Glare on the passport laminate is a common cause. Take the photo on a dark surface in even, indirect light.",
     steps: [
       "Lay the passport flat (open to the photo/details page) on a dark, non-reflective surface like a table or dark cloth.",
       "Use indirect daylight — near a window but not in direct sunlight. Avoid holding a light directly over the passport.",
@@ -75,7 +75,7 @@ export const faqItems: FaqItem[] = [
     ],
     warnings: [
       "Make sure the name on the verification matches your card exactly — middle names count.",
-      "Don't attempt verification more than 4–5 times in quick succession. Repeated failures can trigger a temporary lockout.",
+      "Avoid repeated verification attempts in quick succession — repeated failures can trigger a temporary lockout.",
       "The photo page is the one with your face and details. Not the visa page, not the back cover.",
     ],
     relatedSlugs: ["account-restricted-verify", "link-foreign-card"],
@@ -95,8 +95,8 @@ export const faqItems: FaqItem[] = [
       "Try linking a second card as backup and test with that.",
     ],
     warnings: [
-      "Don't retry the same failed payment more than 2–3 times. Repeated failures can trigger your bank's fraud protection and lock the card temporarily.",
-      "American Express often fails — switch to Visa or Mastercard.",
+      "Avoid retrying the same failed payment repeatedly — repeated failures can trigger your bank's fraud protection and lock the card temporarily.",
+      "American Express is not on the official supported card list — switch to Visa or Mastercard.",
     ],
     relatedSlugs: ["link-foreign-card", "fees-and-limits"],
     lastVerified: "2026-10",
@@ -113,10 +113,10 @@ export const faqItems: FaqItem[] = [
       "If verification is required: re-upload your passport photo (follow the clean-photo technique — flat surface, no glare).",
       "If a wait is required: wait the full stated period. Do not try to make payments, do not unlink and relink cards.",
       "After the restriction lifts, make one small test payment before relying on it.",
-      "If the restriction doesn't lift after 48 hours, contact support via in-app help or via Twitter/X (@AlipayGlobal or @WeChatPay_EN).",
+      "If the restriction doesn't lift after the stated period, contact support via in-app help or via Twitter/X (@AlipayGlobal or @WeChatPay_EN).",
     ],
     warnings: [
-      "Repeatedly attempting restricted payments is the #1 way to turn a 24-hour restriction into a 7-day restriction.",
+      "Repeatedly attempting restricted payments can extend or deepen the restriction — stop all payment attempts until it lifts.",
       "Don't unlink and relink your card during a restriction — it looks like fraud.",
     ],
     relatedSlugs: ["account-restricted-verify", "alternatives-to-apps"],
@@ -133,7 +133,7 @@ export const faqItems: FaqItem[] = [
       "Re-upload your passport photo page: flat on dark surface, no glare, all corners visible.",
       "Submit and wait. Verification usually completes in minutes.",
       "Do not attempt payments while verification is pending.",
-      "If it fails: try a different lighting setup (indirect daylight is most reliable), and make sure the name matches your linked card exactly.",
+      "If it fails: try a different lighting setup (indirect daylight works well), and make sure the name matches your linked card exactly.",
     ],
     relatedSlugs: ["passport-verification-failed", "account-restricted-sudden"],
     lastVerified: "2026-10",
@@ -171,7 +171,7 @@ export const faqItems: FaqItem[] = [
     ],
     warnings: [
       "VPN use in China is technically a grey area. The payment apps themselves work fine without one — you don't need a VPN to use them.",
-      "If your payment app crashes immediately after opening, VPN is usually the first thing to check.",
+      "If your payment app crashes immediately after opening, VPN is often the first thing to check.",
     ],
     relatedSlugs: ["payment-declined", "account-restricted-sudden"],
     lastVerified: "2026-10",
@@ -181,7 +181,7 @@ export const faqItems: FaqItem[] = [
     question: "What if I can't get Alipay or WeChat Pay working?",
     category: "alternatives",
     shortAnswer:
-      "Bring some RMB cash as a backup. Most large hotels and malls accept international cards. Convenience stores and sit-down restaurants almost always accept cash.",
+      "Bring some RMB cash as a backup. Most large hotels and malls accept international cards. Convenience stores and sit-down restaurants generally accept cash.",
     steps: [
       "Cash: exchange at the airport (rates are worse but convenient) or at a Bank of China branch.",
       "UnionPay: if your bank card has UnionPay (common outside the US), it's accepted at many POS terminals without a separate app setup.",
@@ -205,7 +205,7 @@ export const faqItems: FaqItem[] = [
     steps: [
       "When WeChat shows the 'invite a friend' screen, tap 'Ask a Friend to Verify'.",
       "You'll get a QR code with a 1-hour expiry.",
-      "Ask any WeChat user to scan it — hotel staff are the most reliable option.",
+      "Ask any WeChat user to scan it — hotel staff are often willing to help.",
       "The helper needs: a WeChat account with WeChat Pay enabled, account older than 6 months.",
       "After they scan and confirm, your WeChat registration completes and you can set up WeChat Pay.",
     ],
@@ -226,14 +226,14 @@ export const faqItems: FaqItem[] = [
       "Enable 3D Secure on your card first. In most banking apps: Security Settings → Verified by Visa / Mastercard ID Check → turn on.",
       "Also enable 'international transactions' and 'online transactions' if your bank has those as separate toggles.",
       "Call your bank and say: 'I'll be using this card on Alipay and WeChat Pay in China — please enable cross-border and online use.'",
-      "Try a physical debit or credit card rather than a virtual card — virtual cards (Apple Pay, Google Pay, bank-generated virtual numbers) almost always fail.",
+      "Try a physical debit or credit card rather than a virtual card — virtual cards (Apple Pay, Google Pay, bank-generated virtual numbers) are often rejected.",
       "If Visa fails, try Mastercard and vice versa — acceptance is sometimes card-network-specific, not just bank-specific.",
-      "Wise (Mastercard) and Revolut (Visa/Mastercard) are reliable fallbacks if your main bank card doesn't work.",
+      "If your main bank card doesn't work, try a different Visa or Mastercard if you have one.",
     ],
     warnings: [
-      "American Express is not accepted in Alipay or WeChat Pay tourist mode.",
-      "Prepaid travel cards (Travelex, airport kiosk cards) almost never work — use a regular bank-issued card.",
-      "JCB and Discover have partial support on Alipay but are unreliable — stick to Visa or Mastercard.",
+      "American Express is not on the official visitor guide's supported card list — check in the app before relying on it.",
+      "Prepaid travel cards may be rejected — use a regular bank-issued card.",
+      "Visa and Mastercard are the most widely supported; the official visitor guide also lists JCB, Diners Club, and Discover.",
       "Name on the card must match your passport name exactly (including middle names). Mismatch = rejection.",
     ],
     relatedSlugs: ["link-foreign-card", "passport-verification-failed", "fees-and-limits"],
@@ -266,7 +266,7 @@ export const faqItems: FaqItem[] = [
     question: "I never receive the SMS verification code — how do I register?",
     category: "setup",
     shortAnswer:
-      "The most common causes are: your number doesn't support international SMS, you used a VoIP/virtual number, or there's carrier filtering. Switch to your physical SIM on cellular data and retry.",
+      "Common causes include: your number doesn't support international SMS, you used a VoIP/virtual number, or there's carrier filtering. Switch to your physical SIM on cellular data and retry.",
     steps: [
       "Make sure you're using a real physical SIM card — VoIP numbers (Google Voice, Skype, TextNow, etc.) are blocked by both Alipay and WeChat.",
       "Turn off Wi-Fi and use cellular data instead during registration — some home routers block or delay international SMS-linked flows.",

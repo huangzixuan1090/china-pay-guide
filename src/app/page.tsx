@@ -57,7 +57,7 @@ const tools = [
 
 const steps = [
   { n: "01", title: "Download Alipay", body: "Get the mainland China version (blue icon). Not AlipayHK." },
-  { n: "02", title: "Verify passport", body: "Flat on dark surface, indirect light. Glare is the #1 failure cause." },
+  { n: "02", title: "Verify passport", body: "Flat on dark surface, indirect light. Glare on the laminate is a common reason for rejection." },
   { n: "03", title: "Link your card", body: "Visa or Mastercard. Enable 3D Secure on the card first." },
   { n: "04", title: "Test & go", body: "A small coffee purchase confirms the whole chain works before you need it." },
 ];
@@ -340,7 +340,7 @@ export default function HomePage() {
           <div>
             <strong className="text-gray-900">Always turn off VPN before opening Alipay or WeChat Pay.</strong>
             <span className="text-gray-600">
-              {" "}VPNs cause the most common payment failures and app crashes. Turn it off, pay, then turn it back on.
+              {" "}VPNs are a common cause of payment failures and app crashes. Turn it off, pay, then turn it back on.
             </span>
           </div>
         </div>

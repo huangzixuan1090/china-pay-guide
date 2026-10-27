@@ -117,7 +117,7 @@ export default function SetupGuidePage() {
           <div className="px-5 py-4 text-sm text-gray-700 space-y-2">
             <p>You&apos;ll need to upload a photo of your passport&apos;s data page (the one with your photo and details).</p>
             <div className="bg-green-50 border border-green-200 rounded-lg px-3 py-3 text-green-800">
-              <strong>The trick:</strong> lay the passport flat on a dark surface, use indirect daylight (near a window, no direct sun). Glare on the laminate is the #1 failure cause.
+              <strong>The trick:</strong> lay the passport flat on a dark surface, use indirect daylight (near a window, no direct sun). Glare on the laminate is a common reason for rejection.
             </div>
             <ul className="space-y-1 text-gray-600 mt-2">
               <li className="flex gap-2"><span className="text-gray-400">•</span> All four corners of the page must be visible.</li>
@@ -133,13 +133,13 @@ export default function SetupGuidePage() {
             <span className="text-white font-semibold">Link your Visa or Mastercard</span>
           </div>
           <div className="px-5 py-4 text-sm text-gray-700 space-y-2">
-            <p>Alipay accepts Visa and Mastercard from most major banks. American Express and prepaid cards usually fail.</p>
+            <p>Alipay accepts Visa and Mastercard from most major banks. The official visitor guide also lists JCB, Diners Club, and Discover; American Express is not on that list.</p>
             <div className="bg-amber-50 border border-amber-200 rounded-lg px-3 py-2 text-amber-800 text-xs">
-              Before linking: enable <strong>3D Secure</strong> (Verified by Visa / Mastercard ID Check) on your card via your bank&apos;s app. This is the #1 hidden cause of card rejection.
+              Before linking: enable <strong>3D Secure</strong> (Verified by Visa / Mastercard ID Check) on your card via your bank&apos;s app. This is a common cause of card rejection.
             </div>
             <ul className="space-y-1 text-gray-600 mt-2">
               <li className="flex gap-2"><span className="text-gray-400">•</span> Also enable international / online transactions if your bank has that toggle.</li>
-              <li className="flex gap-2"><span className="text-gray-400">•</span> Wise and Revolut Visa cards work reliably as backups.</li>
+              <li className="flex gap-2"><span className="text-gray-400">•</span> If your card is rejected, try a different Visa or Mastercard card if you have one.</li>
               <li className="flex gap-2"><span className="text-gray-400">•</span> Link a second card if you have one — a backup costs nothing.</li>
             </ul>
           </div>

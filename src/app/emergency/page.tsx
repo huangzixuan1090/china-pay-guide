@@ -61,7 +61,7 @@ export default function EmergencyPage() {
             <span className="text-2xl">💴</span>
             <div>
               <h2 className="font-semibold text-gray-900">Cash (RMB)</h2>
-              <p className="text-xs text-gray-500">Most reliable backup, always works</p>
+              <p className="text-xs text-gray-500">A backup if digital payment fails</p>
             </div>
           </div>
           <ul className="text-sm text-gray-700 space-y-1.5">
@@ -110,9 +110,9 @@ export default function EmergencyPage() {
             </div>
           </div>
           <ul className="text-sm text-gray-700 space-y-1.5">
-            <li className="flex gap-2"><span className="text-gray-300">•</span> Most hotel staff are familiar with helping foreign guests with payments. Ask them to pay on your behalf and reimburse them in cash.</li>
+            <li className="flex gap-2"><span className="text-gray-300">•</span> Hotel staff may be able to help with payments. Ask them to pay on your behalf and reimburse them in cash.</li>
             <li className="flex gap-2"><span className="text-gray-300">•</span> They can also help you with bookings on platforms that require a Chinese account (tickets, restaurants).</li>
-            <li className="flex gap-2"><span className="text-gray-300">•</span> 3-star+ hotels in cities almost always accept Visa/Mastercard directly at the front desk for accommodation costs.</li>
+            <li className="flex gap-2"><span className="text-gray-300">•</span> Ask your hotel whether it accepts your card directly at the front desk for accommodation costs.</li>
           </ul>
         </div>
 

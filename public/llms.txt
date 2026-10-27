@@ -9,7 +9,7 @@
 ## What this site covers
 
 - How to set up Alipay and WeChat Pay with a foreign (non-Chinese) bank card
-- Which foreign cards work (Visa, Mastercard — not Amex, not most prepaid cards)
+- Which foreign cards work (Visa, Mastercard most widely supported; the official visitor guide also lists JCB, Diners Club, Discover; American Express is not on that list)
 - How to complete passport verification (common failure: glare on laminate)
 - What to do when a payment is declined or an account is restricted
 - Fees and limits for tourist-mode foreign-card accounts
@@ -20,7 +20,7 @@
 - **Recommended app for first-time tourists**: Alipay (easier registration, no sponsor needed)
 - **Alipay vs AlipayHK**: tourists need the mainland Alipay (blue icon), NOT AlipayHK
 - **VPN warning**: always turn off VPN before opening Alipay or WeChat Pay
-- **3D Secure**: must be enabled on your foreign card before linking — this is the #1 hidden cause of card rejection
+- **3D Secure**: must be enabled on your foreign card before linking — a common cause of card rejection
 - **Fees**: payments of ¥200 or less are free; over ¥200 incurs a 3% fee on the **entire** amount (e.g. ¥250 → ¥7.50 fee)
 - **Limits for foreign nationals**: US$5,000 per transaction, US$50,000 per year (People's Bank of China, March 2024); the limit shown in your own app can be lower
 - **P2P transfers**: not available with foreign-card tourist mode
@@ -40,7 +40,7 @@
 ## FAQ entries (direct answers)
 
 **My card keeps getting rejected when linking it?**
-Enable 3D Secure on your card first (Verified by Visa / Mastercard ID Check). Call your bank to enable international and online transactions. Virtual cards and American Express don't work. Wise or Revolut Visa/Mastercard are reliable fallbacks. Card name must match passport exactly.
+Enable 3D Secure on your card first (Verified by Visa / Mastercard ID Check). Call your bank to enable international and online transactions. Virtual cards are often rejected. American Express is not on the official supported card list. Card name must match passport exactly.
 
 **Alipay won't let me do face verification in Europe (GDPR)?**
 GDPR blocks biometric face scanning in Europe and some other regions — Alipay shows only 'Bind a Chinese bank card'. Workarounds: complete verification after arriving in China, try mobile data instead of Wi-Fi, or contact Alipay support for manual document review.
@@ -52,16 +52,16 @@ VoIP/virtual numbers (Google Voice, Skype) are blocked. Use a real physical SIM.
 Start with Alipay. It has a dedicated tourist mode for foreign cards and doesn't require a Chinese contact to register. Set up WeChat Pay as a backup once Alipay works.
 
 **Which foreign cards work?**
-Visa and Mastercard from major banks. American Express, Discover, and most prepaid travel cards do not work. 3D Secure must be enabled.
+Visa and Mastercard from major banks. The official visitor guide also lists JCB, Diners Club, and Discover; American Express is not on that list. 3D Secure must be enabled.
 
 **Why does passport verification fail?**
-Almost always photo quality. Glare on the passport laminate is the #1 cause. Lay the passport flat on a dark surface in indirect daylight, ensure all four corners are visible.
+Usually photo quality. Glare on the passport laminate is a common cause. Lay the passport flat on a dark surface in indirect daylight, ensure all four corners are visible.
 
 **Why is payment declined even after scanning?**
 Usually the issuing bank blocking the transaction, not the app. Call your bank before traveling to enable cross-border transactions and 3D Secure. Turn off VPN.
 
 **What if my account is suddenly restricted?**
-Stop retrying payments immediately. Open the app and follow the in-app verification prompt. If told to wait, wait the full period. Contact @AlipayGlobal on X if restriction doesn't lift after 48 hours.
+Stop retrying payments immediately. Open the app and follow the in-app verification prompt. If told to wait, wait the full period. Contact @AlipayGlobal on X if the restriction doesn't lift after the stated period.
 
 **What are the fees?**
 Up to ¥200 per transaction: free. Over ¥200: 3% service fee on the full amount. Limits for foreign nationals: US$5,000 per transaction, US$50,000 per year. P2P transfers to individuals: not available.
