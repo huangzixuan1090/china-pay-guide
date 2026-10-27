@@ -4,7 +4,7 @@ import "./globals.css";
 import NavWrapper from "@/components/NavWrapper";
 import { Analytics } from "@vercel/analytics/next";
 
-const geist = Geist({ subsets: ["latin"], variable: "--font-geist" });
+const geist = Geist({ subsets: ["latin"], variable: "--font-geist", display: "swap" });
 
 const BASE_URL = "https://payinchina.app";
 
@@ -16,16 +16,6 @@ export const metadata: Metadata = {
   },
   description:
     "Interactive troubleshooting and setup guides for Alipay and WeChat Pay as a foreign visitor in China. Fix payment failures, verify your passport, and link your card.",
-  keywords: [
-    "Alipay foreign card",
-    "WeChat Pay tourists",
-    "Alipay setup foreigners",
-    "pay in China as foreigner",
-    "Alipay passport verification",
-    "WeChat Pay not working",
-    "Alipay account restricted",
-    "China mobile payment guide",
-  ],
   authors: [{ name: "China Pay Guide" }],
   openGraph: {
     type: "website",
@@ -88,6 +78,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <div className="flex flex-col gap-2">
                 <span className="text-white/20 text-xs uppercase tracking-widest mb-1">Site</span>
                 <a href="/about" className="hover:text-white transition-colors">About</a>
+                <a href="/contact" className="hover:text-white transition-colors">Contact</a>
+                <a href="/terms" className="hover:text-white transition-colors">Terms</a>
                 <a href="/privacy" className="hover:text-white transition-colors">Privacy</a>
               </div>
             </div>

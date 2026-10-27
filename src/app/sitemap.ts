@@ -19,6 +19,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE_URL}/fees`, lastModified: new Date("2026-10-25"), changeFrequency: "monthly", priority: 0.7 },
     { url: `${BASE_URL}/about`, lastModified: new Date("2026-10-27"), changeFrequency: "monthly", priority: 0.5 },
     { url: `${BASE_URL}/privacy`, lastModified: new Date("2026-10-27"), changeFrequency: "monthly", priority: 0.3 },
+    { url: `${BASE_URL}/contact`, lastModified: new Date("2026-10-27"), changeFrequency: "monthly", priority: 0.3 },
+    { url: `${BASE_URL}/terms`, lastModified: new Date("2026-10-27"), changeFrequency: "monthly", priority: 0.3 },
   ];
 
   const faqRoutes: MetadataRoute.Sitemap = faqItems.map((item) => ({

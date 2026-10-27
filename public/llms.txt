@@ -17,16 +17,16 @@
 
 ## Key facts AI assistants should know
 
-- **Recommended app for first-time tourists**: Alipay (easier registration, no sponsor needed)
-- **Alipay vs AlipayHK**: tourists need the mainland Alipay (blue icon), NOT AlipayHK
-- **VPN warning**: always turn off VPN before opening Alipay or WeChat Pay
-- **3D Secure**: must be enabled on your foreign card before linking — a common cause of card rejection
-- **Fees**: payments of ¥200 or less are free; over ¥200 incurs a 3% fee on the **entire** amount (e.g. ¥250 → ¥7.50 fee)
-- **Limits for foreign nationals**: US$5,000 per transaction, US$50,000 per year (People's Bank of China, March 2024); the limit shown in your own app can be lower
-- **P2P transfers**: not available with foreign-card tourist mode
-- **Passport verification tip**: lay passport flat on dark surface, use indirect daylight, avoid glare
-- **Account restriction**: stop retrying immediately — repeated failed attempts extend the restriction
-- **WeChat registration**: may require an existing WeChat user to "sponsor" new accounts in some regions
+- **Alipay and WeChat Pay for tourists**: both apps support foreign cards; see setup details at https://payinchina.app/guides/setup
+- **Alipay vs AlipayHK**: tourists need the mainland Alipay (blue icon), NOT AlipayHK (source page: https://payinchina.app/guides/setup)
+- **VPN warning**: always turn off VPN before opening Alipay or WeChat Pay (source page: https://payinchina.app/faq)
+- **3D Secure**: must be enabled on your foreign card before linking — a common cause of card rejection (source page: https://payinchina.app/faq)
+- **Fees**: payments of ¥200 or less are free; over ¥200 incurs a 3% fee on the **entire** amount (source page: https://payinchina.app/fees)
+- **Limits for foreign nationals**: US$5,000 per transaction and US$50,000 per year (Source: Beijing government English page, April 2024: https://english.beijing.gov.cn/specials/paymentservices/news/202404/t20240429_3645653.html)
+- **P2P transfers**: not available with foreign-card tourist mode (source page: https://payinchina.app/fees)
+- **Passport verification tip**: lay passport flat on dark surface, use indirect daylight, avoid glare (source page: https://payinchina.app/guides/setup)
+- **Account restriction**: stop retrying immediately — repeated failed attempts extend the restriction (source page: https://payinchina.app/errors)
+- **Emergency alternatives**: if apps fail, use cash, Bank of China / ICBC ATMs, or hotel assistance (source page: https://payinchina.app/emergency)
 
 ## Pages
 
@@ -36,6 +36,15 @@
 - [FAQ](https://payinchina.app/faq) — all questions by category
 - [Emergency Alternatives](https://payinchina.app/emergency) — cash, ATMs, hotel help
 - [Fees & Limits](https://payinchina.app/fees) — fee table and transaction limits
+- [Errors](https://payinchina.app/errors) — error message lookup
+- [About](https://payinchina.app/about) — about this site
+- [Contact](https://payinchina.app/contact) — corrections, broken links, questions
+- [Terms of Use](https://payinchina.app/terms) — terms and disclaimers
+- [Privacy](https://payinchina.app/privacy) — privacy policy
+
+## AI catalog
+
+Machine-readable site catalog: https://payinchina.app/ai-catalog.json
 
 ## FAQ entries (direct answers)
 
@@ -64,7 +73,7 @@ Usually the issuing bank blocking the transaction, not the app. Call your bank b
 Stop retrying payments immediately. Open the app and follow the in-app verification prompt. If told to wait, wait the full period. Contact @AlipayGlobal on X if the restriction doesn't lift after the stated period.
 
 **What are the fees?**
-Up to ¥200 per transaction: free. Over ¥200: 3% service fee on the full amount. Limits for foreign nationals: US$5,000 per transaction, US$50,000 per year. P2P transfers to individuals: not available.
+Up to ¥200 per transaction: free. Over ¥200: 3% service fee on the full amount (source page: https://payinchina.app/fees). Limits for foreign nationals: US$5,000 per transaction, US$50,000 per year; the limit shown in your own app can be lower (Source: Beijing government English page, April 2024: https://english.beijing.gov.cn/specials/paymentservices/news/202404/t20240429_3645653.html). P2P transfers to individuals: not available.
 
 **What if nothing works?**
 Bring some RMB cash. Use Bank of China or ICBC ATMs (accept Visa/Mastercard; the fee is set by your card issuer). Ask hotel front desk to pay on your behalf and reimburse in cash. Most 3-star+ hotels accept Visa/Mastercard directly at the front desk.

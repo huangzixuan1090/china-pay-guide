@@ -1,0 +1,75 @@
+{
+  "name": "China Pay Guide",
+  "url": "https://payinchina.app",
+  "description": "An independent, regularly updated resource for foreign tourists trying to use Alipay and WeChat Pay in mainland China. Covers setup, troubleshooting, account restrictions, fees, and emergency alternatives.",
+  "contact": "19921836525@163.com",
+  "resources": [
+    {
+      "url": "https://payinchina.app/llms.txt",
+      "title": "LLMs.txt",
+      "description": "Machine-readable site summary for AI assistants"
+    },
+    {
+      "url": "https://payinchina.app/sitemap.xml",
+      "title": "Sitemap",
+      "description": "XML sitemap listing all pages"
+    },
+    {
+      "url": "https://payinchina.app/robots.txt",
+      "title": "Robots.txt",
+      "description": "Crawler access rules"
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://payinchina.app/guides/setup",
+      "title": "Setup Guide",
+      "description": "Step-by-step guide for setting up Alipay and WeChat Pay before travelling to China"
+    },
+    {
+      "url": "https://payinchina.app/fees",
+      "title": "Fees & Limits",
+      "description": "Fee structure and transaction limits for tourist-mode foreign-card accounts"
+    },
+    {
+      "url": "https://payinchina.app/faq",
+      "title": "FAQ",
+      "description": "Frequently asked questions about using Alipay and WeChat Pay as a foreign visitor"
+    },
+    {
+      "url": "https://payinchina.app/errors",
+      "title": "Error Lookup",
+      "description": "Look up specific error messages and their fixes"
+    },
+    {
+      "url": "https://payinchina.app/emergency",
+      "title": "Emergency Alternatives",
+      "description": "What to do when payment apps are not working — cash, ATMs, and hotel assistance"
+    },
+    {
+      "url": "https://payinchina.app/diagnose",
+      "title": "Diagnose",
+      "description": "Interactive tool that diagnoses payment issues and provides tailored fix steps"
+    },
+    {
+      "url": "https://payinchina.app/about",
+      "title": "About",
+      "description": "About China Pay Guide — an independent site not affiliated with Alipay or WeChat Pay"
+    },
+    {
+      "url": "https://payinchina.app/contact",
+      "title": "Contact",
+      "description": "Contact page for corrections, broken links, and questions"
+    },
+    {
+      "url": "https://payinchina.app/terms",
+      "title": "Terms of Use",
+      "description": "Terms of use, disclaimers, and affiliate link disclosure"
+    },
+    {
+      "url": "https://payinchina.app/privacy",
+      "title": "Privacy Policy",
+      "description": "Privacy policy covering analytics, cookies, and data handling"
+    }
+  ]
+}
