@@ -2,9 +2,27 @@ import Link from "next/link";
 import { faqItems, FAQ_CATEGORIES } from "@/data/faq";
 
 export const metadata = {
-  title: "Alipay & WeChat Pay FAQ for Foreign Visitors — China Pay Guide",
-  description: "Browse all Alipay and WeChat Pay questions for foreign visitors in China.",
+  // H6: title without duplicate suffix (template appends " — China Pay Guide")
+  title: "Alipay & WeChat Pay FAQ for China Tourists",
+  // H7: expanded to 150-160 chars
+  description:
+    "All Alipay and WeChat Pay questions for tourists in China, by topic: card linking, account restrictions, fees, setup steps, and common payment failures.",
   alternates: { canonical: "https://payinchina.app/faq" },
+  // H9: page-level OG/Twitter
+  openGraph: {
+    title: "Alipay & WeChat Pay FAQ for China Tourists — China Pay Guide",
+    description:
+      "All Alipay and WeChat Pay questions for tourists in China, by topic: card linking, account restrictions, fees, setup steps, and common payment failures.",
+    url: "https://payinchina.app/faq",
+    images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "China Pay Guide FAQ" }],
+  },
+  twitter: {
+    card: "summary_large_image" as const,
+    title: "Alipay & WeChat Pay FAQ for China Tourists — China Pay Guide",
+    description:
+      "All Alipay and WeChat Pay questions for tourists in China, by topic: card linking, account restrictions, fees, setup steps, and common payment failures.",
+    images: ["/og-image.jpg"],
+  },
 };
 
 const faqPageJsonLd = {
@@ -27,7 +45,8 @@ export default function FaqPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqPageJsonLd) }}
       />
-      <h1 className="text-2xl font-bold text-gray-900 mb-2">Frequently Asked Questions</h1>
+      {/* H8: keyword-rich H1 */}
+      <h1 className="text-2xl font-bold text-gray-900 mb-2">Alipay &amp; WeChat Pay FAQ for Tourists in China</h1>
       <p className="text-gray-500 text-sm mb-10">All {faqItems.length} questions, organized by topic.</p>
 
       <div className="space-y-10">

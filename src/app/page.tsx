@@ -70,17 +70,33 @@ const quickLinks = [
   { q: "Always turn off VPN first", slug: "vpn-warning", icon: "📡" },
 ];
 
-// HowTo JSON-LD: the 4-step setup section, for Google rich results
-const howToJsonLd = {
+// H3: WebPage schema for the homepage
+const webPageJsonLd = {
   "@context": "https://schema.org",
-  "@type": "HowTo",
-  name: "How to Set Up Alipay as a Foreign Tourist in China",
-  step: steps.map((s, i) => ({
-    "@type": "HowToStep",
-    name: s.title,
-    text: s.body,
-    position: i + 1,
-  })),
+  "@type": "WebPage",
+  url: "https://payinchina.app/",
+  name: "China Pay Guide — Alipay & WeChat Pay for Tourists",
+  description:
+    "Interactive troubleshooting and setup guides for Alipay and WeChat Pay as a foreign visitor in China.",
+  inLanguage: "en",
+  isPartOf: { "@type": "WebSite", url: "https://payinchina.app/" },
+};
+
+// H4: WebSite + Organization schema
+const webSiteJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  url: "https://payinchina.app/",
+  name: "China Pay Guide",
+  description:
+    "Independent diagnostic guide for Alipay and WeChat Pay for foreign tourists in China.",
+  inLanguage: "en",
+  publisher: {
+    "@type": "Organization",
+    name: "China Pay Guide",
+    url: "https://payinchina.app/",
+    description: "Not affiliated with Alipay or WeChat Pay.",
+  },
 };
 
 export default function HomePage() {
@@ -88,7 +104,11 @@ export default function HomePage() {
     <div className="bg-[#f5f5f2]">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(howToJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(webSiteJsonLd) }}
       />
 
       {/* ── Hero ── */}

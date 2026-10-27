@@ -1,10 +1,27 @@
 import Link from "next/link";
 
 export const metadata = {
-  title: "Set Up Before You Fly",
+  // H6: keyword-rich title, ~67 chars with template suffix
+  title: "Set Up Alipay & WeChat Pay Before Your China Trip",
+  // H7: expanded to ~158 chars
   description:
-    "Complete step-by-step guide to setting up Alipay and WeChat Pay before you arrive in China.",
+    "How to set up Alipay and WeChat Pay for your China trip in 4 steps: verify your passport, enable 3D Secure on your card, and do a test payment before you fly.",
   alternates: { canonical: "https://payinchina.app/guides/setup" },
+  // H9: page-level OG/Twitter
+  openGraph: {
+    title: "Set Up Alipay & WeChat Pay Before Your China Trip — China Pay Guide",
+    description:
+      "How to set up Alipay and WeChat Pay for your China trip in 4 steps: verify your passport, enable 3D Secure on your card, and do a test payment before you fly.",
+    url: "https://payinchina.app/guides/setup",
+    images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Set Up Alipay & WeChat Pay Before Your China Trip" }],
+  },
+  twitter: {
+    card: "summary_large_image" as const,
+    title: "Set Up Alipay & WeChat Pay Before Your China Trip — China Pay Guide",
+    description:
+      "How to set up Alipay and WeChat Pay for your China trip in 4 steps: verify your passport, enable 3D Secure on your card, and do a test payment before you fly.",
+    images: ["/og-image.jpg"],
+  },
 };
 
 export default function SetupGuidePage() {
@@ -13,7 +30,8 @@ export default function SetupGuidePage() {
       <Link href="/" className="text-sm text-gray-400 hover:text-gray-600 mb-4 inline-flex items-center gap-1">
         ← Home
       </Link>
-      <h1 className="text-2xl font-bold text-gray-900 mb-2">Set up before you fly</h1>
+      {/* H8: keyword-rich H1 */}
+      <h1 className="text-2xl font-bold text-gray-900 mb-2">Set Up Alipay &amp; WeChat Pay Before You Fly</h1>
       <p className="text-gray-500 text-sm mb-8">
         Do this 1–2 weeks before your trip so you have time to fix any card or verification issues.
       </p>

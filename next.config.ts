@@ -6,6 +6,20 @@ const nextConfig: NextConfig = {
       { source: "/setup", destination: "/guides/setup", permanent: true },
     ];
   },
+  // H10: security headers for all routes (no CSP per audit recommendation)
+  async headers() {
+    return [
+      {
+        source: "/(.*)",
+        headers: [
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+        ],
+      },
+    ];
+  },
   turbopack: {
     rules: {
       "*.css": {

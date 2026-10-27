@@ -1,9 +1,27 @@
 import Link from "next/link";
 
 export const metadata = {
-  title: "Emergency Alternatives",
-  description: "What to do when Alipay and WeChat Pay aren't working. Cash, ATMs, hotel help, and more.",
+  // H6: standalone absolute title (no template suffix) — 63 chars
+  title: { absolute: "Alipay & WeChat Pay Not Working? Emergency Options for Tourists" },
+  // H7: expanded to ~159 chars
+  description:
+    "Alipay and WeChat Pay not working? Six emergency options for tourists: cash from ATMs (¥20–35 fee), card payments at hotels, and more backup methods explained.",
   alternates: { canonical: "https://payinchina.app/emergency" },
+  // H9: page-level OG/Twitter
+  openGraph: {
+    title: "Alipay & WeChat Pay Not Working? Emergency Options for Tourists",
+    description:
+      "Alipay and WeChat Pay not working? Six emergency options for tourists: cash from ATMs (¥20–35 fee), card payments at hotels, and more backup methods explained.",
+    url: "https://payinchina.app/emergency",
+    images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Emergency payment options in China" }],
+  },
+  twitter: {
+    card: "summary_large_image" as const,
+    title: "Alipay & WeChat Pay Not Working? Emergency Options for Tourists",
+    description:
+      "Alipay and WeChat Pay not working? Six emergency options for tourists: cash from ATMs (¥20–35 fee), card payments at hotels, and more backup methods explained.",
+    images: ["/og-image.jpg"],
+  },
 };
 
 export default function EmergencyPage() {
@@ -12,7 +30,8 @@ export default function EmergencyPage() {
       <Link href="/" className="text-sm text-gray-400 hover:text-gray-600 mb-4 inline-flex items-center gap-1">
         ← Home
       </Link>
-      <h1 className="text-2xl font-bold text-gray-900 mb-2">Emergency alternatives</h1>
+      {/* H8: keyword-rich H1 */}
+      <h1 className="text-2xl font-bold text-gray-900 mb-2">Payment Not Working in China? Emergency Alternatives</h1>
       <p className="text-gray-500 text-sm mb-8">
         If both apps are down or restricted, here's how to get through the day.
       </p>
@@ -49,6 +68,19 @@ export default function EmergencyPage() {
             <li className="flex gap-2"><span className="text-gray-300">•</span> Look for the Visa/Mastercard logos on the ATM before inserting your card.</li>
             <li className="flex gap-2"><span className="text-gray-300 text-amber-500">!</span> <span className="text-amber-800">Your home bank may also charge a foreign ATM fee on top. Check before your trip.</span></li>
           </ul>
+          {/* H5: source citation for the ¥20–35 ATM fee estimate */}
+          <p className="text-xs text-gray-400 mt-2">
+            ATM fee estimate.{" "}
+            <a
+              href="https://global.alipay.com/platform/site/ihome"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline hover:text-gray-600"
+            >
+              See the official help centre
+            </a>{" "}
+            for current Alipay guidance, and verify ATM fees with your bank before travel.
+          </p>
         </div>
 
         <div className="bg-white border border-gray-200 rounded-xl p-5">

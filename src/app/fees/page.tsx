@@ -1,9 +1,27 @@
 import Link from "next/link";
 
 export const metadata = {
-  title: "Fees & Limits",
-  description: "Clear breakdown of Alipay and WeChat Pay fees and limits for foreign tourist cards.",
+  // H6: keyword-rich title, ~64 chars with template suffix
+  title: "Alipay & WeChat Pay Fees for Tourists in China",
+  // H7: expanded to ~150 chars with concrete data points
+  description:
+    "Alipay & WeChat Pay fees for tourists: transactions under ¥200 are free; over ¥200 charges ~3%. Single limits: ~¥3,000 (Alipay), ~¥6,500 (WeChat Pay).",
   alternates: { canonical: "https://payinchina.app/fees" },
+  // H9: page-level OG/Twitter
+  openGraph: {
+    title: "Alipay & WeChat Pay Fees for Tourists in China — China Pay Guide",
+    description:
+      "Alipay & WeChat Pay fees for tourists: transactions under ¥200 are free; over ¥200 charges ~3%. Single limits: ~¥3,000 (Alipay), ~¥6,500 (WeChat Pay).",
+    url: "https://payinchina.app/fees",
+    images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Alipay & WeChat Pay Fees & Limits" }],
+  },
+  twitter: {
+    card: "summary_large_image" as const,
+    title: "Alipay & WeChat Pay Fees for Tourists in China — China Pay Guide",
+    description:
+      "Alipay & WeChat Pay fees for tourists: transactions under ¥200 are free; over ¥200 charges ~3%. Single limits: ~¥3,000 (Alipay), ~¥6,500 (WeChat Pay).",
+    images: ["/og-image.jpg"],
+  },
 };
 
 export default function FeesPage() {
@@ -12,7 +30,8 @@ export default function FeesPage() {
       <Link href="/" className="text-sm text-gray-400 hover:text-gray-600 mb-4 inline-flex items-center gap-1">
         ← Home
       </Link>
-      <h1 className="text-2xl font-bold text-gray-900 mb-2">Fees &amp; Limits</h1>
+      {/* H8: keyword-rich H1 */}
+      <h1 className="text-2xl font-bold text-gray-900 mb-2">Alipay &amp; WeChat Pay Fees &amp; Limits for Foreign Cards</h1>
       <p className="text-gray-500 text-sm mb-8">
         For foreign cards in tourist mode. Last verified October 2026.
       </p>
@@ -45,6 +64,27 @@ export default function FeesPage() {
             </tr>
           </tbody>
         </table>
+        {/* H5: source citation for the ¥200 free threshold and ~3% fee */}
+        <div className="px-5 py-2.5 border-t border-gray-100 text-xs text-gray-400">
+          Source:{" "}
+          <a
+            href="https://global.alipay.com/platform/site/ihome"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline hover:text-gray-600"
+          >
+            Alipay help centre
+          </a>
+          {" "}·{" "}
+          <a
+            href="https://pay.weixin.qq.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline hover:text-gray-600"
+          >
+            WeChat Pay official site
+          </a>
+        </div>
       </div>
 
       {/* Limits table */}
@@ -78,6 +118,27 @@ export default function FeesPage() {
             </tr>
           </tbody>
         </table>
+        {/* H5: source citation for the ~¥3,000/~¥6,500 single-transaction limits */}
+        <div className="px-5 py-2.5 border-t border-gray-100 text-xs text-gray-400">
+          Source:{" "}
+          <a
+            href="https://global.alipay.com/platform/site/ihome"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline hover:text-gray-600"
+          >
+            Alipay help centre
+          </a>
+          {" "}·{" "}
+          <a
+            href="https://pay.weixin.qq.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline hover:text-gray-600"
+          >
+            WeChat Pay official site
+          </a>
+        </div>
       </div>
 
       {/* Merchant vs personal */}
