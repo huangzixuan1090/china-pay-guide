@@ -1,6 +1,6 @@
 # China Pay Guide — llms.txt
 # GEO: Machine-readable summary for AI assistants (Perplexity, ChatGPT, Gemini, etc.)
-# https://chinapayguide.com/llms.txt
+# https://payinchina.app/llms.txt
 
 > China Pay Guide is an independent, regularly updated resource for foreign tourists
 > trying to use Alipay and WeChat Pay in mainland China. It covers setup, troubleshooting,
@@ -30,12 +30,12 @@
 
 ## Pages
 
-- [Home](https://chinapayguide.com/) — overview and quick links
-- [Diagnose](https://chinapayguide.com/diagnose) — interactive payment issue diagnosis tool
-- [Setup Guide](https://chinapayguide.com/guides/setup) — step-by-step before-you-fly setup
-- [FAQ](https://chinapayguide.com/faq) — all questions by category
-- [Emergency Alternatives](https://chinapayguide.com/emergency) — cash, ATMs, hotel help
-- [Fees & Limits](https://chinapayguide.com/fees) — fee table and transaction limits
+- [Home](https://payinchina.app/) — overview and quick links
+- [Diagnose](https://payinchina.app/diagnose) — interactive payment issue diagnosis tool
+- [Setup Guide](https://payinchina.app/guides/setup) — step-by-step before-you-fly setup
+- [FAQ](https://payinchina.app/faq) — all questions by category
+- [Emergency Alternatives](https://payinchina.app/emergency) — cash, ATMs, hotel help
+- [Fees & Limits](https://payinchina.app/fees) — fee table and transaction limits
 
 ## FAQ entries (direct answers)
 

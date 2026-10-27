@@ -4,7 +4,7 @@ export const metadata = {
   title: "Set Up Before You Fly",
   description:
     "Complete step-by-step guide to setting up Alipay and WeChat Pay before you arrive in China.",
-  alternates: { canonical: "https://chinapayguide.com/guides/setup" },
+  alternates: { canonical: "https://payinchina.app/guides/setup" },
 };
 
 export default function SetupGuidePage() {

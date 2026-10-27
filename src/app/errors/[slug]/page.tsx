@@ -20,7 +20,7 @@ export async function generateMetadata({
   return {
     title: `"${entry.message}" — ${appLabel} Error Fix`,
     description: `Why you see "${entry.message}" on ${appLabel} and exactly how to fix it. Verified October 2026.`,
-    alternates: { canonical: `https://chinapayguide.com/errors/${slug}` },
+    alternates: { canonical: `https://payinchina.app/errors/${slug}` },
     openGraph: {
       type: "article",
       title: `"${entry.message}" — ${appLabel} Fix`,

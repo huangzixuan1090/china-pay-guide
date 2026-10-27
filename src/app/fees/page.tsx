@@ -3,7 +3,7 @@ import Link from "next/link";
 export const metadata = {
   title: "Fees & Limits",
   description: "Clear breakdown of Alipay and WeChat Pay fees and limits for foreign tourist cards.",
-  alternates: { canonical: "https://chinapayguide.com/fees" },
+  alternates: { canonical: "https://payinchina.app/fees" },
 };
 
 export default function FeesPage() {

@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   title: "Error & Decline Message Lookup",
   description:
     "Every Alipay and WeChat Pay error message foreigners see — what it means and the exact fix. Search by the message shown on your screen.",
-  alternates: { canonical: "https://chinapayguide.com/errors" },
+  alternates: { canonical: "https://payinchina.app/errors" },
 };
 
 export default function ErrorsPage() {

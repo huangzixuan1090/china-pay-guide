@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { faqItems } from "@/data/faq";
 
-const BASE_URL = "https://chinapayguide.com";
+const BASE_URL = "https://payinchina.app";
 
 export function generateStaticParams() {
   return faqItems.map((item) => ({ slug: item.slug }));

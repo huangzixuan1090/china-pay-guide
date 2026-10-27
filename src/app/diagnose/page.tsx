@@ -5,7 +5,7 @@ export const metadata = {
   title: "Diagnose Payment Issues",
   description:
     "Answer a few questions and get a specific fix for your Alipay or WeChat Pay problem in China.",
-  alternates: { canonical: "https://chinapayguide.com/diagnose" },
+  alternates: { canonical: "https://payinchina.app/diagnose" },
 };
 
 // searchParams must be read inside a Suspense boundary so Next.js doesn't

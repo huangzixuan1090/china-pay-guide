@@ -3,7 +3,7 @@ import Link from "next/link";
 export const metadata = {
   title: "Emergency Alternatives",
   description: "What to do when Alipay and WeChat Pay aren't working. Cash, ATMs, hotel help, and more.",
-  alternates: { canonical: "https://chinapayguide.com/emergency" },
+  alternates: { canonical: "https://payinchina.app/emergency" },
 };
 
 export default function EmergencyPage() {

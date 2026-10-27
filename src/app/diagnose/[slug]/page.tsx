@@ -3,7 +3,7 @@ import Link from "next/link";
 import diagnosisData from "@/data/diagnosis.json";
 import type { Metadata } from "next";
 
-const BASE_URL = "https://chinapayguide.com";
+const BASE_URL = "https://payinchina.app";
 
 type DiagnosisNode = {
   id: string;

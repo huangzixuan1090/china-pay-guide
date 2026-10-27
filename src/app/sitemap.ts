@@ -3,7 +3,7 @@ import { faqItems } from "@/data/faq";
 import { errorEntries } from "@/data/errors";
 import diagnosisData from "@/data/diagnosis.json";
 
-const BASE_URL = "https://chinapayguide.com";
+const BASE_URL = "https://payinchina.app";
 
 type DiagnosisNode = { id: string; isResult?: boolean };
 const diagnosis = diagnosisData as Record<string, DiagnosisNode>;

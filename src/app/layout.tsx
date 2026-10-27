@@ -6,7 +6,7 @@ import { Analytics } from "@vercel/analytics/next";
 
 const geist = Geist({ subsets: ["latin"], variable: "--font-geist" });
 
-const BASE_URL = "https://chinapayguide.com";
+const BASE_URL = "https://payinchina.app";
 
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),

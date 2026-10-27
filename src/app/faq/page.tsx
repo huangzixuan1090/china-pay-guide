@@ -4,7 +4,7 @@ import { faqItems, FAQ_CATEGORIES } from "@/data/faq";
 export const metadata = {
   title: "Alipay & WeChat Pay FAQ for Foreign Visitors — China Pay Guide",
   description: "Browse all Alipay and WeChat Pay questions for foreign visitors in China.",
-  alternates: { canonical: "https://chinapayguide.com/faq" },
+  alternates: { canonical: "https://payinchina.app/faq" },
 };
 
 const faqPageJsonLd = {
