@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist } from "next/font/google";
 import "./globals.css";
 import NavWrapper from "@/components/NavWrapper";
+import { Analytics } from "@vercel/analytics/next";
 
 const geist = Geist({ subsets: ["latin"], variable: "--font-geist" });
 
@@ -66,6 +67,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="min-h-full flex flex-col antialiased" style={{ background: "#f5f5f2" }}>
         <NavWrapper />
         <main className="flex-1">{children}</main>
+        <Analytics />
         <footer style={{ background: "#111", color: "white" }} className="mt-0">
           <div className="max-w-6xl mx-auto px-6 py-10 flex flex-col sm:flex-row justify-between items-start gap-6">
             <div>
