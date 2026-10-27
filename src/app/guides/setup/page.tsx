@@ -8,13 +8,13 @@ export const metadata = {
   title: "Set Up Alipay & WeChat Pay Before Your China Trip",
   // H7: expanded to ~158 chars
   description:
-    "How to set up Alipay and WeChat Pay for your China trip in 4 steps: verify your passport, enable 3D Secure on your card, and do a test payment before you fly.",
+    "How to set up Alipay and WeChat Pay for your China trip step by step: verify your passport, enable 3D Secure on your card, and do a test payment before you fly.",
   alternates: { canonical: "https://payinchina.app/guides/setup" },
   // H9: page-level OG/Twitter
   openGraph: {
     title: "Set Up Alipay & WeChat Pay Before Your China Trip — China Pay Guide",
     description:
-      "How to set up Alipay and WeChat Pay for your China trip in 4 steps: verify your passport, enable 3D Secure on your card, and do a test payment before you fly.",
+      "How to set up Alipay and WeChat Pay for your China trip step by step: verify your passport, enable 3D Secure on your card, and do a test payment before you fly.",
     url: "https://payinchina.app/guides/setup",
     images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Set Up Alipay & WeChat Pay Before Your China Trip" }],
   },
@@ -22,7 +22,7 @@ export const metadata = {
     card: "summary_large_image" as const,
     title: "Set Up Alipay & WeChat Pay Before Your China Trip — China Pay Guide",
     description:
-      "How to set up Alipay and WeChat Pay for your China trip in 4 steps: verify your passport, enable 3D Secure on your card, and do a test payment before you fly.",
+      "How to set up Alipay and WeChat Pay for your China trip step by step: verify your passport, enable 3D Secure on your card, and do a test payment before you fly.",
     images: ["/og-image.jpg"],
   },
 };
@@ -70,7 +70,7 @@ export default function SetupGuidePage() {
       {/* M7: visible last-updated date */}
       <p className="text-gray-400 text-xs mb-2">Last updated: October 2026</p>
       <p className="text-gray-500 text-sm mb-8">
-        Do this 1–2 weeks before your trip so you have time to fix any card or verification issues.
+        Do this well before your trip so you have time to fix any card or verification issues.
       </p>
 
       {/* Step 1 */}
@@ -102,8 +102,8 @@ export default function SetupGuidePage() {
           <div className="px-5 py-4 text-sm text-gray-700 space-y-2">
             <p>Use your home-country phone number with the correct country code (+1 for US, +44 for UK, etc.).</p>
             <ul className="space-y-1 text-gray-600">
-              <li className="flex gap-2"><span className="text-gray-400">•</span> If SMS doesn&apos;t arrive, wait 60 seconds and tap resend. After 3 failed attempts, switch networks (try mobile data instead of Wi-Fi).</li>
-              <li className="flex gap-2"><span className="text-gray-400">•</span> Don&apos;t retry more than 4–5 times — repeated failures can block your number temporarily.</li>
+              <li className="flex gap-2"><span className="text-gray-400">•</span> If SMS doesn&apos;t arrive, wait a short while and tap resend. If it keeps failing, switch networks (try mobile data instead of Wi-Fi).</li>
+              <li className="flex gap-2"><span className="text-gray-400">•</span> Don&apos;t keep retrying repeatedly — repeated failures can block your number temporarily.</li>
             </ul>
           </div>
         </div>
@@ -156,8 +156,75 @@ export default function SetupGuidePage() {
             <ul className="space-y-1 text-gray-600">
               <li className="flex gap-2"><span className="text-gray-400">•</span> Find a merchant with an Alipay QR (coffee chain, convenience store, restaurant).</li>
               <li className="flex gap-2"><span className="text-gray-400">•</span> Open Alipay → tap &quot;Scan&quot; → point at their QR → confirm amount → pay.</li>
-              <li className="flex gap-2"><span className="text-gray-400">•</span> A ¥5–20 purchase is enough to confirm the whole chain works.</li>
+              <li className="flex gap-2"><span className="text-gray-400">•</span> A small purchase is enough to confirm the whole chain works.</li>
             </ul>
+          </div>
+        </div>
+
+        {/* M5: WeChat Pay setup — paraphrased from the official English WeChat Help Center */}
+        <div className="bg-white border border-gray-200 rounded-xl overflow-hidden">
+          <div className="bg-green-600 px-5 py-3">
+            <h2 className="text-white font-semibold">Set up WeChat Pay too</h2>
+          </div>
+          <div className="px-5 py-4 text-sm text-gray-700 space-y-3">
+            <p>WeChat&apos;s official 3-step setup for an international card:</p>
+            <ol className="space-y-2 text-gray-600 list-decimal pl-5">
+              <li>Download or update WeChat to the latest version, then register with your phone number or sign in.</li>
+              <li>Go to <strong>Me → Pay and Services → Wallet</strong>.</li>
+              <li>In Wallet, tap <strong>Bank Cards → Add a Bank Card</strong>, read and agree to the Weixin Pay User Service Agreement and Privacy Policy, enter your identity information, tap <strong>Next</strong> to add your card, and follow the remaining instructions.</li>
+            </ol>
+            <ul className="space-y-1 text-gray-600">
+              <li className="flex gap-2"><span className="text-gray-400">•</span> No +86 number needed: an international number works as long as it can receive SMS verification codes.</li>
+              <li className="flex gap-2"><span className="text-gray-400">•</span> If you verify with a passport, WeChat will send a notification asking you to upload a copy of it.</li>
+              <li className="flex gap-2"><span className="text-gray-400">•</span> Accepted ID includes a passport (or a mainland Foreign Permanent Resident ID Card / Travel or Residence Permit for Hong Kong, Macau and Taiwan residents).</li>
+              <li className="flex gap-2"><span className="text-gray-400">•</span> International cards work for daily purchases in mainland China, but not for red packets or money transfers.</li>
+            </ul>
+            <p className="text-xs text-gray-400">Source: <a href="https://cs.help.wechat.com/hc/en-us/articles/11975770896271-How-to-Set-Up-International-Cards-for-Weixin-Pay" target="_blank" rel="noopener noreferrer" className="underline hover:text-gray-600">WeChat Help Center — How to Set Up International Cards for Weixin Pay</a></p>
+          </div>
+        </div>
+
+        {/* M5: Alipay vs WeChat Pay comparison — sourced rows only */}
+        <div className="bg-white border border-gray-200 rounded-xl overflow-hidden">
+          <div className="px-5 py-3 bg-gray-50 border-b border-gray-200">
+            <h2 className="text-xs font-semibold text-gray-600 uppercase tracking-wide">Alipay vs WeChat Pay for foreign cards</h2>
+          </div>
+          <div className="overflow-x-auto">
+          <table className="w-full text-sm">
+            <thead>
+              <tr className="border-b border-gray-100">
+                <th className="px-4 py-3 text-left text-xs text-gray-500 font-medium"></th>
+                <th className="px-4 py-3 text-left text-xs text-gray-500 font-medium">Alipay</th>
+                <th className="px-4 py-3 text-left text-xs text-gray-500 font-medium">WeChat Pay</th>
+                <th className="px-4 py-3 text-left text-xs text-gray-500 font-medium">Source</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-gray-100">
+              <tr>
+                <td className="px-4 py-3 text-gray-700">Service fee (foreign card)</td>
+                <td className="px-4 py-3 text-gray-700">Free up to ¥200; 3% of the full amount above ¥200</td>
+                <td className="px-4 py-3 text-gray-700">Same rule</td>
+                <td className="px-4 py-3 text-xs text-gray-400"><a href="http://english.bjsjs.gov.cn/visitorguide/shoppinglist/202411/t20241112_87229.html" target="_blank" rel="noopener noreferrer" className="underline hover:text-gray-600">NIA guide</a></td>
+              </tr>
+              <tr>
+                <td className="px-4 py-3 text-gray-700">Foreign phone number for sign-up</td>
+                <td className="px-4 py-3 text-gray-700">Yes</td>
+                <td className="px-4 py-3 text-gray-700">Yes (must receive SMS codes)</td>
+                <td className="px-4 py-3 text-xs text-gray-400"><a href="http://english.bjsjs.gov.cn/visitorguide/shoppinglist/202411/t20241112_87229.html" target="_blank" rel="noopener noreferrer" className="underline hover:text-gray-600">NIA guide</a> · <a href="https://cs.help.wechat.com/hc/en-us/articles/11975770896271-How-to-Set-Up-International-Cards-for-Weixin-Pay" target="_blank" rel="noopener noreferrer" className="underline hover:text-gray-600">WeChat Help</a></td>
+              </tr>
+              <tr>
+                <td className="px-4 py-3 text-gray-700">Transfers &amp; red packets with a foreign card</td>
+                <td className="px-4 py-3 text-gray-700">Not supported</td>
+                <td className="px-4 py-3 text-gray-700">Not supported</td>
+                <td className="px-4 py-3 text-xs text-gray-400"><a href="https://www.alipayplus.com/pay-in-the-chinese-mainland/" target="_blank" rel="noopener noreferrer" className="underline hover:text-gray-600">Alipay+</a> · <a href="https://cs.help.wechat.com/hc/en-us/articles/11975770896271-How-to-Set-Up-International-Cards-for-Weixin-Pay" target="_blank" rel="noopener noreferrer" className="underline hover:text-gray-600">WeChat Help</a></td>
+              </tr>
+              <tr>
+                <td className="px-4 py-3 text-gray-700">Card networks accepted</td>
+                <td className="px-4 py-3 text-gray-700">Mastercard, Visa, JCB, Diners Club, Discover</td>
+                <td className="px-4 py-3 text-gray-700">Mastercard, Visa, JCB, Diners Club, Discover</td>
+                <td className="px-4 py-3 text-xs text-gray-400"><a href="http://english.bjsjs.gov.cn/visitorguide/shoppinglist/202411/t20241112_87229.html" target="_blank" rel="noopener noreferrer" className="underline hover:text-gray-600">NIA guide</a></td>
+              </tr>
+            </tbody>
+          </table>
           </div>
         </div>
 
@@ -172,7 +239,7 @@ export default function SetupGuidePage() {
               "Visa / Mastercard linked",
               "3D Secure enabled on your card",
               "Test payment successful",
-              "RM 500–1000 cash as backup",
+              "Some RMB cash as backup",
               "VPN turned OFF when using the app",
             ].map((item) => (
               <li key={item} className="flex gap-3 items-start">

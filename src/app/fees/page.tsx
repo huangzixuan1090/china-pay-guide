@@ -76,12 +76,12 @@ export default function FeesPage() {
         <div className="px-5 py-2.5 border-t border-gray-100 text-xs text-gray-400">
           Sources:{" "}
           <a
-            href="https://posts.tenpay.com/posts/9e70c66564910e6002958e997eabb18b.html"
+            href="https://cs.help.wechat.com/hc/en-us/articles/11975770896271-How-to-Set-Up-International-Cards-for-Weixin-Pay"
             target="_blank"
             rel="noopener noreferrer"
             className="underline hover:text-gray-600"
           >
-            WeChat Pay (Tenpay) notice, 15 Jan 2026
+            WeChat Help Center (English)
           </a>
           {" "}·{" "}
           <a
@@ -92,6 +92,61 @@ export default function FeesPage() {
           >
             National Immigration Administration visitor guide, 12 Nov 2024 (covers Alipay and WeChat Pay)
           </a>
+        </div>
+      </div>
+
+      {/* M5: worked fee examples, computed from the sourced ¥200 / 3% rule */}
+      <div className="bg-white border border-gray-200 rounded-xl overflow-hidden mb-6">
+        <div className="px-5 py-3 bg-gray-50 border-b border-gray-200">
+          <h2 className="text-xs font-semibold text-gray-600 uppercase tracking-wide">Fee examples</h2>
+        </div>
+        <table className="w-full text-sm">
+          <thead>
+            <tr className="border-b border-gray-100">
+              <th className="px-5 py-3 text-left text-xs text-gray-500 font-medium">Payment amount</th>
+              <th className="px-5 py-3 text-right text-xs text-gray-500 font-medium">Service fee</th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-gray-100">
+            <tr>
+              <td className="px-5 py-3 text-gray-700">¥150</td>
+              <td className="px-5 py-3 text-right font-medium text-gray-900">¥0</td>
+            </tr>
+            <tr>
+              <td className="px-5 py-3 text-gray-700">¥200</td>
+              <td className="px-5 py-3 text-right font-medium text-gray-900">¥0</td>
+            </tr>
+            <tr>
+              <td className="px-5 py-3 text-gray-700">¥250</td>
+              <td className="px-5 py-3 text-right font-medium text-gray-900">¥7.50</td>
+            </tr>
+            <tr>
+              <td className="px-5 py-3 text-gray-700">¥500</td>
+              <td className="px-5 py-3 text-right font-medium text-gray-900">¥15</td>
+            </tr>
+            <tr>
+              <td className="px-5 py-3 text-gray-700">¥1,000</td>
+              <td className="px-5 py-3 text-right font-medium text-gray-900">¥30</td>
+            </tr>
+          </tbody>
+        </table>
+        <div className="px-5 py-2.5 border-t border-gray-100 text-xs text-gray-400 space-y-1">
+          <p>
+            Calculated from the rule above: no fee up to ¥200; above ¥200, 3% of the whole amount.
+            This is the app service fee only — ask your own bank whether it adds any charges for
+            foreign-currency transactions. If you get a refund, WeChat Pay says the fee is partially
+            reimbursed based on the refunded amount.
+          </p>
+          <p>
+            Sources: 
+            <a href="http://english.bjsjs.gov.cn/visitorguide/shoppinglist/202411/t20241112_87229.html" target="_blank" rel="noopener noreferrer" className="underline hover:text-gray-600">
+              National Immigration Administration visitor guide
+            </a>
+            {" "}·{" "}
+            <a href="https://cs.help.wechat.com/hc/en-us/articles/11975770896271-How-to-Set-Up-International-Cards-for-Weixin-Pay" target="_blank" rel="noopener noreferrer" className="underline hover:text-gray-600">
+              WeChat Help Center (fees &amp; refunds)
+            </a>
+          </p>
         </div>
       </div>
 
@@ -116,12 +171,12 @@ export default function FeesPage() {
           Regulator-set limits for Alipay and WeChat Pay. The limit shown in your own app can be lower
           depending on how your account is verified. Sources:{" "}
           <a
-            href="https://www.gov.cn/xinwen/jdzc/202403/content_6935621.htm"
+            href="https://english.beijing.gov.cn/specials/paymentservices/news/202404/t20240429_3645653.html"
             target="_blank"
             rel="noopener noreferrer"
             className="underline hover:text-gray-600"
           >
-            People&apos;s Bank of China briefing, 1 Mar 2024
+            Beijing municipal government (Xinhua), 29 Apr 2024
           </a>
           {" "}·{" "}
           <a
@@ -134,12 +189,12 @@ export default function FeesPage() {
           </a>
           {" "}·{" "}
           <a
-            href="https://pay.weixin.qq.com/doc/user/4021838768"
+            href="https://cs.help.wechat.com/hc/en-us/articles/11975770896271-How-to-Set-Up-International-Cards-for-Weixin-Pay"
             target="_blank"
             rel="noopener noreferrer"
             className="underline hover:text-gray-600"
           >
-            WeChat Pay user manual
+            WeChat Help Center (English)
           </a>
         </div>
       </div>
@@ -156,12 +211,12 @@ export default function FeesPage() {
           </a>
         {" "}·{" "}
           <a
-            href="https://pay.weixin.qq.com/doc/user/4021838768"
+            href="https://cs.help.wechat.com/hc/en-us/articles/11975770896271-How-to-Set-Up-International-Cards-for-Weixin-Pay"
             target="_blank"
             rel="noopener noreferrer"
             className="underline hover:text-gray-600"
           >
-            WeChat Pay user manual
+            WeChat Help Center (English)
           </a>
       </p>
 

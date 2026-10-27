@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { errorEntries } from "@/data/errors";
 
 export const metadata = {
   title: "Alipay & WeChat Pay for Tourists in China — China Pay Guide",
@@ -58,7 +59,7 @@ const steps = [
   { n: "01", title: "Download Alipay", body: "Get the mainland China version (blue icon). Not AlipayHK." },
   { n: "02", title: "Verify passport", body: "Flat on dark surface, indirect light. Glare is the #1 failure cause." },
   { n: "03", title: "Link your card", body: "Visa or Mastercard. Enable 3D Secure on the card first." },
-  { n: "04", title: "Test & go", body: "A ¥10 coffee confirms the whole chain works before you need it." },
+  { n: "04", title: "Test & go", body: "A small coffee purchase confirms the whole chain works before you need it." },
 ];
 
 const quickLinks = [
@@ -253,7 +254,7 @@ export default function HomePage() {
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
             <div>
               <div className="text-xs font-semibold text-gray-400 uppercase tracking-widest mb-2">Before you fly</div>
-              <h2 className="text-3xl font-bold text-gray-900">Set up in 4 steps</h2>
+              <h2 className="text-3xl font-bold text-gray-900">Set up before you fly</h2>
             </div>
             <Link
               href="/guides/setup"
@@ -281,6 +282,24 @@ export default function HomePage() {
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* M5: most common payment problems — links to existing error pages */}
+      <section className="max-w-6xl mx-auto px-6 pt-16">
+        <h2 className="text-2xl font-bold text-gray-900 mb-6">Most common payment problems</h2>
+        <div className="flex flex-col gap-2 text-sm">
+          {["payment-declined-by-bank", "3d-secure-failed", "card-binding-failed", "name-mismatch", "vpn-payment-fail"]
+            .map((slug) => errorEntries.find((e) => e.slug === slug))
+            .filter((e): e is NonNullable<typeof e> => Boolean(e))
+            .map((e) => (
+              <Link key={e.slug} href={`/errors/${e.slug}`} className="text-blue-700 hover:text-blue-900">
+                › {e.message}
+              </Link>
+            ))}
+          <Link href="/diagnose" className="font-semibold text-gray-900 underline underline-offset-4 mt-2">
+            Not listed? Run the payment diagnostic →
+          </Link>
         </div>
       </section>
 
