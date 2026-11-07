@@ -3,14 +3,14 @@ import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 
 export const metadata = {
   // H6: keyword-rich title, ~64 chars with template suffix
-  title: "Alipay & WeChat Pay Fees for Tourists in China",
+  title: "WeChat Pay & Alipay Fees for Foreign Cards in China",
   // H7: expanded to ~150 chars with concrete data points
   description:
     "Alipay & WeChat Pay fees for tourists: foreign-card payments up to ¥200 are free; above ¥200 a 3% fee applies to the full amount. Limit: US$5,000 per payment.",
   alternates: { canonical: "https://payinchina.app/fees" },
   // H9: page-level OG/Twitter
   openGraph: {
-    title: "Alipay & WeChat Pay Fees for Tourists in China — China Pay Guide",
+    title: "WeChat Pay & Alipay Fees for Foreign Cards in China — China Pay Guide",
     description:
       "Alipay & WeChat Pay fees for tourists: foreign-card payments up to ¥200 are free; above ¥200 a 3% fee applies to the full amount. Limit: US$5,000 per payment.",
     url: "https://payinchina.app/fees",
@@ -18,7 +18,7 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image" as const,
-    title: "Alipay & WeChat Pay Fees for Tourists in China — China Pay Guide",
+    title: "WeChat Pay & Alipay Fees for Foreign Cards in China — China Pay Guide",
     description:
       "Alipay & WeChat Pay fees for tourists: foreign-card payments up to ¥200 are free; above ¥200 a 3% fee applies to the full amount. Limit: US$5,000 per payment.",
     images: ["/og-image.jpg"],

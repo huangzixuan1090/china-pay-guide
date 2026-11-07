@@ -124,14 +124,14 @@ export const faqItems: FaqItem[] = [
   },
   {
     slug: "account-restricted-verify",
-    question: "Alipay is asking me to verify my identity again — is this normal?",
+    question: "Alipay keeps asking you to verify your identity — what to do",
     category: "account-restricted",
     shortAnswer:
-      "Yes, this is normal for tourist accounts. It's a security check, not a ban. Complete the re-verification with a clean passport photo and you'll be back to normal within minutes to a few hours.",
+      "Yes, this is normal for tourist accounts. It's a security check, not a ban. Complete the re-verification with a clear photo of your passport and avoid payments until it finishes.",
     steps: [
       "Tap the verification prompt in the app.",
       "Re-upload your passport photo page: flat on dark surface, no glare, all corners visible.",
-      "Submit and wait. Verification usually completes in minutes.",
+      "Submit and wait for the result in the app.",
       "Do not attempt payments while verification is pending.",
       "If it fails: try a different lighting setup (indirect daylight works well), and make sure the name matches your linked card exactly.",
     ],

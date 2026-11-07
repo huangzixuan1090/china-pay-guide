@@ -133,19 +133,26 @@
   "result_wechat_register": {
     "id": "result_wechat_register",
     "isResult": true,
-    "title": "WeChat registration / requires a Chinese contact",
-    "cause": "WeChat increasingly requires an existing WeChat user to 'verify' or 'sponsor' a new account registration, especially for non-Chinese numbers. This is a friction point many foreigners hit.",
+    "title": "WeChat Assistant Registration Not Working? Your Options",
+    "cause": "After you sign up, WeChat may ask for assistance registration: another WeChat user scans a QR code to help verify your new account. If no one can help, WeChat also lets you verify with a payment card or by activating WeChat Pay.",
     "steps": [
-      "If WeChat asks you to invite a friend to verify, ask any WeChat user (a Chinese friend, hotel staff, or someone in a travel group) to scan your verification QR code within 1 hour.",
-      "The helper must have WeChat Pay enabled and an account older than 6 months.",
-      "If you have no contact in China, register with your home number first — sometimes verification is skipped, sometimes it's mandatory. It varies.",
-      "Once registered, set up WeChat Pay separately: Me → Services → Wallet → add a bank card.",
-      "Don't repeat failed registration attempts — WeChat may temporarily block the number."
+      "If prompted, ask a nearby friend or another WeChat user to scan your registration QR code with their WeChat.",
+      "WeChat says assistance results can vary by the helper's country or region, so follow the on-screen prompts if a helper's scan doesn't work.",
+      "No helper available? Tap 'Verify via Payment Card' and follow the on-screen instructions.",
+      "Or tap 'Verify and Activate WeChat Pay', enter the required information and set a payment password.",
+      "Use only the official WeChat app, turn off any VPN while registering, and note that each mobile number can create only one WeChat account.",
+      "If security verification blocks sign-up, use the sign-up failure form in the WeChat Help Center; WeChat says it will follow up within three working days."
     ],
     "alternatives": [
-      "Alipay is generally easier for foreigners to register without a sponsor — start there instead.",
-      "If you're already in China and stuck, your hotel front desk can usually act as your verification contact."
-    ]
+      "Set up Alipay as your main payment app while you sort out WeChat."
+    ],
+    "sources": [
+      {
+        "label": "WeChat Help Center: How do I sign up for WeChat and assistance registration?",
+        "url": "https://cs.help.wechat.com/hc/en-us/articles/11900776953999-How-do-I-sign-up-for-WeChat-and-assistance-registration"
+      }
+    ],
+    "lastModified": "2026-11-07"
   },
 
   "result_passport_verify": {
@@ -487,7 +494,7 @@
   "result_prepaid_unsupported": {
     "id": "result_prepaid_unsupported",
     "isResult": true,
-    "title": "Prepaid and virtual cards don't work",
+    "title": "Card Not Supported on WeChat or Alipay? Prepaid & Virtual Cards",
     "cause": "Alipay and WeChat Pay tourist mode requires a real bank-issued physical Visa or Mastercard. Prepaid travel cards, virtual card numbers (Apple Pay, Google Pay, bank-generated), and airport-issued forex cards may be rejected — they often lack the real-name binding that the apps require.",
     "steps": [
       "You need a physical Visa or Mastercard from a real bank — not a prepaid or virtual card.",
@@ -499,7 +506,8 @@
     "alternatives": [
       "Cash until you can get a physical card.",
       "Order a Wise card online — it ships in 1-2 weeks for most countries, so plan ahead."
-    ]
+    ],
+    "lastModified": "2026-11-07"
   },
 
   "result_enable_3ds": {

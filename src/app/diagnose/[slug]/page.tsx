@@ -13,6 +13,8 @@ type DiagnosisNode = {
   cause?: string;
   steps?: string[];
   alternatives?: string[];
+  sources?: { label: string; url: string }[];
+  lastModified?: string;
 };
 
 const data = diagnosisData as Record<string, DiagnosisNode>;
@@ -44,13 +46,13 @@ export async function generateMetadata({
     ? node.cause.slice(0, 155)
     : `How to fix "${node.title}" on Alipay or WeChat Pay in China.`;
   return {
-    title: `${node.title} — Alipay & WeChat Pay Fix`,
+    title: node.title,
     description: desc,
     alternates: { canonical: url },
     openGraph: {
       type: "article",
       url,
-      title: `${node.title} — Alipay & WeChat Pay Fix`,
+      title: node.title,
       description: desc,
     },
   };
@@ -153,6 +155,20 @@ export default async function DiagnoseSlugPage({
                     </li>
                   ))}
                 </ul>
+              </div>
+            )}
+
+            {node.sources && node.sources.length > 0 && (
+              <div className="text-xs text-gray-500">
+                <span className="font-semibold">Source: </span>
+                {node.sources.map((s, i) => (
+                  <span key={s.url}>
+                    {i > 0 && "; "}
+                    <a href={s.url} target="_blank" rel="noopener noreferrer" className="underline hover:text-gray-700">
+                      {s.label}
+                    </a>
+                  </span>
+                ))}
               </div>
             )}
           </div>
