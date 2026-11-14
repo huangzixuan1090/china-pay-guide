@@ -115,7 +115,7 @@
   "result_register": {
     "id": "result_register",
     "isResult": true,
-    "title": "Can't register an account",
+    "title": "Can't complete Alipay registration? SMS or email verification failed",
     "cause": "Alipay registration usually requires a phone number. Foreign numbers work, but SMS delivery can be delayed or fail in some cases, and some users hit a 'region not supported' wall during initial signup.",
     "steps": [
       "Use your home country phone number with the correct country code — Alipay accepts most international numbers.",
@@ -127,7 +127,8 @@
     "alternatives": [
       "WeChat Pay is the natural backup — set it up instead if Alipay registration keeps failing.",
       "Cash for the first day or two while you sort this out."
-    ]
+    ],
+    "lastModified": "2026-11-14"
   },
 
   "result_wechat_register": {
@@ -287,21 +288,20 @@
   "result_restricted_sudden": {
     "id": "result_restricted_sudden",
     "isResult": true,
-    "title": "Account suddenly restricted",
-    "cause": "Alipay and WeChat both restrict foreign accounts that show unusual activity: rapid repeated failed payments, login from a new device/location, transactions flagged by anti-fraud, or simply being a new tourist account that made too many payments in a short window. Restriction is usually temporary and reversible.",
+    "title": "Account suddenly restricted on Alipay or WeChat? What to do",
+    "cause": "The app may show that your Alipay or WeChat account is restricted and block payments. Use the message in the app as your guide for what to do next.",
     "steps": [
-      "STOP retrying payments immediately — repeated failed attempts extend the restriction.",
-      "Open the app and look for a banner or notification explaining the restriction. It usually says 'verify identity' or 'wait 24 hours'.",
+      "Stop retrying payments and read the banner or notification in the app. It may ask you to verify your identity or to wait for a stated period.",
       "If it asks for identity re-verification, upload your passport photo again (follow the passport-verification guide — clean photo, no glare).",
-      "If it says 'try again later', wait the full time shown (often 24 hours) without attempting any payment.",
-      "Don't switch cards repeatedly or unlink/relink during a restriction — this looks like fraud and deepens it.",
-      "If the restriction doesn't lift after the stated period, contact Alipay/WeChat support via the in-app help center, or message them on Twitter/X (AlipayGlobal / WeChatPay) — they respond to tourist account issues."
+      "If it tells you to wait, wait the full time shown without attempting any payment.",
+      "During a restriction, avoid unlinking or switching cards repeatedly until the app says you can try again.",
+      "If the restriction does not lift after the stated period, contact Alipay or WeChat support through the in-app help center, or through their official accounts on X (AlipayGlobal / WeChatPay)."
     ],
     "alternatives": [
-      "Use the other app as your primary while one is restricted — set it up now if you haven't.",
-      "Cash for all transactions during the restriction window.",
-      "Ask hotel staff to help you pay larger amounts (hotels, tickets) with their own account, and reimburse them."
-    ]
+      "If you already have the other app set up, use that one while this account is restricted.",
+      "Carry some cash as a backup during the restriction."
+    ],
+    "lastModified": "2026-11-14"
   },
 
   "result_restricted_verify": {
@@ -462,17 +462,16 @@
     "id": "result_declined_cashadvance",
     "isResult": true,
     "title": "Bank is treating this as a cash advance",
-    "cause": "Your bank classified the Alipay/WeChat payment as a cash advance instead of a regular purchase. Cash advances have separate lower limits, instant fees, and are often declined by default.",
+    "cause": "If a payment is declined, your card issuer may have coded the Alipay or WeChat Pay transaction as a cash advance rather than a regular purchase. Only your issuer can confirm how the transaction was coded.",
     "steps": [
-      "Call your bank and ask: 'How are you coding Alipay/WeChat Pay transactions — as purchases or cash advances?'",
-      "Ask them to reclassify these as regular purchase transactions, or enable cash advance if that's how they code it.",
-      "For amounts over ¥200, a 3% service fee is added by Alipay/WeChat. Your bank sees a slightly higher amount — confirm your purchase limit covers it.",
-      "US credit unions and some Discover cards have been reported to miscode. Debit cards and major-bank cards tend to code correctly."
+      "Ask your issuer whether the transaction was coded as a purchase or a cash advance.",
+      "If they say it was coded as a cash advance, ask what options they offer for that coding, or whether they can process a similar payment as a purchase.",
+      "If you have another card, you can try that card after checking with its issuer, without assuming how it will be coded."
     ],
     "alternatives": [
-      "Use a debit card instead — debit transactions are almost never classified as cash advances.",
-      "A debit card from another major bank may code differently — try one if you have it."
-    ]
+      "Carry some cash as a backup while you check with your issuer."
+    ],
+    "lastModified": "2026-11-14"
   },
 
   "result_amex_unsupported": {
@@ -495,19 +494,22 @@
     "id": "result_prepaid_unsupported",
     "isResult": true,
     "title": "Card Not Supported on WeChat or Alipay? Prepaid & Virtual Cards",
-    "cause": "Alipay and WeChat Pay tourist mode requires a real bank-issued physical Visa or Mastercard. Prepaid travel cards, virtual card numbers (Apple Pay, Google Pay, bank-generated), and airport-issued forex cards may be rejected — they often lack the real-name binding that the apps require.",
+    "cause": "The official visitor guide says foreigners can bind international bank cards with the Mastercard, Visa, JCB, Diners Club, or Discover logo, or a Chinese bank card with the UnionPay logo. Some issuing banks may reject the binding request; the same guide says to contact the issuing bank in that case.",
     "steps": [
-      "You need a physical Visa or Mastercard from a real bank — not a prepaid or virtual card.",
-      "If you have a regular bank debit/credit card at home, use that instead.",
-      "Wise: sign up at wise.com before your trip. They issue a real physical Mastercard debit that works on Alipay/WeChat.",
-      "Revolut: same — sign up, get a physical card, and link it.",
-      "A card that charges no foreign transaction fee (check your card's own terms) avoids your bank's additional charge on top of the Alipay/WeChat fee."
+      "Check that the card you are adding is an international bank card with a Mastercard, Visa, JCB, Diners Club, or Discover logo, or a Chinese UnionPay card.",
+      "If binding is rejected, contact your issuing bank's customer service, as the official visitor guide notes that some banks may reject the request.",
+      "If you have another bank-issued card from that list, try adding that card instead."
     ],
     "alternatives": [
-      "Cash until you can get a physical card.",
-      "Order a Wise card online — it ships in 1-2 weeks for most countries, so plan ahead."
+      "Carry some cash as a backup if you cannot bind a card yet."
     ],
-    "lastModified": "2026-11-07"
+    "sources": [
+      {
+        "label": "National Immigration Administration visitor guide, 12 Nov 2024",
+        "url": "http://english.bjsjs.gov.cn/visitorguide/shoppinglist/202411/t20241112_87229.html"
+      }
+    ],
+    "lastModified": "2026-11-14"
   },
 
   "result_enable_3ds": {
@@ -531,7 +533,7 @@
   "result_name_mismatch_bind": {
     "id": "result_name_mismatch_bind",
     "isResult": true,
-    "title": "Card name and passport name must match exactly",
+    "title": "Card name doesn't match your passport?",
     "cause": "Alipay and WeChat compare the name on your card against the name on the passport you uploaded for verification. Even small differences — a missing middle name, a different spelling, or different spacing — cause the card binding to fail.",
     "steps": [
       "Look at your passport: note the full name exactly as printed (including middle names, order, and spacing).",
@@ -542,23 +544,25 @@
     ],
     "alternatives": [
       "Wise and Revolut cards print your name as you register (which you control) — sign up using exactly the name on your passport."
-    ]
+    ],
+    "lastModified": "2026-11-14"
   },
 
   "result_gdpr_face_scan": {
     "id": "result_gdpr_face_scan",
     "isResult": true,
-    "title": "GDPR is blocking face verification",
-    "cause": "In Europe, the US, and some other regions, GDPR and similar privacy laws block the biometric face-scanning step. Instead of the face-scan option, Alipay shows only 'Bind a Chinese bank card' — which you can't do as a tourist. This is a known limitation for EU/US users.",
+    "title": "Verification only shows \"Bind a Chinese bank card\"?",
+    "cause": "During identity verification, the app may show only an option to bind a Chinese bank card, with no face-scan option on the screen. If you do not have a Chinese bank card, you cannot complete that option.",
     "steps": [
-      "Option 1 — Wait until you land: Complete passport verification after you arrive in China. The face-scan option becomes available on Chinese networks. This is the simplest approach.",
-      "Option 2 — Switch to mobile data: Turn off Wi-Fi and use your cellular data connection instead. Some carriers' data routing is not GDPR-blocked and the face scan may appear.",
-      "Option 3 — Contact Alipay support: Go to the in-app Help Center, tap 'Contact Us', and explain you're in Europe and face scan isn't available. Manual document review is available for some accounts.",
-      "Important: Complete verification before departure if at all possible. An unverified account may have restricted spending limits."
+      "Look at the verification screen and note every option it actually offers.",
+      "If the only option is to bind a Chinese bank card and you do not have one, you cannot finish verification through that path.",
+      "Use the in-app Help Center or Contact Us to ask whether another verification method is available, and follow the on-screen prompts.",
+      "Do not try to make payments until verification is complete, if the app requires it."
     ],
     "alternatives": [
-      "WeChat Pay has the same GDPR limitation — same workarounds apply.",
-      "If you land unverified, prioritize verification from your hotel on Chinese Wi-Fi before making any large payments."
-    ]
+      "If you have another payment app already set up, use that one until this verification is resolved.",
+      "Carry some cash as a backup while verification is unfinished."
+    ],
+    "lastModified": "2026-11-14"
   }
 }

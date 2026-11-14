@@ -45,10 +45,13 @@ export async function generateMetadata({
   const desc = node.cause
     ? node.cause.slice(0, 155)
     : `How to fix "${node.title}" on Alipay or WeChat Pay in China.`;
+  // Mid-flow status page in the diagnose tool — keep it reachable, but do not index it.
+  const robots = slug === "test" ? { index: false, follow: true, googleBot: { index: false, follow: true } } : undefined;
   return {
     title: node.title,
     description: desc,
     alternates: { canonical: url },
+    robots,
     openGraph: {
       type: "article",
       url,

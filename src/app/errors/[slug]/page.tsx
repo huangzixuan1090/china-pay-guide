@@ -19,12 +19,12 @@ export async function generateMetadata({
   if (!entry) return {};
   const appLabel = entry.app === "both" ? "Alipay & WeChat Pay" : entry.app === "alipay" ? "Alipay" : "WeChat Pay";
   return {
-    title: `"${entry.message}" — ${appLabel} Error Fix`,
+    title: `"${entry.message}"`,
     description: `Why you see "${entry.message}" on ${appLabel} and exactly how to fix it. Verified October 2026.`,
     alternates: { canonical: `https://payinchina.app/errors/${slug}` },
     openGraph: {
       type: "article",
-      title: `"${entry.message}" — ${appLabel} Fix`,
+      title: `"${entry.message}"`,
       description: entry.cause,
     },
   };

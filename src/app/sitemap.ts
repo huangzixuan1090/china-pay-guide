@@ -8,43 +8,136 @@ const BASE_URL = "https://payinchina.app";
 type DiagnosisNode = { id: string; isResult?: boolean; lastModified?: string };
 const diagnosis = diagnosisData as Record<string, DiagnosisNode>;
 
+// Last-modified dates derived from git history of the source file or data
+// that generates each route. Pages edited in the 2026-11-14 branch use that
+// date. Do not invent dates or stamp every URL as today.
+const STATIC_LASTMOD: Record<string, string> = {
+  "/": "2026-10-27",
+  "/diagnose": "2026-10-27",
+  "/guides/setup": "2026-10-27",
+  "/faq": "2026-10-27",
+  "/errors": "2026-10-27",
+  "/emergency": "2026-10-27",
+  "/fees": "2026-11-07",
+  "/about": "2026-10-27",
+  "/privacy": "2026-10-27",
+  "/contact": "2026-10-27",
+  "/terms": "2026-10-27",
+};
+
+// Fallback when lastVerified is not a full YYYY-MM-DD date. Edited items
+// in faq.ts already have lastVerified: "2026-11-14".
+const FAQ_LASTMOD: Record<string, string> = {
+  "alipay-or-wechat-pay": "2026-10-25",
+  "link-foreign-card": "2026-10-27",
+  "passport-verification-failed": "2026-10-27",
+  "payment-declined": "2026-10-27",
+  "account-restricted-sudden": "2026-10-27",
+  "account-restricted-verify": "2026-11-14",
+  "fees-and-limits": "2026-11-14",
+  "vpn-warning": "2026-11-14",
+  "alternatives-to-apps": "2026-10-27",
+  "wechat-needs-sponsor": "2026-10-27",
+  "card-binding-failed": "2026-10-27",
+  "gdpr-face-scan-blocked": "2026-11-14",
+  "sms-code-not-arriving": "2026-10-27",
+  "personal-vs-merchant-qr": "2026-10-25",
+};
+
+// Title suffix shortened on every error URL in this branch (2026-11-14).
+const ERROR_TITLE_SUFFIX_UPDATED = "2026-11-14";
+
+// Fallback when a diagnose result has no lastModified field.
+const DIAGNOSE_LASTMOD: Record<string, string> = {
+  "result_download": "2026-10-27",
+  "result_register": "2026-11-14",
+  "result_wechat_register": "2026-11-07",
+  "result_passport_verify": "2026-10-27",
+  "result_link_card": "2026-10-27",
+  "result_app_issue": "2026-10-27",
+  "result_payment_declined": "2026-10-27",
+  "result_merchant_scan": "2026-10-25",
+  "result_wechat_pay_missing": "2026-10-25",
+  "result_restricted_sudden": "2026-11-14",
+  "result_restricted_verify": "2026-10-27",
+  "result_restricted_china_card": "2026-10-25",
+  "result_vpn_on": "2026-10-27",
+  "result_declined_bank": "2026-10-27",
+  "result_declined_cashadvance": "2026-11-14",
+  "result_amex_unsupported": "2026-10-27",
+  "result_prepaid_unsupported": "2026-11-14",
+  "result_enable_3ds": "2026-10-27",
+  "result_name_mismatch_bind": "2026-11-14",
+  "result_gdpr_face_scan": "2026-11-14",
+};
+
+function isIsoDate(value: string | undefined): value is string {
+  return typeof value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(value);
+}
+
+function requireIsoDate(value: string | undefined, id: string): string {
+  if (!isIsoDate(value)) {
+    throw new Error(`Missing YYYY-MM-DD sitemap lastmod for ${id}`);
+  }
+  return value;
+}
+
+function lastmod(value: string): Date {
+  return new Date(value);
+}
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  const staticRoutes: MetadataRoute.Sitemap = [
-    { url: BASE_URL, lastModified: new Date("2026-10-25"), changeFrequency: "monthly", priority: 1.0 },
-    { url: `${BASE_URL}/diagnose`, lastModified: new Date("2026-10-25"), changeFrequency: "monthly", priority: 0.9 },
-    { url: `${BASE_URL}/guides/setup`, lastModified: new Date("2026-10-25"), changeFrequency: "monthly", priority: 0.8 },
-    { url: `${BASE_URL}/faq`, lastModified: new Date("2026-10-25"), changeFrequency: "monthly", priority: 0.8 },
-    { url: `${BASE_URL}/errors`, lastModified: new Date("2026-10-25"), changeFrequency: "monthly", priority: 0.8 },
-    { url: `${BASE_URL}/emergency`, lastModified: new Date("2026-10-25"), changeFrequency: "monthly", priority: 0.7 },
-    { url: `${BASE_URL}/fees`, lastModified: new Date("2026-11-07"), changeFrequency: "monthly", priority: 0.7 },
-    { url: `${BASE_URL}/about`, lastModified: new Date("2026-10-27"), changeFrequency: "monthly", priority: 0.5 },
-    { url: `${BASE_URL}/privacy`, lastModified: new Date("2026-10-27"), changeFrequency: "monthly", priority: 0.3 },
-    { url: `${BASE_URL}/contact`, lastModified: new Date("2026-10-27"), changeFrequency: "monthly", priority: 0.3 },
-    { url: `${BASE_URL}/terms`, lastModified: new Date("2026-10-27"), changeFrequency: "monthly", priority: 0.3 },
-  ];
+  const staticRoutes: MetadataRoute.Sitemap = Object.entries(STATIC_LASTMOD).map(
+    ([path, date]) => ({
+      url: path === "/" ? BASE_URL : `${BASE_URL}${path}`,
+      lastModified: lastmod(date),
+      changeFrequency: "monthly" as const,
+      priority:
+        path === "/" ? 1.0
+        : path === "/diagnose" ? 0.9
+        : path === "/guides/setup" || path === "/faq" || path === "/errors" ? 0.8
+        : path === "/emergency" || path === "/fees" ? 0.7
+        : path === "/about" ? 0.5
+        : 0.3,
+    })
+  );
 
   const faqRoutes: MetadataRoute.Sitemap = faqItems.map((item) => ({
     url: `${BASE_URL}/faq/${item.slug}`,
-    lastModified: new Date(item.lastVerified),
+    lastModified: lastmod(
+      requireIsoDate(
+        isIsoDate(item.lastVerified) ? item.lastVerified : FAQ_LASTMOD[item.slug],
+        `/faq/${item.slug}`
+      )
+    ),
     changeFrequency: "monthly" as const,
     priority: 0.7,
   }));
 
   const errorRoutes: MetadataRoute.Sitemap = errorEntries.map((item) => ({
     url: `${BASE_URL}/errors/${item.slug}`,
-    lastModified: new Date(item.lastVerified),
+    lastModified: lastmod(
+      isIsoDate(item.lastVerified) && item.lastVerified > ERROR_TITLE_SUFFIX_UPDATED
+        ? item.lastVerified
+        : ERROR_TITLE_SUFFIX_UPDATED
+    ),
     changeFrequency: "monthly" as const,
     priority: 0.8,
   }));
 
-  // M9: exclude /diagnose/test from sitemap — "result_test" is the "ready to test
-  // your setup" leaf node, not a dev/test route (the page is live and user-facing),
-  // but its short slug looks spammy and it is reachable via the interactive tool.
+  // Exclude /diagnose/test from the sitemap — "result_test" is the "ready to
+  // test your setup" leaf node, not a standalone guide. The page stays live
+  // and reachable via the interactive tool, but is noindex.
   const diagnoseResultRoutes: MetadataRoute.Sitemap = Object.values(diagnosis)
     .filter((n) => n.isResult && n.id !== "result_test")
     .map((n) => ({
       url: `${BASE_URL}/diagnose/${n.id.replace(/^result_/, "").replace(/_/g, "-")}`,
-      lastModified: new Date(n.lastModified ?? "2026-10-25"),
+      lastModified: lastmod(
+        requireIsoDate(
+          isIsoDate(n.lastModified) ? n.lastModified : DIAGNOSE_LASTMOD[n.id],
+          n.id
+        )
+      ),
       changeFrequency: "monthly" as const,
       priority: 0.75,
     }));
