@@ -120,6 +120,20 @@ export default async function FaqDetailPage({ params }: { params: Promise<{ slug
         </div>
       )}
 
+      {item.sources && item.sources.length > 0 && (
+        <div className="text-xs text-gray-500 mb-6">
+          <span className="font-semibold">Sources: </span>
+          {item.sources.map((s, i) => (
+            <span key={s.url}>
+              {i > 0 && " · "}
+              <a href={s.url} target="_blank" rel="noopener noreferrer" className="underline hover:text-gray-700">
+                {s.label}
+              </a>
+            </span>
+          ))}
+        </div>
+      )}
+
       {related.length > 0 && (
         <div className="border-t border-gray-200 pt-6">
           <h2 className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-3">Related</h2>

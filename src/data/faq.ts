@@ -7,6 +7,7 @@ export interface FaqItem {
   warnings?: string[];
   relatedSlugs?: string[];
   lastVerified: string;
+  sources?: { label: string; url: string }[];
 }
 
 export const FAQ_CATEGORIES = [
@@ -127,7 +128,7 @@ export const faqItems: FaqItem[] = [
     question: "Alipay keeps asking you to verify your identity — what to do",
     category: "account-restricted",
     shortAnswer:
-      "Yes, this is normal for tourist accounts. It's a security check, not a ban. Complete the re-verification with a clear photo of your passport and avoid payments until it finishes.",
+      "When the app asks you to verify your identity, re-upload your passport as prompted, wait for the result in the app, and do not try to pay until verification completes.",
     steps: [
       "Tap the verification prompt in the app.",
       "Re-upload your passport photo page: flat on dark surface, no glare, all corners visible.",
@@ -136,7 +137,7 @@ export const faqItems: FaqItem[] = [
       "If it fails: try a different lighting setup (indirect daylight works well), and make sure the name matches your linked card exactly.",
     ],
     relatedSlugs: ["passport-verification-failed", "account-restricted-sudden"],
-    lastVerified: "2026-10",
+    lastVerified: "2026-11-14",
   },
   {
     slug: "fees-and-limits",
@@ -147,7 +148,7 @@ export const faqItems: FaqItem[] = [
     steps: [
       "For small purchases (food, transport, small shops): no fee if the transaction is ¥200 or less.",
       "For larger purchases: 3% is charged on the full amount, not just the part over ¥200. Example: ¥250 payment → ¥7.50 fee. ¥400 payment → ¥12 fee.",
-      "Limits for foreign nationals: US$5,000 per transaction and US$50,000 per year (People's Bank of China, March 2024). The limit shown in your own app depends on how your account is verified.",
+      "Limits for foreign nationals: US$5,000 per transaction and US$50,000 per year. The limit shown in your own app can be lower depending on how your account is verified.",
       "Cannot do with foreign cards: P2P transfers to individuals, red packets (hongbao), in-app balance top-up.",
     ],
     warnings: [
@@ -155,26 +156,42 @@ export const faqItems: FaqItem[] = [
       "Fee rules can change — check the app for current terms.",
     ],
     relatedSlugs: ["alternatives-to-apps"],
-    lastVerified: "2026-10",
+    lastVerified: "2026-11-14",
+    sources: [
+      {
+        label: "Beijing municipal government (Xinhua), 29 Apr 2024",
+        url: "https://english.beijing.gov.cn/specials/paymentservices/news/202404/t20240429_3645653.html",
+      },
+      {
+        label: "National Immigration Administration visitor guide, 12 Nov 2024",
+        url: "http://english.bjsjs.gov.cn/visitorguide/shoppinglist/202411/t20241112_87229.html",
+      },
+      {
+        label: "WeChat Help Center: How to Set Up International Cards for Weixin Pay",
+        url: "https://cs.help.wechat.com/hc/en-us/articles/11975770896271-How-to-Set-Up-International-Cards-for-Weixin-Pay",
+      },
+      {
+        label: "Alipay+ (transfers and red packets)",
+        url: "https://www.alipayplus.com/pay-in-the-chinese-mainland/",
+      },
+    ],
   },
   {
     slug: "vpn-warning",
     question: "Should I turn off my VPN when using Alipay or WeChat Pay?",
     category: "payment-failed",
     shortAnswer:
-      "Yes. Always turn off your VPN before opening Alipay or WeChat Pay. VPNs cause login failures, app crashes, and payment declines — the apps route through Chinese servers and a VPN creates conflicts.",
+      "Consider turning your VPN off before you open Alipay or WeChat Pay. We have not found an official English source that explains how these apps behave when a VPN is on, so treat this as a precaution rather than a proven cause of failures.",
     steps: [
-      "Turn off VPN before opening the payment app.",
-      "Make a payment.",
-      "Turn VPN back on after the payment completes if you need it for other apps.",
-      "If you have a VPN that runs always-on (like some corporate VPNs), contact your IT department to whitelist Alipay/WeChat.",
+      "If a VPN is running, turn it off before opening the payment app.",
+      "Make the payment, then turn the VPN back on afterward if you still need it for other apps.",
+      "If you use an always-on VPN (for example a work VPN) and cannot turn it off, check with the provider whether the payment apps can be excluded.",
     ],
     warnings: [
-      "VPN use in China is technically a grey area. The payment apps themselves work fine without one — you don't need a VPN to use them.",
-      "If your payment app crashes immediately after opening, VPN is often the first thing to check.",
+      "This is a precaution. It is not a claim that a VPN will cause a login failure, a crash, or a declined payment.",
     ],
     relatedSlugs: ["payment-declined", "account-restricted-sudden"],
-    lastVerified: "2026-10",
+    lastVerified: "2026-11-14",
   },
   {
     slug: "alternatives-to-apps",
@@ -241,25 +258,18 @@ export const faqItems: FaqItem[] = [
   },
   {
     slug: "gdpr-face-scan-blocked",
-    question: "Alipay won't let me do face verification — it only offers to bind a Chinese bank card",
+    question: "Verification only shows \"Bind a Chinese bank card\"? No face-scan option",
     category: "verification",
     shortAnswer:
-      "This happens in Europe and some other regions where GDPR blocks biometric face scanning. You have a few workarounds: verify after you land in China, temporarily use a non-GDPR network, or contact Alipay support for manual review.",
+      "During identity verification, Alipay may show only an option to bind a Chinese bank card, with no face-scan option on the screen. If you do not have a Chinese bank card, you cannot complete that option. Use in-app help to ask about other methods, and follow the on-screen prompts.",
     steps: [
-      "Confirm the issue: if Alipay shows only 'Bind a Chinese bank card' during identity verification and no face-scan option, GDPR blocking is the likely cause.",
-      "Option 1 (easiest): Skip verification for now and complete it after arriving in China, where the face-scan option becomes available.",
-      "Option 2: Use mobile data instead of Wi-Fi during verification — some carriers' data routing avoids the GDPR block even in Europe.",
-      "Option 3: Connect to a VPN set to a non-GDPR country (e.g., Singapore, Japan, South Korea) just for the verification step, then turn it off immediately after. Note: VPN use is your own responsibility.",
-      "Option 4: Contact Alipay support via in-app chat and explain the situation. Manual document review is available and sometimes granted.",
-      "Once verified, your account works fully — you don't need to repeat this process.",
-    ],
-    warnings: [
-      "Don't leave verification to the last minute — if you land with an unverified account, your spending limit may be restricted.",
-      "Verify before your trip if at all possible. The GDPR workaround via VPN is a grey area — use at your own discretion.",
-      "WeChat Pay has the same GDPR limitation in Europe. The same workarounds apply.",
+      "Look at the verification screen and note every option it actually offers.",
+      "If the only option is to bind a Chinese bank card and you do not have one, you cannot finish verification through that path.",
+      "Open the in-app Help Center or Contact Us and ask whether another verification method is available. Follow the on-screen prompts.",
+      "Do not try to make payments until verification is complete, if the app requires it.",
     ],
     relatedSlugs: ["passport-verification-failed", "card-binding-failed", "fees-and-limits"],
-    lastVerified: "2026-10",
+    lastVerified: "2026-11-14",
   },
   {
     slug: "sms-code-not-arriving",
