@@ -218,20 +218,26 @@ export const faqItems: FaqItem[] = [
     question: "WeChat is asking me to have a friend verify my registration — can I skip this?",
     category: "setup",
     shortAnswer:
-      "You can't skip it, but you don't need to know someone in China beforehand. Ask your hotel front desk staff, a guide, or post in a travel forum — most people are happy to scan your code.",
+      "Asking a nearby friend or another WeChat user to scan a QR code is one official option, not the only one. If no one is available to assist, WeChat also lets you verify with a bank card or by activating WeChat Pay.",
     steps: [
-      "When WeChat shows the 'invite a friend' screen, tap 'Ask a Friend to Verify'.",
-      "You'll get a QR code with a 1-hour expiry.",
-      "Ask any WeChat user to scan it — hotel staff are often willing to help.",
-      "The helper needs: a WeChat account with WeChat Pay enabled, account older than 6 months.",
-      "After they scan and confirm, your WeChat registration completes and you can set up WeChat Pay.",
+      "If prompted, invite a nearby friend or another WeChat user to scan your registration QR code with their WeChat.",
+      "WeChat says assistance results can vary by the invited user's country or region, so follow the on-screen prompts if a helper's scan doesn't work.",
+      "If no WeChat user is available to assist, tap 'Verify via Payment Card', follow the on-screen instructions, and complete any authentication to finish registration.",
+      "Alternatively, tap 'Verify and Activate WeChat Pay', follow the on-screen instructions, complete any authentication, and set a payment password to finish registration.",
+      "Use only the official WeChat app, disconnect from any VPN during registration, and note that each mobile number can create only one WeChat account.",
+      "If security verification blocks sign-up, use the sign-up failure form in the WeChat Help Center; WeChat says it will follow up within three working days.",
     ],
     warnings: [
-      "The QR code expires in 1 hour — have someone ready before generating it.",
-      "If WeChat asks for a sponsor, Alipay usually doesn't — consider setting up Alipay first.",
+      "Use only the official WeChat app and disconnect from any VPN during registration.",
     ],
     relatedSlugs: ["alipay-or-wechat-pay", "alternatives-to-apps"],
-    lastVerified: "2026-10",
+    lastVerified: "2026-11-21",
+    sources: [
+      {
+        label: "WeChat Help Center: How do I sign up for WeChat and assistance registration?",
+        url: "https://cs.help.wechat.com/hc/en-us/articles/11900776953999-How-do-I-sign-up-for-WeChat-and-assistance-registration",
+      },
+    ],
   },
   {
     slug: "card-binding-failed",

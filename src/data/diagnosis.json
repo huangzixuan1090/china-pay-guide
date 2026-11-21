@@ -542,10 +542,7 @@
       "If the card uses a different format (e.g. 'J SMITH' but passport says 'JOHN ALAN SMITH'), use a different card whose name matches your passport fully.",
       "Try a card that prints your full name as it appears in your passport — travel credit cards often do this."
     ],
-    "alternatives": [
-      "Wise and Revolut cards print your name as you register (which you control) — sign up using exactly the name on your passport."
-    ],
-    "lastModified": "2026-11-14"
+    "lastModified": "2026-11-21"
   },
 
   "result_gdpr_face_scan": {
