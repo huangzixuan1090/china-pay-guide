@@ -2,6 +2,7 @@ import { MetadataRoute } from "next";
 import { faqItems } from "@/data/faq";
 import { errorEntries } from "@/data/errors";
 import diagnosisData from "@/data/diagnosis.json";
+import { PILOT_PATHS, TRANSLATED_LOCALES, LOCALE_LASTMOD, hreflangFor, localePath } from "@/lib/i18n";
 
 const BASE_URL = "https://payinchina.app";
 
@@ -142,5 +143,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.75,
     }));
 
-  return [...staticRoutes, ...faqRoutes, ...errorRoutes, ...diagnoseResultRoutes];
+  // Translation pilot: only the translated pages, each with its hreflang set.
+  const translatedRoutes: MetadataRoute.Sitemap = TRANSLATED_LOCALES.flatMap((locale) =>
+    PILOT_PATHS.map((enPath) => ({
+      url: `${BASE_URL}${localePath(enPath, locale)}`,
+      lastModified: lastmod(LOCALE_LASTMOD[locale]),
+      changeFrequency: "monthly" as const,
+      priority: 0.6,
+      alternates: { languages: hreflangFor(enPath) },
+    }))
+  );
+
+  return [...staticRoutes, ...faqRoutes, ...errorRoutes, ...diagnoseResultRoutes, ...translatedRoutes];
 }
