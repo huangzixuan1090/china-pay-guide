@@ -3,6 +3,8 @@ import Link from "next/link";
 import diagnosisData from "@/data/diagnosis.json";
 import type { Metadata } from "next";
 import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
+import LangSwitch from "@/components/LangSwitch";
+import { ZH_HANT_PAIRS, hreflangFor } from "@/lib/zhHant";
 
 const BASE_URL = "https://payinchina.app";
 
@@ -50,7 +52,7 @@ export async function generateMetadata({
   return {
     title: node.title,
     description: desc,
-    alternates: { canonical: url },
+    alternates: { canonical: url, languages: hreflangFor(`/diagnose/${slug}`) },
     robots,
     openGraph: {
       type: "article",
@@ -69,6 +71,7 @@ export default async function DiagnoseSlugPage({
   const { slug } = await params;
   const node = data[slugToNodeId(slug)];
   if (!node || !node.isResult) notFound();
+  const zhHref = ZH_HANT_PAIRS[`/diagnose/${slug}`];
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -103,6 +106,7 @@ export default async function DiagnoseSlugPage({
         >
           ← Back to diagnosis
         </Link>
+        {zhHref && <LangSwitch href={zhHref} to="zh-Hant" className="ml-4 text-gray-500" />}
 
         <div className="bg-white border border-gray-200 rounded-xl overflow-hidden mt-4 mb-6">
           <div className="bg-green-50 border-b border-green-100 px-6 py-4">

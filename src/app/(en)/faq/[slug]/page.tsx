@@ -2,6 +2,8 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { faqItems } from "@/data/faq";
 import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
+import LangSwitch from "@/components/LangSwitch";
+import { ZH_HANT_PAIRS, hreflangFor } from "@/lib/zhHant";
 
 const BASE_URL = "https://payinchina.app";
 
@@ -17,7 +19,7 @@ export function generateMetadata({ params }: { params: Promise<{ slug: string }>
     return {
       title: item.question,
       description: item.shortAnswer,
-      alternates: { canonical: url },
+      alternates: { canonical: url, languages: hreflangFor(`/faq/${item.slug}`) },
       openGraph: {
         type: "article",
         url,
@@ -38,6 +40,7 @@ export default async function FaqDetailPage({ params }: { params: Promise<{ slug
     .filter(Boolean);
 
   const url = `${BASE_URL}/faq/${item.slug}`;
+  const zhHref = ZH_HANT_PAIRS[`/faq/${item.slug}`];
 
   // M2: Article schema replaces per-question FAQPage on detail pages
   const dateModified = /^\d{4}-\d{2}-\d{2}$/.test(item.lastVerified)
@@ -80,6 +83,7 @@ export default async function FaqDetailPage({ params }: { params: Promise<{ slug
       <Link href="/faq" className="text-sm text-gray-400 hover:text-gray-600 mb-4 inline-flex items-center gap-1">
         ← All FAQs
       </Link>
+      {zhHref && <LangSwitch href={zhHref} to="zh-Hant" className="ml-4 text-gray-500" />}
 
       <div className="text-xs text-gray-400 mb-2">
         {item.category.replace("-", " ")} · Last verified: {item.lastVerified}

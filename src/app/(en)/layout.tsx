@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Geist } from "next/font/google";
-import "./globals.css";
+import "../globals.css";
 import NavWrapper from "@/components/NavWrapper";
 import { Analytics } from "@vercel/analytics/next";
 

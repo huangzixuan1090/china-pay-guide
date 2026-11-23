@@ -1,11 +1,13 @@
 import Link from "next/link";
 import { errorEntries } from "@/data/errors";
+import LangSwitch from "@/components/LangSwitch";
+import { hreflangFor } from "@/lib/zhHant";
 
 export const metadata = {
   title: "Alipay & WeChat Pay for Tourists in China — China Pay Guide",
   description:
     "Fix Alipay payment failures, link your foreign Visa/Mastercard, and set up WeChat Pay step by step. Free interactive diagnosis tool for foreign visitors.",
-  alternates: { canonical: "https://payinchina.app" },
+  alternates: { canonical: "https://payinchina.app", languages: hreflangFor("/") },
 };
 
 const scenarios = [
@@ -174,6 +176,7 @@ export default function HomePage() {
               <span>✓ 38 diagnostic paths</span>
               <span>✓ Updated Oct 2026</span>
               <span>✓ Alipay &amp; WeChat Pay</span>
+              <LangSwitch href="/zh-hant" to="zh-Hant" className="text-white/60" />
             </div>
           </div>
 

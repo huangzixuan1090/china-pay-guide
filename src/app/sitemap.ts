@@ -2,6 +2,7 @@ import { MetadataRoute } from "next";
 import { faqItems } from "@/data/faq";
 import { errorEntries } from "@/data/errors";
 import diagnosisData from "@/data/diagnosis.json";
+import { ZH_HANT_PAIRS, ZH_HANT_LASTMOD, hreflangFor } from "@/lib/zhHant";
 
 const BASE_URL = "https://payinchina.app";
 
@@ -142,5 +143,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.75,
     }));
 
-  return [...staticRoutes, ...faqRoutes, ...errorRoutes, ...diagnoseResultRoutes];
+  // zh-Hant pilot: only the translated pages, each with its hreflang set.
+  const zhHantRoutes: MetadataRoute.Sitemap = Object.entries(ZH_HANT_PAIRS).map(
+    ([enPath, zhPath]) => ({
+      url: `${BASE_URL}${zhPath}`,
+      lastModified: lastmod(ZH_HANT_LASTMOD),
+      changeFrequency: "monthly" as const,
+      priority: 0.6,
+      alternates: { languages: hreflangFor(enPath) },
+    })
+  );
+
+  return [...staticRoutes, ...faqRoutes, ...errorRoutes, ...diagnoseResultRoutes, ...zhHantRoutes];
 }
