@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { errorEntries } from "@/data/errors";
 import LangSwitch from "@/components/LangSwitch";
-import { hreflangFor } from "@/lib/zhHant";
+import { hreflangFor } from "@/lib/i18n";
 
 export const metadata = {
   title: "Alipay & WeChat Pay for Tourists in China — China Pay Guide",
@@ -176,7 +176,7 @@ export default function HomePage() {
               <span>✓ 38 diagnostic paths</span>
               <span>✓ Updated Oct 2026</span>
               <span>✓ Alipay &amp; WeChat Pay</span>
-              <LangSwitch href="/zh-hant" to="zh-Hant" className="text-white/60" />
+              <LangSwitch enPath="/" current="en" className="text-white/60" />
             </div>
           </div>
 

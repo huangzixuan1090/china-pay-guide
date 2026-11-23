@@ -1,5 +1,5 @@
-// Needed because English and zh-Hant pages use separate root layouts, so
-// unmatched URLs (including untranslated /zh-hant/* paths) have no single
+// Needed because English and each translated locale use separate root layouts, so
+// unmatched URLs (including untranslated /zh-hant/*, /ja/*, /ko/* paths) have no single
 // layout to render a 404 inside.
 import Link from "next/link";
 import type { Metadata } from "next";

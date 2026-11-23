@@ -31,7 +31,7 @@ const nextConfig: NextConfig = {
   },
   experimental: {
     inlineCss: true,
-    // Multiple root layouts (English + zh-Hant pilot) need a global 404.
+    // Multiple root layouts (English + translated pilot locales) need a global 404.
     globalNotFound: true,
   },
 };
