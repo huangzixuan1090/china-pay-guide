@@ -135,22 +135,6 @@ export const errorEntries: ErrorEntry[] = [
     lastVerified: "2026-10",
   },
   {
-    slug: "chinese-bank-card-required",
-    message: "This requires a Chinese bank card",
-    app: "both",
-    category: "restricted",
-    cause:
-      "You tried to do something foreign-card tourist mode can't do: P2P transfer to a person, red packet (hongbao), in-app balance top-up, or paying a personal (non-merchant) QR code. These require a Chinese bank account by design.",
-    steps: [
-      "Pay the person in cash instead — P2P transfers aren't possible with a foreign card.",
-      "If paying a small vendor, ask if they have a merchant/business QR code (most do). Merchant codes work with foreign cards; personal codes don't.",
-      "Skip red packets — they're a social feature, not a payment necessity.",
-      "For everything else (retail, food, transport, hotels), your foreign card works fine — keep using it.",
-    ],
-    relatedSlugs: ["personal-vs-merchant-qr", "fees-and-limits", "alternatives-to-apps"],
-    lastVerified: "2026-10",
-  },
-  {
     slug: "vpn-payment-fail",
     message: "Payment fails only when VPN is on",
     app: "both",

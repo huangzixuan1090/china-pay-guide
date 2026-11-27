@@ -6,6 +6,7 @@ export interface FaqItem {
   steps?: string[];
   warnings?: string[];
   relatedSlugs?: string[];
+  relatedLinks?: { href: string; label: string }[];
   lastVerified: string;
   sources?: { label: string; url: string }[];
 }
@@ -104,24 +105,22 @@ export const faqItems: FaqItem[] = [
   },
   {
     slug: "account-restricted-sudden",
-    question: "Alipay/WeChat suddenly says my account is restricted — what do I do?",
+    question: "Alipay Risk Control Triggered or Account Restricted? What to Do",
     category: "account-restricted",
     shortAnswer:
-      "Stop retrying payments immediately. Look for an in-app verification prompt, complete it if present. If told to wait, wait the full period without attempting any payment.",
+      "If Alipay or WeChat shows your account is restricted or mentions risk control, stop retrying, read the in-app message, and follow it.",
     steps: [
-      "Stop all payment attempts right now — more failures extend the restriction period.",
-      "Open the app and look for a banner or notification. It will usually say either 'verify identity' or 'wait X hours'.",
-      "If verification is required: re-upload your passport photo (follow the clean-photo technique — flat surface, no glare).",
-      "If a wait is required: wait the full stated period. Do not try to make payments, do not unlink and relink cards.",
-      "After the restriction lifts, make one small test payment before relying on it.",
-      "If the restriction doesn't lift after the stated period, contact support via in-app help or via Twitter/X (@AlipayGlobal or @WeChatPay_EN).",
+      "Stop retrying payments and read the banner or notification in the app.",
+      "If it asks you to verify your identity, follow the in-app prompt. For a passport photo, see the passport-verification guide.",
+      "If it tells you to wait, wait the time shown and do not try to pay until the app says you can.",
+      "After it lifts, make one small test payment before relying on it.",
+      "If it does not lift after the stated period, contact Alipay or WeChat support through the in-app help center.",
     ],
     warnings: [
-      "Repeatedly attempting restricted payments can extend or deepen the restriction — stop all payment attempts until it lifts.",
-      "Don't unlink and relink your card during a restriction — it looks like fraud.",
+      "Follow the in-app instructions and wait until the app says you can try again.",
     ],
     relatedSlugs: ["account-restricted-verify", "alternatives-to-apps"],
-    lastVerified: "2026-10",
+    lastVerified: "2026-11-27",
   },
   {
     slug: "account-restricted-verify",
@@ -214,32 +213,6 @@ export const faqItems: FaqItem[] = [
     lastVerified: "2026-10",
   },
   {
-    slug: "wechat-needs-sponsor",
-    question: "WeChat is asking me to have a friend verify my registration — can I skip this?",
-    category: "setup",
-    shortAnswer:
-      "Asking a nearby friend or another WeChat user to scan a QR code is one official option, not the only one. If no one is available to assist, WeChat also lets you verify with a bank card or by activating WeChat Pay.",
-    steps: [
-      "If prompted, invite a nearby friend or another WeChat user to scan your registration QR code with their WeChat.",
-      "WeChat says assistance results can vary by the invited user's country or region, so follow the on-screen prompts if a helper's scan doesn't work.",
-      "If no WeChat user is available to assist, tap 'Verify via Payment Card', follow the on-screen instructions, and complete any authentication to finish registration.",
-      "Alternatively, tap 'Verify and Activate WeChat Pay', follow the on-screen instructions, complete any authentication, and set a payment password to finish registration.",
-      "Use only the official WeChat app, disconnect from any VPN during registration, and note that each mobile number can create only one WeChat account.",
-      "If security verification blocks sign-up, use the sign-up failure form in the WeChat Help Center; WeChat says it will follow up within three working days.",
-    ],
-    warnings: [
-      "Use only the official WeChat app and disconnect from any VPN during registration.",
-    ],
-    relatedSlugs: ["alipay-or-wechat-pay", "alternatives-to-apps"],
-    lastVerified: "2026-11-21",
-    sources: [
-      {
-        label: "WeChat Help Center: How do I sign up for WeChat and assistance registration?",
-        url: "https://cs.help.wechat.com/hc/en-us/articles/11900776953999-How-do-I-sign-up-for-WeChat-and-assistance-registration",
-      },
-    ],
-  },
-  {
     slug: "card-binding-failed",
     question: "My card keeps getting rejected when I try to link it — what's wrong?",
     category: "setup",
@@ -296,26 +269,45 @@ export const faqItems: FaqItem[] = [
       "eSIM numbers work fine for receiving SMS in most cases, but a few carriers have issues — if yours fails, swap to a physical SIM.",
       "If you're in Europe and your number format includes a country code prefix, make sure you enter it exactly as required (e.g., +44 for UK, not 0044).",
     ],
-    relatedSlugs: ["alipay-or-wechat-pay", "wechat-needs-sponsor", "gdpr-face-scan-blocked"],
+    relatedSlugs: ["alipay-or-wechat-pay", "gdpr-face-scan-blocked"],
+    relatedLinks: [
+      {
+        href: "/diagnose/wechat-register",
+        label: "WeChat Assistance Registration Not Working? Your Options",
+      },
+    ],
     lastVerified: "2026-10",
   },
   {
     slug: "personal-vs-merchant-qr",
-    question: "What's the difference between a personal QR code and a merchant QR?",
+    question: "Merchant QR vs payment code: how to pay with a foreign card",
     category: "payment-failed",
     shortAnswer:
-      "Merchant codes let anyone pay them (including you with a foreign card). Personal codes are for friends transferring money — you cannot pay a person's personal code with a foreign-card tourist account.",
+      "At a shop, scan the merchant's QR code or open your payment code for the cashier to scan. International cards do not support transfers or red packets.",
     steps: [
-      "To pay at a shop, stall, or restaurant: open Alipay → tap 'Scan' → point at their QR code.",
-      "If you see a QR printed on paper or displayed on a screen at a business, it's usually a merchant code — safe to scan.",
-      "If someone shows you their phone screen with a QR saying 'receive money', that's a personal code. You can't pay this with a tourist-mode foreign card.",
-      "For person-to-person payments (splitting costs with a friend in China): use cash, or ask them to use a bank transfer app instead.",
+      "To pay at a shop, open Alipay or WeChat, use Scan, and point at the merchant's QR code. Enter the amount if required, and confirm the payment.",
+      "Or open your payment code and have the cashier scan it. Official visitor guidance lists both methods as common ways to pay.",
+      "Official Alipay and WeChat help say international cards can be used for daily purchases in the Chinese mainland, but do not support person-to-person transfers or sending or receiving red packets.",
+      "If you need to pay a person, official help does not describe a way to do that with an international card. Cash is a backup.",
     ],
     warnings: [
-      "Some small stalls use personal codes for collection — if you scan and it says 'personal account' or shows a person's name, your payment may fail in tourist mode.",
-      "Cash is the cleanest option for paying individuals.",
+      "Confirm the amount in the app before you pay.",
     ],
     relatedSlugs: ["fees-and-limits", "alternatives-to-apps"],
-    lastVerified: "2026-10",
+    lastVerified: "2026-11-27",
+    sources: [
+      {
+        label: "Shanghai Municipal Government: How to use mobile payments in Shanghai, 20 Sep 2026",
+        url: "https://english.shanghai.gov.cn/en-Individuals-BankingandPayments-Payments/20260920/4fc94c2f0e6b47e7939969415e5feb04.html",
+      },
+      {
+        label: "Alipay+ : Pay in the Chinese mainland (international bank cards)",
+        url: "https://www.alipayplus.com/pay-in-the-chinese-mainland/",
+      },
+      {
+        label: "WeChat Help Center: How to Set Up International Cards for Weixin Pay",
+        url: "https://cs.help.wechat.com/hc/en-us/articles/11975770896271-How-to-Set-Up-International-Cards-for-Weixin-Pay",
+      },
+    ],
   },
 ];
