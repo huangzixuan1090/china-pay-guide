@@ -5,6 +5,8 @@ import type { Metadata } from "next";
 import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import LangSwitch from "@/components/LangSwitch";
 import { hreflangFor, isPilotPath } from "@/lib/i18n";
+import { REDIRECTED_PATHS } from "@/lib/content-redirects";
+import { formatIsoDate, truncateAtWord } from "@/lib/meta";
 
 const BASE_URL = "https://payinchina.app";
 
@@ -13,10 +15,13 @@ type DiagnosisNode = {
   isResult?: boolean;
   title?: string;
   cause?: string;
+  metaDescription?: string;
   steps?: string[];
   alternatives?: string[];
   sources?: { label: string; url: string }[];
+  related?: { href: string; label: string }[];
   lastModified?: string;
+  canonicalPath?: string;
 };
 
 const data = diagnosisData as Record<string, DiagnosisNode>;
@@ -32,7 +37,8 @@ function slugToNodeId(slug: string): string {
 export function generateStaticParams() {
   return Object.values(data)
     .filter((n) => n.isResult)
-    .map((n) => ({ slug: nodeIdToSlug(n.id) }));
+    .map((n) => ({ slug: nodeIdToSlug(n.id) }))
+    .filter(({ slug }) => !REDIRECTED_PATHS.has(`/diagnose/${slug}`));
 }
 
 export async function generateMetadata({
@@ -44,9 +50,11 @@ export async function generateMetadata({
   const node = data[slugToNodeId(slug)];
   if (!node) return {};
   const url = `${BASE_URL}/diagnose/${slug}`;
-  const desc = node.cause
-    ? node.cause.slice(0, 155)
-    : `How to fix "${node.title}" on Alipay or WeChat Pay in China.`;
+  const desc = node.metaDescription
+    ? node.metaDescription
+    : truncateAtWord(
+        node.cause ?? `How to fix "${node.title}" on Alipay or WeChat Pay in China.`
+      );
   // Mid-flow status page in the diagnose tool — keep it reachable, but do not index it.
   const robots = slug === "test" ? { index: false, follow: true, googleBot: { index: false, follow: true } } : undefined;
   return {
@@ -115,7 +123,9 @@ export default async function DiagnoseSlugPage({
             </div>
             <h1 className="text-2xl font-bold text-gray-900">{node.title}</h1>
             {/* M7: last-updated date */}
-            <p className="text-gray-400 text-xs mt-1">Last updated: October 2026</p>
+            <p className="text-gray-400 text-xs mt-1">
+              Last updated: {node.lastModified && formatIsoDate(node.lastModified) ? formatIsoDate(node.lastModified) : "October 2026"}
+            </p>
           </div>
 
           <div className="px-6 py-5 space-y-6">
@@ -176,6 +186,24 @@ export default async function DiagnoseSlugPage({
                     </a>
                   </span>
                 ))}
+              </div>
+            )}
+
+            {node.related && node.related.length > 0 && (
+              <div className="border-t border-gray-100 pt-4">
+                <h2 className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-3">Related</h2>
+                <div className="space-y-2">
+                  {node.related.map((item) => (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      className="flex items-center gap-3 text-sm text-blue-700 hover:text-blue-900"
+                    >
+                      <span>›</span>
+                      {item.label}
+                    </Link>
+                  ))}
+                </div>
               </div>
             )}
           </div>

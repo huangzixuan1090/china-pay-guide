@@ -38,6 +38,7 @@ export default async function FaqDetailPage({ params }: { params: Promise<{ slug
   const related = (item.relatedSlugs || [])
     .map((s) => faqItems.find((f) => f.slug === s))
     .filter(Boolean);
+  const relatedLinks = item.relatedLinks ?? [];
 
   const url = `${BASE_URL}/faq/${item.slug}`;
   const enPath = `/faq/${item.slug}`;
@@ -138,7 +139,7 @@ export default async function FaqDetailPage({ params }: { params: Promise<{ slug
         </div>
       )}
 
-      {related.length > 0 && (
+      {(related.length > 0 || relatedLinks.length > 0) && (
         <div className="border-t border-gray-200 pt-6">
           <h2 className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-3">Related</h2>
           <div className="space-y-2">
@@ -150,6 +151,16 @@ export default async function FaqDetailPage({ params }: { params: Promise<{ slug
               >
                 <span>›</span>
                 {r!.question}
+              </Link>
+            ))}
+            {relatedLinks.map((r) => (
+              <Link
+                key={r.href}
+                href={r.href}
+                className="flex items-center gap-3 text-sm text-blue-700 hover:text-blue-900"
+              >
+                <span>›</span>
+                {r.label}
               </Link>
             ))}
           </div>

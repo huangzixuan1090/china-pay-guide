@@ -1,9 +1,16 @@
 import type { NextConfig } from "next";
 
+import { CONTENT_REDIRECTS } from "./src/lib/content-redirects";
+
 const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: "/setup", destination: "/guides/setup", permanent: true },
+      ...CONTENT_REDIRECTS.map((redirect) => ({
+        source: redirect.source,
+        destination: redirect.destination,
+        statusCode: 301,
+      })),
     ];
   },
   // H10: security headers for all routes (no CSP per audit recommendation)

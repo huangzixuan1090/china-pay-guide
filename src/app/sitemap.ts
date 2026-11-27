@@ -3,6 +3,7 @@ import { faqItems } from "@/data/faq";
 import { errorEntries } from "@/data/errors";
 import diagnosisData from "@/data/diagnosis.json";
 import { PILOT_PATHS, TRANSLATED_LOCALES, LOCALE_LASTMOD, hreflangFor, localePath } from "@/lib/i18n";
+import { REDIRECTED_PATHS } from "@/lib/content-redirects";
 
 const BASE_URL = "https://payinchina.app";
 
@@ -13,11 +14,11 @@ const diagnosis = diagnosisData as Record<string, DiagnosisNode>;
 // that generates each route. Pages edited in the 2026-11-14 branch use that
 // date. Do not invent dates or stamp every URL as today.
 const STATIC_LASTMOD: Record<string, string> = {
-  "/": "2026-10-27",
+  "/": "2026-11-27",
   "/diagnose": "2026-10-27",
   "/guides/setup": "2026-10-27",
-  "/faq": "2026-10-27",
-  "/errors": "2026-10-27",
+  "/faq": "2026-11-27",
+  "/errors": "2026-11-27",
   "/emergency": "2026-10-27",
   "/fees": "2026-11-07",
   "/about": "2026-10-27",
@@ -38,7 +39,6 @@ const FAQ_LASTMOD: Record<string, string> = {
   "fees-and-limits": "2026-11-14",
   "vpn-warning": "2026-11-14",
   "alternatives-to-apps": "2026-10-27",
-  "wechat-needs-sponsor": "2026-10-27",
   "card-binding-failed": "2026-10-27",
   "gdpr-face-scan-blocked": "2026-11-14",
   "sms-code-not-arriving": "2026-10-27",
@@ -131,8 +131,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // and reachable via the interactive tool, but is noindex.
   const diagnoseResultRoutes: MetadataRoute.Sitemap = Object.values(diagnosis)
     .filter((n) => n.isResult && n.id !== "result_test")
-    .map((n) => ({
-      url: `${BASE_URL}/diagnose/${n.id.replace(/^result_/, "").replace(/_/g, "-")}`,
+    .map((n) => {
+      const path = `/diagnose/${n.id.replace(/^result_/, "").replace(/_/g, "-")}`;
+      return { path, n };
+    })
+    .filter(({ path }) => !REDIRECTED_PATHS.has(path))
+    .map(({ path, n }) => ({
+      url: `${BASE_URL}${path}`,
       lastModified: lastmod(
         requireIsoDate(
           isIsoDate(n.lastModified) ? n.lastModified : DIAGNOSE_LASTMOD[n.id],

@@ -69,7 +69,7 @@ const quickLinks = [
   { q: "Which foreign cards work?", slug: "link-foreign-card", icon: "🏦" },
   { q: "Passport verification failed", slug: "passport-verification-failed", icon: "🪪" },
   { q: "Payment scan works but gets declined", slug: "payment-declined", icon: "❌" },
-  { q: "Account suddenly restricted", slug: "account-restricted-sudden", icon: "🔒" },
+  { q: "Risk control or account restricted", slug: "account-restricted-sudden", icon: "🔒" },
   { q: "Always turn off VPN first", slug: "vpn-warning", icon: "📡" },
 ];
 

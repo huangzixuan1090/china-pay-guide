@@ -113,48 +113,60 @@
   },
 
   "result_register": {
-    "id": "result_register",
-    "isResult": true,
-    "title": "Can't complete Alipay registration? SMS or email verification failed",
-    "cause": "Alipay registration usually requires a phone number. Foreign numbers work, but SMS delivery can be delayed or fail in some cases, and some users hit a 'region not supported' wall during initial signup.",
-    "steps": [
-      "Use your home country phone number with the correct country code — Alipay accepts most international numbers.",
-      "If SMS doesn't arrive, wait a moment and tap 'resend'. If it keeps failing, switch networks (turn off VPN, try mobile data instead of Wi-Fi, or vice versa).",
-      "Make sure you're using the mainland Alipay app (blue icon), not AlipayHK.",
-      "If it still fails, try registering with an email address instead of a phone number — some regions allow this.",
-      "As a last resort, borrow a phone from a friend who already has Alipay and register on their device, then log in on yours."
-    ],
-    "alternatives": [
-      "WeChat Pay is the natural backup — set it up instead if Alipay registration keeps failing.",
-      "Cash for the first day or two while you sort this out."
-    ],
-    "lastModified": "2026-11-14"
-  },
+                       "id": "result_register",
+                       "isResult": true,
+                       "title": "Can't complete Alipay registration? SMS or email verification failed",
+                       "metaDescription": "Can't complete Alipay registration? SMS or email verification may fail. Check the country code, wait to resend, and turn off any VPN.",
+                       "cause": "Alipay registration usually requires a phone number. Foreign numbers work, but SMS delivery can be delayed or fail in some cases, and some users hit a 'region not supported' wall during initial signup.",
+                       "steps": [
+                         "Use your home country phone number with the correct country code — Alipay accepts most international numbers.",
+                         "If SMS doesn't arrive, wait a moment and tap 'resend'. If it keeps failing, switch networks (turn off VPN, try mobile data instead of Wi-Fi, or vice versa).",
+                         "Make sure you're using the mainland Alipay app (blue icon), not AlipayHK.",
+                         "If it still fails, try registering with an email address instead of a phone number — some regions allow this.",
+                         "As a last resort, borrow a phone from a friend who already has Alipay and register on their device, then log in on yours."
+                       ],
+                       "alternatives": [
+                         "WeChat Pay is the natural backup — set it up instead if Alipay registration keeps failing.",
+                         "Cash for the first day or two while you sort this out."
+                       ],
+                       "lastModified": "2026-11-27"
+                     },
 
   "result_wechat_register": {
-    "id": "result_wechat_register",
-    "isResult": true,
-    "title": "WeChat Assistant Registration Not Working? Your Options",
-    "cause": "After you sign up, WeChat may ask for assistance registration: another WeChat user scans a QR code to help verify your new account. If no one can help, WeChat also lets you verify with a payment card or by activating WeChat Pay.",
-    "steps": [
-      "If prompted, ask a nearby friend or another WeChat user to scan your registration QR code with their WeChat.",
-      "WeChat says assistance results can vary by the helper's country or region, so follow the on-screen prompts if a helper's scan doesn't work.",
-      "No helper available? Tap 'Verify via Payment Card' and follow the on-screen instructions.",
-      "Or tap 'Verify and Activate WeChat Pay', enter the required information and set a payment password.",
-      "Use only the official WeChat app, turn off any VPN while registering, and note that each mobile number can create only one WeChat account.",
-      "If security verification blocks sign-up, use the sign-up failure form in the WeChat Help Center; WeChat says it will follow up within three working days."
-    ],
-    "alternatives": [
-      "Set up Alipay as your main payment app while you sort out WeChat."
-    ],
-    "sources": [
-      {
-        "label": "WeChat Help Center: How do I sign up for WeChat and assistance registration?",
-        "url": "https://cs.help.wechat.com/hc/en-us/articles/11900776953999-How-do-I-sign-up-for-WeChat-and-assistance-registration"
-      }
-    ],
-    "lastModified": "2026-11-07"
-  },
+                              "id": "result_wechat_register",
+                              "isResult": true,
+                              "title": "WeChat Assistance Registration Not Working? Your Options",
+                              "metaDescription": "If WeChat assistance registration is not working, a friend can scan your QR code, or you can verify with a payment card or by activating WeChat Pay.",
+                              "cause": "After you sign up, WeChat may ask for assistance registration: another WeChat user scans a QR code to help verify your new account. If no one can help, WeChat also lets you verify with a payment card or by activating WeChat Pay.",
+                              "steps": [
+                                "If prompted, invite a nearby friend or another WeChat user to scan your registration QR code with their WeChat.",
+                                "WeChat says assistance results can vary by the invited user's country or region, so follow the on-screen prompts if a helper's scan does not work.",
+                                "If no WeChat user is available to assist, tap 'Verify via Payment Card', follow the on-screen instructions, and complete any authentication to finish registration.",
+                                "Alternatively, tap 'Verify and Activate WeChat Pay', follow the on-screen instructions, complete any authentication, and set a payment password to finish registration.",
+                                "Use only the official WeChat app, disconnect from any VPN during registration, and note that each mobile number can create only one WeChat account.",
+                                "If security verification blocks sign-up, use the sign-up failure form in the WeChat Help Center; WeChat says it will follow up within three working days."
+                              ],
+                              "alternatives": [
+                                "Set up Alipay as your main payment app while you sort out WeChat."
+                              ],
+                              "sources": [
+                                {
+                                  "label": "WeChat Help Center: How do I sign up for WeChat and assistance registration?",
+                                  "url": "https://cs.help.wechat.com/hc/en-us/articles/11900776953999-How-do-I-sign-up-for-WeChat-and-assistance-registration"
+                                }
+                              ],
+                              "related": [
+                                {
+                                  "href": "/faq/alipay-or-wechat-pay",
+                                  "label": "Should I use Alipay or WeChat Pay?"
+                                },
+                                {
+                                  "href": "/faq/alternatives-to-apps",
+                                  "label": "What if the apps are not working?"
+                                }
+                              ],
+                              "lastModified": "2026-11-27"
+                            },
 
   "result_passport_verify": {
     "id": "result_passport_verify",
@@ -251,21 +263,28 @@
   },
 
   "result_merchant_scan": {
-    "id": "result_merchant_scan",
-    "isResult": true,
-    "title": "Merchant can't scan your QR",
-    "cause": "You're probably showing a personal collection QR (for receiving money) instead of a payment QR. On Alipay, 'Receive' generates a code that lets others pay you — it does NOT let you pay a merchant. To pay, you must scan the merchant's code.",
-    "steps": [
-      "To pay a merchant, you scan THEM — open Alipay → tap 'Scan' at the top → point at the merchant's QR code.",
-      "In WeChat, tap the '+' top-right → 'Scan' → point at the merchant's code.",
-      "Only show your own QR when a person is transferring money TO you (friends, reimbursements). Merchagers never scan customers in normal retail.",
-      "If the merchant insists you show your code (rare, usually at small stalls), they may be using a personal code — tap 'Show Payment QR' in Alipay, not 'Receive Money'.",
-      "Confirm the amount on your screen before entering your payment PIN."
-    ],
-    "alternatives": [
-      "Cash always works at small stalls and night markets."
-    ]
-  },
+                            "id": "result_merchant_scan",
+                            "isResult": true,
+                            "title": "Merchant Can't Scan Your QR? Scan Theirs or Show Your Payment Code",
+                            "metaDescription": "If a merchant can't scan your QR, try the other official method: scan the merchant's QR code, or open your payment code and have the cashier scan it.",
+                            "cause": "In Alipay and WeChat Pay, there are two common ways to pay a merchant: you scan the merchant's QR code, or you open your payment code and the cashier scans it. If a scan does not work, try the other method and confirm the amount before you pay.",
+                            "steps": [
+                              "To pay by scanning in Alipay: open the Scan function, scan the merchant's QR code, enter the amount if required, and confirm the payment.",
+                              "In WeChat, tap the '+' at the top-right, tap Scan, and point at the merchant's payment QR code.",
+                              "To pay by showing a code, open your payment code and have the cashier scan it. Official visitor guidance lists this as a common way to pay, alongside scanning the merchant's code.",
+                              "Confirm the amount on your screen before you pay."
+                            ],
+                            "alternatives": [
+                              "Carry some cash as a backup if a QR payment does not go through."
+                            ],
+                            "sources": [
+                              {
+                                "label": "Shanghai Municipal Government: How to use mobile payments in Shanghai, 20 Sep 2026",
+                                "url": "https://english.shanghai.gov.cn/en-Individuals-BankingandPayments-Payments/20260920/4fc94c2f0e6b47e7939969415e5feb04.html"
+                              }
+                            ],
+                            "lastModified": "2026-11-27"
+                          },
 
   "result_wechat_pay_missing": {
     "id": "result_wechat_pay_missing",
@@ -286,23 +305,24 @@
   },
 
   "result_restricted_sudden": {
-    "id": "result_restricted_sudden",
-    "isResult": true,
-    "title": "Account suddenly restricted on Alipay or WeChat? What to do",
-    "cause": "The app may show that your Alipay or WeChat account is restricted and block payments. Use the message in the app as your guide for what to do next.",
-    "steps": [
-      "Stop retrying payments and read the banner or notification in the app. It may ask you to verify your identity or to wait for a stated period.",
-      "If it asks for identity re-verification, upload your passport photo again (follow the passport-verification guide — clean photo, no glare).",
-      "If it tells you to wait, wait the full time shown without attempting any payment.",
-      "During a restriction, avoid unlinking or switching cards repeatedly until the app says you can try again.",
-      "If the restriction does not lift after the stated period, contact Alipay or WeChat support through the in-app help center, or through their official accounts on X (AlipayGlobal / WeChatPay)."
-    ],
-    "alternatives": [
-      "If you already have the other app set up, use that one while this account is restricted.",
-      "Carry some cash as a backup during the restriction."
-    ],
-    "lastModified": "2026-11-14"
-  },
+                                "id": "result_restricted_sudden",
+                                "isResult": true,
+                                "title": "Alipay Risk Control Triggered or Account Restricted? What to Do",
+                                "cause": "If Alipay or WeChat shows that your account is restricted or mentions risk control, stop retrying payments, read the in-app message, and follow it.",
+                                "steps": [
+                                  "Stop retrying payments and read the banner or notification in the app.",
+                                  "If it asks you to verify your identity, follow the in-app prompt. For a passport photo, see the passport-verification guide.",
+                                  "If it tells you to wait, wait the time shown and do not try to pay until the app says you can.",
+                                  "After it lifts, make one small test payment before relying on it.",
+                                  "If it does not lift after the stated period, contact Alipay or WeChat support through the in-app help center."
+                                ],
+                                "alternatives": [
+                                  "If you already have the other app set up, use that one while this account is restricted.",
+                                  "Carry some cash as a backup during the restriction."
+                                ],
+                                "canonicalPath": "/faq/account-restricted-sudden",
+                                "lastModified": "2026-11-27"
+                              },
 
   "result_restricted_verify": {
     "id": "result_restricted_verify",
@@ -324,22 +344,50 @@
   },
 
   "result_restricted_china_card": {
-    "id": "result_restricted_china_card",
-    "isResult": true,
-    "title": "Told you need a Chinese bank card",
-    "cause": "Some merchants and transaction types only accept Chinese bank cards — notably P2P transfers to individuals, red packets (hongbao), and a few personal QR-code payments. Tourist-mode foreign cards simply can't do these. This isn't an account problem; it's a feature limitation of foreign-card tourist mode.",
-    "steps": [
-      "Accept that foreign-card tourist mode can't do P2P transfers or red packets — these require a Chinese bank account.",
-      "For paying a person (not a merchant): ask them to use a merchant code instead, or pay them cash.",
-      "For red packets: skip them — they're a social feature, not a payment necessity.",
-      "For everything else (retail, food, transport, hotels), your foreign card works fine — keep using it.",
-      "If you genuinely need a Chinese bank account, ICBC and Bank of China allow foreigners to open accounts with a passport, but it takes a few hours at a branch and isn't worth it for a short trip."
-    ],
-    "alternatives": [
-      "Cash for person-to-person payments.",
-      "Hotel front desk can often make a transfer on your behalf for a fee."
-    ]
-  },
+                                    "id": "result_restricted_china_card",
+                                    "isResult": true,
+                                    "title": "Told You Need a Chinese Bank Card or Type I Account? What Foreign Cards Can't Do",
+                                    "metaDescription": "If Alipay or WeChat says you need a Chinese bank card or Type I account, international cards do not support transfers or red packets.",
+                                    "cause": "If Alipay or WeChat says a payment requires a Chinese bank card, you may have tried a feature that international cards do not support. Official help says international cards can be used for daily purchases in the Chinese mainland, but do not support person-to-person transfers or sending or receiving red packets.",
+                                    "steps": [
+                                      "Check whether you were trying to transfer money to a person or send a red packet. Official Alipay and WeChat help say international cards do not support these features.",
+                                      "For everyday spending, official help says international cards can be used for daily purchases. Try paying a merchant by scanning their QR code, or by opening your payment code for the cashier to scan.",
+                                      "If you need to pay a person, official help does not describe a way to do that with an international card. Cash is a backup.",
+                                      "Skip red packets if the app will not send them with your international card."
+                                    ],
+                                    "alternatives": [
+                                      "Cash for person-to-person payments."
+                                    ],
+                                    "sources": [
+                                      {
+                                        "label": "Alipay+ : Pay in the Chinese mainland (international bank cards)",
+                                        "url": "https://www.alipayplus.com/pay-in-the-chinese-mainland/"
+                                      },
+                                      {
+                                        "label": "WeChat Help Center: How to Set Up International Cards for Weixin Pay",
+                                        "url": "https://cs.help.wechat.com/hc/en-us/articles/11975770896271-How-to-Set-Up-International-Cards-for-Weixin-Pay"
+                                      },
+                                      {
+                                        "label": "Shanghai Municipal Government: How to use mobile payments in Shanghai, 20 Sep 2026",
+                                        "url": "https://english.shanghai.gov.cn/en-Individuals-BankingandPayments-Payments/20260920/4fc94c2f0e6b47e7939969415e5feb04.html"
+                                      }
+                                    ],
+                                    "related": [
+                                      {
+                                        "href": "/faq/personal-vs-merchant-qr",
+                                        "label": "Merchant QR vs payment code: how to pay"
+                                      },
+                                      {
+                                        "href": "/faq/fees-and-limits",
+                                        "label": "Fees and limits for foreign cards"
+                                      },
+                                      {
+                                        "href": "/faq/alternatives-to-apps",
+                                        "label": "What if the apps are not working?"
+                                      }
+                                    ],
+                                    "lastModified": "2026-11-27"
+                                  },
 
   "declined_vpn_check": {
     "id": "declined_vpn_check",
@@ -491,59 +539,63 @@
   },
 
   "result_prepaid_unsupported": {
-    "id": "result_prepaid_unsupported",
-    "isResult": true,
-    "title": "Card Not Supported on WeChat or Alipay? Prepaid & Virtual Cards",
-    "cause": "The official visitor guide says foreigners can bind international bank cards with the Mastercard, Visa, JCB, Diners Club, or Discover logo, or a Chinese bank card with the UnionPay logo. Some issuing banks may reject the binding request; the same guide says to contact the issuing bank in that case.",
-    "steps": [
-      "Check that the card you are adding is an international bank card with a Mastercard, Visa, JCB, Diners Club, or Discover logo, or a Chinese UnionPay card.",
-      "If binding is rejected, contact your issuing bank's customer service, as the official visitor guide notes that some banks may reject the request.",
-      "If you have another bank-issued card from that list, try adding that card instead."
-    ],
-    "alternatives": [
-      "Carry some cash as a backup if you cannot bind a card yet."
-    ],
-    "sources": [
-      {
-        "label": "National Immigration Administration visitor guide, 12 Nov 2024",
-        "url": "http://english.bjsjs.gov.cn/visitorguide/shoppinglist/202411/t20241112_87229.html"
-      }
-    ],
-    "lastModified": "2026-11-14"
-  },
+                                  "id": "result_prepaid_unsupported",
+                                  "isResult": true,
+                                  "title": "Card Not Supported on WeChat or Alipay? Prepaid & Virtual Cards",
+                                  "metaDescription": "If WeChat or Alipay says your card is unsupported, check it is Visa, Mastercard, JCB, Diners Club, Discover, or UnionPay. Some banks reject binding.",
+                                  "cause": "The official visitor guide says foreigners can bind international bank cards with the Mastercard, Visa, JCB, Diners Club, or Discover logo, or a Chinese bank card with the UnionPay logo. Some issuing banks may reject the binding request; the same guide says to contact the issuing bank in that case.",
+                                  "steps": [
+                                    "Check that the card you are adding is an international bank card with a Mastercard, Visa, JCB, Diners Club, or Discover logo, or a Chinese UnionPay card.",
+                                    "If binding is rejected, contact your issuing bank's customer service, as the official visitor guide notes that some banks may reject the request.",
+                                    "If you have another bank-issued card from that list, try adding that card instead."
+                                  ],
+                                  "alternatives": [
+                                    "Carry some cash as a backup if you cannot bind a card yet."
+                                  ],
+                                  "sources": [
+                                    {
+                                      "label": "National Immigration Administration visitor guide, 12 Nov 2024",
+                                      "url": "http://english.bjsjs.gov.cn/visitorguide/shoppinglist/202411/t20241112_87229.html"
+                                    }
+                                  ],
+                                  "lastModified": "2026-11-27"
+                                },
 
   "result_enable_3ds": {
-    "id": "result_enable_3ds",
-    "isResult": true,
-    "title": "Enable 3D Secure on your card first",
-    "cause": "3D Secure (branded as Verified by Visa or Mastercard ID Check) is a card security feature that Alipay and WeChat require before they'll accept your card. If it's not enabled, the card binding step silently fails or gives a generic error.",
-    "steps": [
-      "Open your bank's mobile app or website.",
-      "Find the security settings for your card — look for 'Verified by Visa', 'Mastercard ID Check', '3D Secure', or 'Online payment security'.",
-      "Toggle it on. Some banks enable it instantly; others send a text to confirm.",
-      "Return to Alipay/WeChat and retry adding the card — you'll now see a 3D Secure verification prompt (OTP by SMS or in-app approval) during card binding.",
-      "Complete that prompt promptly when it appears.",
-      "If you can't find the 3D Secure setting, call your bank and ask them to enable it."
-    ],
-    "alternatives": [
-      "If your bank makes enabling 3D Secure difficult, try a different Visa or Mastercard."
-    ]
-  },
+                         "id": "result_enable_3ds",
+                         "isResult": true,
+                         "title": "Enable 3D Secure on your card first",
+                         "metaDescription": "Enable 3D Secure (Verified by Visa or Mastercard ID Check) on your card before adding it to Alipay or WeChat Pay, then retry card binding.",
+                         "cause": "3D Secure (branded as Verified by Visa or Mastercard ID Check) is a card security feature that Alipay and WeChat require before they'll accept your card. If it's not enabled, the card binding step silently fails or gives a generic error.",
+                         "steps": [
+                           "Open your bank's mobile app or website.",
+                           "Find the security settings for your card — look for 'Verified by Visa', 'Mastercard ID Check', '3D Secure', or 'Online payment security'.",
+                           "Toggle it on. Some banks enable it instantly; others send a text to confirm.",
+                           "Return to Alipay/WeChat and retry adding the card — you'll now see a 3D Secure verification prompt (OTP by SMS or in-app approval) during card binding.",
+                           "Complete that prompt promptly when it appears.",
+                           "If you can't find the 3D Secure setting, call your bank and ask them to enable it."
+                         ],
+                         "alternatives": [
+                           "If your bank makes enabling 3D Secure difficult, try a different Visa or Mastercard."
+                         ],
+                         "lastModified": "2026-11-27"
+                       },
 
   "result_name_mismatch_bind": {
-    "id": "result_name_mismatch_bind",
-    "isResult": true,
-    "title": "Card name doesn't match your passport?",
-    "cause": "Alipay and WeChat compare the name on your card against the name on the passport you uploaded for verification. Even small differences — a missing middle name, a different spelling, or different spacing — cause the card binding to fail.",
-    "steps": [
-      "Look at your passport: note the full name exactly as printed (including middle names, order, and spacing).",
-      "Look at your card: check if the name matches exactly — some cards print only initials for middle names.",
-      "In the app, enter the card details with the name exactly as printed on the card — not your full passport name.",
-      "If the card uses a different format (e.g. 'J SMITH' but passport says 'JOHN ALAN SMITH'), use a different card whose name matches your passport fully.",
-      "Try a card that prints your full name as it appears in your passport — travel credit cards often do this."
-    ],
-    "lastModified": "2026-11-21"
-  },
+                                 "id": "result_name_mismatch_bind",
+                                 "isResult": true,
+                                 "title": "Card name doesn't match your passport?",
+                                 "metaDescription": "If Alipay or WeChat says the card name doesn't match your passport, compare both names exactly, including middle names, order, and spacing.",
+                                 "cause": "Alipay and WeChat compare the name on your card against the name on the passport you uploaded for verification. Even small differences — a missing middle name, a different spelling, or different spacing — cause the card binding to fail.",
+                                 "steps": [
+                                   "Look at your passport: note the full name exactly as printed (including middle names, order, and spacing).",
+                                   "Look at your card: check if the name matches exactly — some cards print only initials for middle names.",
+                                   "In the app, enter the card details with the name exactly as printed on the card — not your full passport name.",
+                                   "If the card uses a different format (e.g. 'J SMITH' but passport says 'JOHN ALAN SMITH'), use a different card whose name matches your passport fully.",
+                                   "Try a card that prints your full name as it appears in your passport — travel credit cards often do this."
+                                 ],
+                                 "lastModified": "2026-11-27"
+                               },
 
   "result_gdpr_face_scan": {
     "id": "result_gdpr_face_scan",
