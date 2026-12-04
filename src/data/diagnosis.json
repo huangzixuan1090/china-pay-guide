@@ -471,22 +471,28 @@
   },
 
   "result_vpn_on": {
-    "id": "result_vpn_on",
-    "isResult": true,
-    "title": "VPN is causing the failure",
-    "cause": "Alipay and WeChat both route through Chinese servers. A VPN adds a foreign hop that trips risk control, fails location checks, and causes banks to flag the transaction as fraud. This is a common avoidable failure for tourists.",
-    "steps": [
-      "Turn your VPN completely off — not just paused, fully disconnected.",
-      "Close the payment app completely (force-quit on iOS/Android).",
-      "Reopen the app with the VPN off and retry.",
-      "Turn the VPN back on after the payment completes if you need it for other apps.",
-      "If you have an always-on corporate VPN: contact IT to whitelist alipay.com and weixin.qq.com, or disconnect entirely during payments."
-    ],
-    "alternatives": [
-      "The apps work perfectly on Chinese networks without a VPN. The Great Firewall doesn't block payment apps.",
-      "If the app crashes on open, VPN is a likely cause — turn it off and retry."
-    ]
-  },
+                     "id": "result_vpn_on",
+                     "isResult": true,
+                     "title": "VPN On While Paying With Alipay or WeChat? What to Try",
+                     "metaDescription": "If a payment fails while a VPN is on, turn the VPN off and retry as a precaution. We have not found an official English source that explains this.",
+                     "cause": "Consider turning your VPN off before you open Alipay or WeChat Pay. We have not found an official English source that explains how these apps behave when a VPN is on, so treat this as a precaution rather than a proven cause of failures.",
+                     "steps": [
+                       "If a VPN is running, turn it completely off — not just paused, fully disconnected.",
+                       "Close the payment app completely, reopen it with the VPN off, and try the payment again.",
+                       "After you finish paying, you can turn the VPN back on if you still need it for other apps.",
+                       "If you use an always-on VPN (for example a work VPN) and cannot turn it off, check with the provider whether the payment apps can be excluded."
+                     ],
+                     "alternatives": [
+                       "Carry some cash as a backup if a payment does not go through."
+                     ],
+                     "related": [
+                       {
+                         "href": "/faq/vpn-warning",
+                         "label": "Should I turn off my VPN when using Alipay or WeChat Pay?"
+                       }
+                     ],
+                     "lastModified": "2026-12-04"
+                   },
 
   "result_declined_bank": {
     "id": "result_declined_bank",

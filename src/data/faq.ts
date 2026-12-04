@@ -7,6 +7,7 @@ export interface FaqItem {
   warnings?: string[];
   relatedSlugs?: string[];
   relatedLinks?: { href: string; label: string }[];
+  metaDescription?: string;
   lastVerified: string;
   sources?: { label: string; url: string }[];
 }
@@ -148,14 +149,16 @@ export const faqItems: FaqItem[] = [
       "For small purchases (food, transport, small shops): no fee if the transaction is ¥200 or less.",
       "For larger purchases: 3% is charged on the full amount, not just the part over ¥200. Example: ¥250 payment → ¥7.50 fee. ¥400 payment → ¥12 fee.",
       "Limits for foreign nationals: US$5,000 per transaction and US$50,000 per year. The limit shown in your own app can be lower depending on how your account is verified.",
-      "Cannot do with foreign cards: P2P transfers to individuals, red packets (hongbao), in-app balance top-up.",
+      "Cannot do with foreign cards: P2P transfers to individuals, and red packets (hongbao).",
     ],
     warnings: [
       "Fees are charged by Alipay/WeChat, not your bank. Your bank may also add their own foreign transaction fee.",
       "Fee rules can change — check the app for current terms.",
     ],
     relatedSlugs: ["alternatives-to-apps"],
-    lastVerified: "2026-11-14",
+    metaDescription:
+      "No fee at ¥200 or less; 3% above that. Limits: US$5,000 per transaction, US$50,000 a year. International cards cannot transfer or send red packets.",
+    lastVerified: "2026-12-04",
     sources: [
       {
         label: "Beijing municipal government (Xinhua), 29 Apr 2024",
@@ -259,7 +262,7 @@ export const faqItems: FaqItem[] = [
     steps: [
       "Make sure you're using a real physical SIM card — VoIP numbers (Google Voice, Skype, TextNow, etc.) are blocked by both Alipay and WeChat.",
       "Turn off Wi-Fi and use cellular data instead during registration — some home routers block or delay international SMS-linked flows.",
-      "Check that your mobile plan includes international SMS reception. Most do by default, but some MVNOs and budget plans don't.",
+      "Check that your mobile plan includes international SMS reception.",
       "Wait up to 5 minutes before re-requesting — sending too many OTP requests in quick succession can trigger a cooldown block.",
       "Try a different phone number (a family member's, a friend's) to register, then change the number later from within the app's settings.",
       "If registering WeChat: some regions require you to use a number that hasn't been used on WeChat before. Try a different number if yours was previously registered.",
@@ -276,7 +279,9 @@ export const faqItems: FaqItem[] = [
         label: "WeChat Assistance Registration Not Working? Your Options",
       },
     ],
-    lastVerified: "2026-10",
+    metaDescription:
+      "If the SMS verification code does not arrive, switch to a physical SIM on cellular data and retry. Check that your plan can receive international SMS.",
+    lastVerified: "2026-12-04",
   },
   {
     slug: "personal-vs-merchant-qr",
