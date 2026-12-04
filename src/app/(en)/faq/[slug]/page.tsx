@@ -16,15 +16,16 @@ export function generateMetadata({ params }: { params: Promise<{ slug: string }>
     const item = faqItems.find((f) => f.slug === p.slug);
     if (!item) return { title: "Not found" };
     const url = `${BASE_URL}/faq/${item.slug}`;
+    const description = item.metaDescription ?? item.shortAnswer;
     return {
       title: item.question,
-      description: item.shortAnswer,
+      description,
       alternates: { canonical: url, languages: hreflangFor(`/faq/${item.slug}`) },
       openGraph: {
         type: "article",
         url,
         title: item.question,
-        description: item.shortAnswer,
+        description,
       },
     };
   });

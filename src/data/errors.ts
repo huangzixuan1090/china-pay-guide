@@ -105,17 +105,15 @@ export const errorEntries: ErrorEntry[] = [
     app: "both",
     category: "restricted",
     cause:
-      "Risk control flagged your account — usually from rapid repeated failed payments, VPN use during a transaction, or login from an unusual location. The restriction is temporary and reverses itself if you stop triggering it.",
+      "If Alipay or WeChat shows your account is restricted and asks you to try again in 24 hours, or after another period shown in the app, stop retrying payments, read the in-app message, and follow it. We have not found an official English source that explains what triggers this message.",
     steps: [
-      "STOP all payment attempts immediately. Every failed retry extends or deepens the restriction.",
-      "Turn off your VPN completely — VPN during payment is a top trigger for risk control.",
-      "Do not unlink/relink cards or switch cards repeatedly during the restriction — it looks like fraud.",
-      "Wait the full stated period (usually 24 hours) without making any payment.",
-      "When it lifts, make one small test payment first. If it works, your account is fully back.",
-      "If the restriction doesn't lift after the stated period, contact support via in-app help (China business hours) or message @AlipayGlobal / @WeChatPay on X.",
+      "Stop retrying payments and read the banner or notification in the app.",
+      "If it tells you to wait — the message may say \"try again in 24 hours\" or show another period — wait the time shown and do not try to pay until the app says you can.",
+      "After it lifts, make one small test payment before relying on it.",
+      "If it does not lift after the stated period, contact Alipay or WeChat support through the in-app help center.",
     ],
     relatedSlugs: ["account-restricted-sudden", "vpn-payment-fail", "alternatives-to-apps"],
-    lastVerified: "2026-10",
+    lastVerified: "2026-12-04",
   },
   {
     slug: "account-restricted-verify",
