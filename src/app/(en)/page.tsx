@@ -70,7 +70,7 @@ const quickLinks = [
   { q: "Passport verification failed", slug: "passport-verification-failed", icon: "🪪" },
   { q: "Payment scan works but gets declined", slug: "payment-declined", icon: "❌" },
   { q: "Risk control or account restricted", slug: "account-restricted-sudden", icon: "🔒" },
-  { q: "Always turn off VPN first", slug: "vpn-warning", icon: "📡" },
+  { q: "Should I turn off my VPN?", slug: "vpn-warning", icon: "📡" },
 ];
 
 // H3: WebPage schema for the homepage
@@ -341,9 +341,9 @@ export default function HomePage() {
         >
           <span className="text-xl flex-shrink-0">⚡</span>
           <div>
-            <strong className="text-gray-900">Always turn off VPN before opening Alipay or WeChat Pay.</strong>
+            <strong className="text-gray-900">Consider turning your VPN off before opening Alipay or WeChat Pay.</strong>
             <span className="text-gray-600">
-              {" "}VPNs are a common cause of payment failures and app crashes. Turn it off, pay, then turn it back on.
+              {" "}We have not found an official English source that says a VPN causes payment failures, so treat this as a precaution. Turn it off, pay, then turn it back on.
             </span>
           </div>
         </div>

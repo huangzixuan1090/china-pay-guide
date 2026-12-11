@@ -8,6 +8,8 @@ export interface ErrorEntry {
   steps: string[];
   relatedSlugs?: string[];
   lastVerified: string;
+  metaDescription?: string;
+  sources?: { label: string; url: string }[];
 }
 
 export const ERROR_CATEGORIES = [
@@ -24,15 +26,21 @@ export const errorEntries: ErrorEntry[] = [
     app: "both",
     category: "declined",
     cause:
-      "Your issuing bank blocked the cross-border transaction, not Alipay or WeChat. Banks routinely decline the first foreign-card transaction on Alipay/WeChat as a fraud safeguard — especially the first one from a new country.",
+      "This message points to your card issuer: the bank declined the transaction. Contact the bank to find out why and ask it to approve the payment.",
     steps: [
-      "Call your bank's fraud line (number is on the back of your card). Say: 'I'm traveling in China, please approve the Alipay/WeChat transaction.'",
-      "Most banks lift the block instantly once you confirm it's you. Try the payment again right after.",
-      "If the bank confirms they didn't block it, check whether your card has 3D Secure enabled — a failed 3DS check shows the same 'declined' message.",
-      "Link a different Visa or Mastercard and retry. Acceptance is often card-specific, not account-specific.",
+      "Call your bank (the number is on the back of your card). Say: 'I'm traveling in China, please approve the Alipay/WeChat transaction.'",
+      "If the bank removes the block, try the payment again.",
+      "If the bank says it did not block the payment, check that 3D Secure (Verified by Visa / Mastercard ID Check) is turned on for the card, if your bank offers it.",
+      "Check the amount against the official limits for international cards: US$5,000 per transaction and US$50,000 per year.",
+      "Link a different international card and retry.",
     ],
     relatedSlugs: ["3d-secure-failed", "name-mismatch", "insufficient-funds-foreign"],
-    lastVerified: "2026-10",
+    lastVerified: "2026-12-11",
+    metaDescription: "\"Payment declined by bank\" on Alipay or WeChat Pay means your card issuer declined it. Call the bank, check official limits, or try another card.",
+    sources: [
+      { label: "National Immigration Administration visitor guide, 12 Nov 2024", url: "http://english.bjsjs.gov.cn/visitorguide/shoppinglist/202411/t20241112_87229.html" },
+      { label: "Shanghai Municipal Government: How to use mobile payments in Shanghai, 20 Sep 2026", url: "https://english.shanghai.gov.cn/en-Individuals-BankingandPayments-Payments/20260920/4fc94c2f0e6b47e7939969415e5feb04.html" },
+    ],
   },
   {
     slug: "3d-secure-failed",
@@ -121,16 +129,20 @@ export const errorEntries: ErrorEntry[] = [
     app: "both",
     category: "restricted",
     cause:
-      "A routine security check — the app wants a fresh passport upload to confirm you're the account holder. Not a ban. Triggers after a few days of use, a flagged transaction, or login from a new device.",
+      "If Alipay or WeChat asks you to verify your identity, follow the prompt in the app. We have not found an official English source that explains what triggers this request or how long it takes. WeChat's Help Center says that if you use your passport for identity verification when setting up Weixin Pay, you will be asked to upload a copy of it.",
     steps: [
-      "Tap the verification prompt and re-upload your passport photo page.",
-      "Use the clean-photo technique: passport flat on a dark matte surface, even indirect light, no glare on the laminate, all four corners visible, sharp text.",
-      "Make sure the name matches your linked card exactly.",
-      "Submit and wait — usually completes in minutes, occasionally a few hours. Do not make payments while pending.",
-      "If it fails repeatedly, change the light angle to kill glare — glare is a common cause of repeated failures.",
+      "Tap the verification prompt in the app and upload what it asks for.",
+      "If it asks for your passport, photograph the page it requests so the whole page is visible and the text is readable.",
+      "Submit and wait for the result in the app.",
+      "Do not try to make payments until the app shows that verification is complete.",
+      "If verification keeps failing, contact Alipay or WeChat support through the in-app help center.",
     ],
     relatedSlugs: ["passport-verification-failed", "account-restricted-sudden", "account-restricted-24h"],
-    lastVerified: "2026-10",
+    lastVerified: "2026-12-11",
+    metaDescription: "\"Please verify your identity\" on Alipay or WeChat Pay? Follow the in-app prompt, wait for the result, and don't pay until verification completes.",
+    sources: [
+      { label: "WeChat Help Center: How to Set Up International Cards for Weixin Pay", url: "https://cs.help.wechat.com/hc/en-us/articles/11975770896271-How-to-Set-Up-International-Cards-for-Weixin-Pay" },
+    ],
   },
   {
     slug: "vpn-payment-fail",
@@ -138,16 +150,19 @@ export const errorEntries: ErrorEntry[] = [
     app: "both",
     category: "declined",
     cause:
-      "Alipay and WeChat route through Chinese servers. A VPN adds a foreign hop that trips risk control, fails location checks, and makes banks flag the transaction as fraud. This is a common avoidable payment failure.",
+      "We have not found an official English source that says a VPN causes Alipay or WeChat Pay payments to fail. WeChat's Help Center does ask users to disconnect from any VPN during WeChat registration. If a payment fails only while your VPN is on, turning the VPN off is a reasonable precaution.",
     steps: [
-      "Turn the VPN completely off before opening Alipay or WeChat Pay.",
-      "Make the payment with the VPN off. The apps work fine on Chinese networks without a VPN — the Great Firewall does not block payment apps.",
+      "Turn the VPN off, then open Alipay or WeChat Pay and retry the payment.",
       "Turn the VPN back on afterward if you need it for other apps.",
-      "If you have an always-on corporate VPN, ask IT to whitelist alipay.com / weixin.qq.com, or disconnect during payments.",
-      "If the app crashes on open, VPN is the first thing to check.",
+      "If the payment still fails with the VPN off, read the error message in the app and follow it.",
+      "If the message says your bank declined the payment, contact your card issuer.",
     ],
     relatedSlugs: ["vpn-warning", "account-restricted-24h", "payment-declined-by-bank"],
-    lastVerified: "2026-10",
+    lastVerified: "2026-12-11",
+    metaDescription: "Payment failing only when your VPN is on? No official source links VPNs to payment failures, but WeChat asks users to disconnect VPNs at sign-up.",
+    sources: [
+      { label: "WeChat Help Center: How do I sign up for WeChat and assistance registration?", url: "https://cs.help.wechat.com/hc/en-us/articles/11900776953999-How-do-I-sign-up-for-WeChat-and-assistance-registration" },
+    ],
   },
   {
     slug: "card-binding-failed",
@@ -155,15 +170,20 @@ export const errorEntries: ErrorEntry[] = [
     app: "both",
     category: "card-binding",
     cause:
-      "Card linking rejects the card before you ever get to pay. Most often 3D Secure isn't enabled, the bank blocks international/online use, or the card type isn't supported (Amex, prepaid, virtual cards).",
+      "Linking an international card needs authorization from your issuing bank, and some issuing banks may reject the binding request, according to the National Immigration Administration's visitor guide. Shanghai's official guide adds that whether a card can be linked may also depend on the card network and the issuing bank.",
     steps: [
-      "Enable 3D Secure (Verified by Visa / Mastercard ID Check) in your bank app first — this is a common hidden cause of card rejection.",
-      "Call your bank: enable 'international transactions' and 'online transactions', and mention you'll use it on Alipay/WeChat in China.",
-      "Use a physical Visa or Mastercard, not a virtual card (Apple Pay numbers, Google Pay, bank-generated virtual numbers fail).",
-      "Visa and Mastercard are the most widely supported; the official visitor guide also lists JCB, Diners Club, and Discover; American Express is not on that list.",
-      "If your main bank card is rejected, try a different Visa or Mastercard if you have one.",
+      "Contact your issuing bank's customer service and ask them to approve the binding request for Alipay or WeChat Pay, as the official visitor guide advises.",
+      "If your bank has settings for online or international use, or for 3D Secure (Verified by Visa / Mastercard ID Check), check that they are turned on.",
+      "Enter your card details exactly as printed on the card.",
+      "Check the card network. Shanghai's official guide lists Visa, Mastercard, American Express, JCB, Discover, and Diners Club International among the international card networks supported by Weixin Pay.",
+      "If your main card is rejected, try a different international card if you have one.",
     ],
     relatedSlugs: ["3d-secure-failed", "name-mismatch", "link-foreign-card"],
-    lastVerified: "2026-10",
+    lastVerified: "2026-12-11",
+    metaDescription: "Card rejected when linking to Alipay or WeChat Pay? Binding needs your issuing bank's authorization, and some banks may reject it. Contact the bank.",
+    sources: [
+      { label: "National Immigration Administration visitor guide, 12 Nov 2024", url: "http://english.bjsjs.gov.cn/visitorguide/shoppinglist/202411/t20241112_87229.html" },
+      { label: "Shanghai Municipal Government: How to use mobile payments in Shanghai, 20 Sep 2026", url: "https://english.shanghai.gov.cn/en-Individuals-BankingandPayments-Payments/20260920/4fc94c2f0e6b47e7939969415e5feb04.html" },
+    ],
   },
 ];

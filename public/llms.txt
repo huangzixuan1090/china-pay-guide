@@ -9,7 +9,7 @@
 ## What this site covers
 
 - How to set up Alipay and WeChat Pay with a foreign (non-Chinese) bank card
-- Which foreign cards work (Visa, Mastercard most widely supported; the official visitor guide also lists JCB, Diners Club, Discover; American Express is not on that list)
+- Which foreign cards work (Shanghai's official English guide lists Visa, Mastercard, American Express, JCB, Discover, and Diners Club International among the networks supported by Weixin Pay; for Alipay, linking may depend on the card network and issuing bank. Source: https://english.shanghai.gov.cn/en-Individuals-BankingandPayments-Payments/20260920/4fc94c2f0e6b47e7939969415e5feb04.html)
 - How to complete passport verification (common failure: glare on laminate)
 - What to do when a payment is declined or an account is restricted
 - Fees and limits for tourist-mode foreign-card accounts
@@ -19,7 +19,7 @@
 
 - **Alipay and WeChat Pay for tourists**: both apps support foreign cards; see setup details at https://payinchina.app/guides/setup
 - **Alipay vs AlipayHK**: tourists need the mainland Alipay (blue icon), NOT AlipayHK (source page: https://payinchina.app/guides/setup)
-- **VPN warning**: always turn off VPN before opening Alipay or WeChat Pay (source page: https://payinchina.app/faq)
+- **VPN**: turning the VPN off before using Alipay or WeChat Pay is a precaution; we have not found an official English source that says a VPN causes payment failures (source page: https://payinchina.app/faq/vpn-warning)
 - **3D Secure**: must be enabled on your foreign card before linking — a common cause of card rejection (source page: https://payinchina.app/faq)
 - **Fees**: payments of ¥200 or less are free; over ¥200 incurs a 3% fee on the **entire** amount (source page: https://payinchina.app/fees)
 - **Limits for foreign nationals**: US$5,000 per transaction and US$50,000 per year (Source: Beijing government English page, April 2024: https://english.beijing.gov.cn/specials/paymentservices/news/202404/t20240429_3645653.html)
@@ -49,25 +49,25 @@ Machine-readable site catalog: https://payinchina.app/ai-catalog.json
 ## FAQ entries (direct answers)
 
 **My card keeps getting rejected when linking it?**
-Enable 3D Secure on your card first (Verified by Visa / Mastercard ID Check). Call your bank to enable international and online transactions. Virtual cards are often rejected. American Express is not on the official supported card list. Card name must match passport exactly.
+Binding needs authorization from your foreign issuing bank, and some issuing banks may reject the request; contact the bank's customer service (Source: National Immigration Administration visitor guide: http://english.bjsjs.gov.cn/visitorguide/shoppinglist/202411/t20241112_87229.html). Check that online/international use and 3D Secure are on if your bank offers them.
 
 **Alipay won't let me do face verification in Europe (GDPR)?**
 GDPR blocks biometric face scanning in Europe and some other regions — Alipay shows only 'Bind a Chinese bank card'. Workarounds: complete verification after arriving in China, try mobile data instead of Wi-Fi, or contact Alipay support for manual document review.
 
 **SMS verification code never arrives?**
-VoIP/virtual numbers (Google Voice, Skype) are blocked. Use a real physical SIM. Turn off Wi-Fi and use cellular data. Wait 5 minutes between retries. eSIM numbers generally work fine.
+Check the country code and number, make sure the number can receive SMS, disable SMS blocking in security apps, and turn on roaming and mobile data. If it still fails, try again after 30 minutes or use a different number (Source: WeChat Help Center: https://cs.help.wechat.com/hc/en-us/articles/11900748700943-Why-Can-t-I-Receive-My-SMS-Verification-Code-When-Registering).
 
 **Should I use Alipay or WeChat Pay?**
 Start with Alipay. It has a dedicated tourist mode for foreign cards and doesn't require a Chinese contact to register. Set up WeChat Pay as a backup once Alipay works.
 
 **Which foreign cards work?**
-Visa and Mastercard from major banks. The official visitor guide also lists JCB, Diners Club, and Discover; American Express is not on that list. 3D Secure must be enabled.
+Shanghai's official English guide lists Visa, Mastercard, American Express, JCB, Discover, and Diners Club International among the international card networks supported by Weixin Pay. For Alipay, whether a card can be linked may also depend on the card network and the issuing bank (Source: https://english.shanghai.gov.cn/en-Individuals-BankingandPayments-Payments/20260920/4fc94c2f0e6b47e7939969415e5feb04.html).
 
 **Why does passport verification fail?**
 Usually photo quality. Glare on the passport laminate is a common cause. Lay the passport flat on a dark surface in indirect daylight, ensure all four corners are visible.
 
 **Why is payment declined even after scanning?**
-Usually the issuing bank blocking the transaction, not the app. Call your bank before traveling to enable cross-border transactions and 3D Secure. Turn off VPN.
+Read the error message in the app. If it says the bank declined the payment, contact your card issuer. Check the official limits (US$5,000 per transaction, US$50,000 per year) and the 3% fee above ¥200 (source page: https://payinchina.app/faq/payment-declined).
 
 **What if my account is suddenly restricted?**
 Stop retrying payments immediately. Open the app and follow the in-app verification prompt. If told to wait, wait the full period. Contact @AlipayGlobal on X if the restriction doesn't lift after the stated period.
@@ -79,7 +79,7 @@ Up to ¥200 per transaction: free. Over ¥200: 3% service fee on the full amount
 Bring some RMB cash. Use Bank of China or ICBC ATMs (accept Visa/Mastercard; the fee is set by your card issuer). Ask hotel front desk to pay on your behalf and reimburse in cash. Most 3-star+ hotels accept Visa/Mastercard directly at the front desk.
 
 **Do I need a VPN to use Alipay in China?**
-No. Turn your VPN off before using Alipay or WeChat Pay. VPNs cause login failures, crashes, and payment declines.
+No. Turning the VPN off before using Alipay or WeChat Pay is a reasonable precaution, and WeChat asks users to disconnect from any VPN during registration. We have not found an official English source that says a VPN causes payment failures.
 
 ## About
 

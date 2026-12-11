@@ -33,7 +33,7 @@ const articleJsonLd = {
   "@type": "Article",
   headline: "Set Up Alipay & WeChat Pay Before Your China Trip",
   url: `${BASE_URL}/guides/setup`,
-  dateModified: "2026-10-27",
+  dateModified: "2026-12-11",
   author: {
     "@type": "Organization",
     name: "China Pay Guide",
@@ -68,7 +68,7 @@ export default function SetupGuidePage() {
       {/* H8: keyword-rich H1 */}
       <h1 className="text-2xl font-bold text-gray-900 mb-1">Set Up Alipay &amp; WeChat Pay Before You Fly</h1>
       {/* M7: visible last-updated date */}
-      <p className="text-gray-400 text-xs mb-2">Last updated: October 2026</p>
+      <p className="text-gray-400 text-xs mb-2">Last updated: December 2026</p>
       <p className="text-gray-500 text-sm mb-8">
         Do this well before your trip so you have time to fix any card or verification issues.
       </p>
@@ -130,16 +130,16 @@ export default function SetupGuidePage() {
         <div className="bg-white border border-gray-200 rounded-xl overflow-hidden">
           <div className="bg-blue-600 px-5 py-3 flex items-center gap-3">
             <span className="w-7 h-7 rounded-full bg-white text-blue-700 font-bold text-sm flex items-center justify-center flex-shrink-0">4</span>
-            <span className="text-white font-semibold">Link your Visa or Mastercard</span>
+            <span className="text-white font-semibold">Link an international card</span>
           </div>
           <div className="px-5 py-4 text-sm text-gray-700 space-y-2">
-            <p>Alipay accepts Visa and Mastercard from most major banks. The official visitor guide also lists JCB, Diners Club, and Discover; American Express is not on that list.</p>
+            <p>Shanghai&apos;s official English guide lists Visa, Mastercard, American Express, JCB, Discover, and Diners Club International among the international card networks supported by Weixin Pay. For Alipay, it says whether a card can be linked may also depend on the card network and the issuing bank (<a href="https://english.shanghai.gov.cn/en-Individuals-BankingandPayments-Payments/20260920/4fc94c2f0e6b47e7939969415e5feb04.html" target="_blank" rel="noopener noreferrer" className="underline hover:text-gray-900">Shanghai Municipal Government</a>).</p>
             <div className="bg-amber-50 border border-amber-200 rounded-lg px-3 py-2 text-amber-800 text-xs">
               Before linking: enable <strong>3D Secure</strong> (Verified by Visa / Mastercard ID Check) on your card via your bank&apos;s app. This is a common cause of card rejection.
             </div>
             <ul className="space-y-1 text-gray-600 mt-2">
               <li className="flex gap-2"><span className="text-gray-400">•</span> Also enable international / online transactions if your bank has that toggle.</li>
-              <li className="flex gap-2"><span className="text-gray-400">•</span> If your card is rejected, try a different Visa or Mastercard card if you have one.</li>
+              <li className="flex gap-2"><span className="text-gray-400">•</span> If your card is rejected, try a different international card if you have one.</li>
               <li className="flex gap-2"><span className="text-gray-400">•</span> Link a second card if you have one — a backup costs nothing.</li>
             </ul>
           </div>

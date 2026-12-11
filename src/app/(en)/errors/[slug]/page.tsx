@@ -20,7 +20,9 @@ export async function generateMetadata({
   const appLabel = entry.app === "both" ? "Alipay & WeChat Pay" : entry.app === "alipay" ? "Alipay" : "WeChat Pay";
   return {
     title: `"${entry.message}"`,
-    description: `Why you see "${entry.message}" on ${appLabel} and exactly how to fix it. Verified October 2026.`,
+    description:
+      entry.metaDescription ??
+      `Why you see "${entry.message}" on ${appLabel} and exactly how to fix it. Verified October 2026.`,
     alternates: { canonical: `https://payinchina.app/errors/${slug}` },
     openGraph: {
       type: "article",
@@ -122,6 +124,20 @@ export default async function ErrorPage({
             ))}
           </ol>
         </div>
+
+        {entry.sources && entry.sources.length > 0 && (
+          <div className="text-xs text-gray-500 mb-6">
+            <span className="font-semibold">Sources: </span>
+            {entry.sources.map((s, i) => (
+              <span key={s.url}>
+                {i > 0 && " · "}
+                <a href={s.url} target="_blank" rel="noopener noreferrer" className="underline hover:text-gray-700">
+                  {s.label}
+                </a>
+              </span>
+            ))}
+          </div>
+        )}
 
         {/* Related */}
         {related.length > 0 && (
