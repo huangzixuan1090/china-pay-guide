@@ -6,13 +6,13 @@ export const metadata = {
   title: { absolute: "Alipay & WeChat Pay Not Working? Emergency Options for Tourists" },
   // H7: expanded to ~159 chars
   description:
-    "Alipay and WeChat Pay not working? Six emergency options for tourists: cash from ATMs, card payments at hotels, the other app, and more backup methods explained.",
+    "Alipay and WeChat Pay not working? Six emergency options for tourists: cash from ATMs, card payments at hotels, the other app, and more backups.",
   alternates: { canonical: "https://payinchina.app/emergency" },
   // H9: page-level OG/Twitter
   openGraph: {
     title: "Alipay & WeChat Pay Not Working? Emergency Options for Tourists",
     description:
-      "Alipay and WeChat Pay not working? Six emergency options for tourists: cash from ATMs, card payments at hotels, the other app, and more backup methods explained.",
+      "Alipay and WeChat Pay not working? Six emergency options for tourists: cash from ATMs, card payments at hotels, the other app, and more backups.",
     url: "https://payinchina.app/emergency",
     images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Emergency payment options in China" }],
   },
@@ -20,7 +20,7 @@ export const metadata = {
     card: "summary_large_image" as const,
     title: "Alipay & WeChat Pay Not Working? Emergency Options for Tourists",
     description:
-      "Alipay and WeChat Pay not working? Six emergency options for tourists: cash from ATMs, card payments at hotels, the other app, and more backup methods explained.",
+      "Alipay and WeChat Pay not working? Six emergency options for tourists: cash from ATMs, card payments at hotels, the other app, and more backups.",
     images: ["/og-image.jpg"],
   },
 };

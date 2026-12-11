@@ -7,13 +7,13 @@ export const metadata = {
   title: "Alipay & WeChat Pay FAQ for Tourists in China",
   // H7: expanded to 150-160 chars
   description:
-    "All Alipay and WeChat Pay questions for tourists in China, by topic: card linking, account restrictions, fees, setup steps, and common payment failures.",
+    "Alipay and WeChat Pay questions for tourists in China, by topic: card linking, account restrictions, fees, setup steps, and common payment failures.",
   alternates: { canonical: "https://payinchina.app/faq" },
   // H9: page-level OG/Twitter
   openGraph: {
     title: "Alipay & WeChat Pay FAQ for China Tourists — China Pay Guide",
     description:
-      "All Alipay and WeChat Pay questions for tourists in China, by topic: card linking, account restrictions, fees, setup steps, and common payment failures.",
+      "Alipay and WeChat Pay questions for tourists in China, by topic: card linking, account restrictions, fees, setup steps, and common payment failures.",
     url: "https://payinchina.app/faq",
     images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "China Pay Guide FAQ" }],
   },
@@ -21,7 +21,7 @@ export const metadata = {
     card: "summary_large_image" as const,
     title: "Alipay & WeChat Pay FAQ for China Tourists — China Pay Guide",
     description:
-      "All Alipay and WeChat Pay questions for tourists in China, by topic: card linking, account restrictions, fees, setup steps, and common payment failures.",
+      "Alipay and WeChat Pay questions for tourists in China, by topic: card linking, account restrictions, fees, setup steps, and common payment failures.",
     images: ["/og-image.jpg"],
   },
 };

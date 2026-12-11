@@ -6,7 +6,7 @@ import { hreflangFor } from "@/lib/i18n";
 export const metadata = {
   title: "Alipay & WeChat Pay for Tourists in China — China Pay Guide",
   description:
-    "Fix Alipay payment failures, link your foreign Visa/Mastercard, and set up WeChat Pay step by step. Free interactive diagnosis tool for foreign visitors.",
+    "Fix Alipay payment failures, link your foreign card, and set up WeChat Pay step by step. Free interactive diagnosis tool for foreign visitors.",
   alternates: { canonical: "https://payinchina.app", languages: hreflangFor("/") },
 };
 

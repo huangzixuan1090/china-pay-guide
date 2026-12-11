@@ -8,13 +8,13 @@ export const metadata = {
   title: "Set Up Alipay & WeChat Pay Before Your China Trip",
   // H7: expanded to ~158 chars
   description:
-    "How to set up Alipay and WeChat Pay for your China trip step by step: verify your passport, enable 3D Secure on your card, and do a test payment before you fly.",
+    "How to set up Alipay and WeChat Pay for your China trip: verify your passport, enable 3D Secure on your card, and do a test payment before you fly.",
   alternates: { canonical: "https://payinchina.app/guides/setup" },
   // H9: page-level OG/Twitter
   openGraph: {
     title: "Set Up Alipay & WeChat Pay Before Your China Trip — China Pay Guide",
     description:
-      "How to set up Alipay and WeChat Pay for your China trip step by step: verify your passport, enable 3D Secure on your card, and do a test payment before you fly.",
+      "How to set up Alipay and WeChat Pay for your China trip: verify your passport, enable 3D Secure on your card, and do a test payment before you fly.",
     url: "https://payinchina.app/guides/setup",
     images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Set Up Alipay & WeChat Pay Before Your China Trip" }],
   },
@@ -22,7 +22,7 @@ export const metadata = {
     card: "summary_large_image" as const,
     title: "Set Up Alipay & WeChat Pay Before Your China Trip — China Pay Guide",
     description:
-      "How to set up Alipay and WeChat Pay for your China trip step by step: verify your passport, enable 3D Secure on your card, and do a test payment before you fly.",
+      "How to set up Alipay and WeChat Pay for your China trip: verify your passport, enable 3D Secure on your card, and do a test payment before you fly.",
     images: ["/og-image.jpg"],
   },
 };
