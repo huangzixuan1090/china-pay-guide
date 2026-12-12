@@ -6,13 +6,13 @@ export const metadata = {
   title: { absolute: "Alipay & WeChat Pay Not Working? Emergency Options for Tourists" },
   // H7: expanded to ~159 chars
   description:
-    "Alipay and WeChat Pay not working? Six emergency options for tourists: cash from ATMs, card payments at hotels, the other app, and more backup methods explained.",
+    "Alipay and WeChat Pay not working? Six emergency options for tourists: cash from ATMs, card payments at hotels, the other app, and more backups.",
   alternates: { canonical: "https://payinchina.app/emergency" },
   // H9: page-level OG/Twitter
   openGraph: {
     title: "Alipay & WeChat Pay Not Working? Emergency Options for Tourists",
     description:
-      "Alipay and WeChat Pay not working? Six emergency options for tourists: cash from ATMs, card payments at hotels, the other app, and more backup methods explained.",
+      "Alipay and WeChat Pay not working? Six emergency options for tourists: cash from ATMs, card payments at hotels, the other app, and more backups.",
     url: "https://payinchina.app/emergency",
     images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Emergency payment options in China" }],
   },
@@ -20,7 +20,7 @@ export const metadata = {
     card: "summary_large_image" as const,
     title: "Alipay & WeChat Pay Not Working? Emergency Options for Tourists",
     description:
-      "Alipay and WeChat Pay not working? Six emergency options for tourists: cash from ATMs, card payments at hotels, the other app, and more backup methods explained.",
+      "Alipay and WeChat Pay not working? Six emergency options for tourists: cash from ATMs, card payments at hotels, the other app, and more backups.",
     images: ["/og-image.jpg"],
   },
 };
@@ -41,7 +41,7 @@ export default function EmergencyPage() {
       {/* H8: keyword-rich H1 */}
       <h1 className="text-2xl font-bold text-gray-900 mb-1">Payment Not Working in China? Emergency Alternatives</h1>
       {/* M7: visible last-updated date */}
-      <p className="text-gray-400 text-xs mb-2">Last updated: October 2026</p>
+      <p className="text-gray-400 text-xs mb-2">Last updated: December 2026</p>
       <p className="text-gray-500 text-sm mb-8">
         If both apps are down or restricted, here&apos;s how to get through the day.
       </p>
@@ -140,8 +140,7 @@ export default function EmergencyPage() {
             </div>
           </div>
           <ul className="text-sm text-gray-700 space-y-1.5">
-            <li className="flex gap-2"><span className="text-gray-300">•</span> Always have both apps set up if possible — they&apos;re independent systems with separate restriction logic.</li>
-            <li className="flex gap-2"><span className="text-gray-300">•</span> If one account gets restricted, the other usually still works.</li>
+            <li className="flex gap-2"><span className="text-gray-300">•</span> Set up both apps if you can, so you have a backup.</li>
             <li className="flex gap-2"><span className="text-gray-300">•</span> Most merchants with a QR code display both — look for the second QR on the same device/stand.</li>
           </ul>
         </div>

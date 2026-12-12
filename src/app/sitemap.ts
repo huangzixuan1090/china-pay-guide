@@ -14,12 +14,12 @@ const diagnosis = diagnosisData as Record<string, DiagnosisNode>;
 // that generates each route. Pages edited in the 2026-11-14 branch use that
 // date. Do not invent dates or stamp every URL as today.
 const STATIC_LASTMOD: Record<string, string> = {
-  "/": "2026-11-27",
+  "/": "2026-12-11",
   "/diagnose": "2026-10-27",
-  "/guides/setup": "2026-10-27",
-  "/faq": "2026-11-27",
+  "/guides/setup": "2026-12-11",
+  "/faq": "2026-12-11",
   "/errors": "2026-11-27",
-  "/emergency": "2026-10-27",
+  "/emergency": "2026-12-11",
   "/fees": "2026-11-07",
   "/about": "2026-10-27",
   "/privacy": "2026-10-27",
