@@ -1,5 +1,8 @@
 import Link from "next/link";
 import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
+import { BASE_URL } from "@/lib/i18n";
+import { emergencyLastModified } from "@/lib/content-dates";
+import { formatMonthYear } from "@/lib/meta";
 
 export const metadata = {
   // H6: standalone absolute title (no template suffix) — 63 chars
@@ -7,13 +10,13 @@ export const metadata = {
   // H7: expanded to ~159 chars
   description:
     "Alipay and WeChat Pay not working? Six emergency options for tourists: cash from ATMs, card payments at hotels, the other app, and more backups.",
-  alternates: { canonical: "https://payinchina.app/emergency" },
+  alternates: { canonical: `${BASE_URL}/emergency` },
   // H9: page-level OG/Twitter
   openGraph: {
     title: "Alipay & WeChat Pay Not Working? Emergency Options for Tourists",
     description:
       "Alipay and WeChat Pay not working? Six emergency options for tourists: cash from ATMs, card payments at hotels, the other app, and more backups.",
-    url: "https://payinchina.app/emergency",
+    url: `${BASE_URL}/emergency`,
     images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Emergency payment options in China" }],
   },
   twitter: {
@@ -31,8 +34,8 @@ export default function EmergencyPage() {
       {/* M1: BreadcrumbList JSON-LD */}
       <BreadcrumbJsonLd
         items={[
-          { name: "Home", url: "https://payinchina.app" },
-          { name: "Emergency payment options", url: "https://payinchina.app/emergency" },
+          { name: "Home", url: BASE_URL },
+          { name: "Emergency payment options", url: `${BASE_URL}/emergency` },
         ]}
       />
       <Link href="/" className="text-sm text-gray-400 hover:text-gray-600 mb-4 inline-flex items-center gap-1">
@@ -41,7 +44,7 @@ export default function EmergencyPage() {
       {/* H8: keyword-rich H1 */}
       <h1 className="text-2xl font-bold text-gray-900 mb-1">Payment Not Working in China? Emergency Alternatives</h1>
       {/* M7: visible last-updated date */}
-      <p className="text-gray-400 text-xs mb-2">Last updated: December 2026</p>
+      <p className="text-gray-400 text-xs mb-2">Last updated: {formatMonthYear(emergencyLastModified)}</p>
       <p className="text-gray-500 text-sm mb-8">
         If both apps are down or restricted, here&apos;s how to get through the day.
       </p>

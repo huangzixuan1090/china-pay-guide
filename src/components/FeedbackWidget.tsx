@@ -1,38 +1,44 @@
-import { cookies } from "next/headers";
+"use client";
+import { useActionState, useId } from "react";
 import { submitFeedback } from "@/app/actions/feedback";
+import {
+  MAX_FEEDBACK_COMMENT_LENGTH,
+  type FeedbackResult,
+} from "@/lib/feedback";
 
-// Async server component — reads a cookie to know if the user already voted.
-// Server actions set the cookie and return without redirect; Next.js re-renders
-// the component in place, showing the thank-you state with no page navigation.
-// "Not really" still uses the CSS-only checkbox toggle so the textarea appears
-// instantly (no network round-trip at all for that step).
-export default async function FeedbackWidget({ nodeId }: { nodeId: string }) {
-  const cookieStore = await cookies();
-  const voted = cookieStore.get(`fb_${nodeId}`)?.value; // "yes-done" | "no-done"
+// Client component — reads the initial voted state from a server-passed prop.
+// Server actions set the cookie for the next visit and return a clear result,
+// so errors (e.g. rate limit or an over-long comment) are visible in place.
+export default function FeedbackWidget({
+  nodeId,
+  voted,
+}: {
+  nodeId: string;
+  voted: "yes-done" | "no-done" | null;
+}) {
+  const toggleId = useId();
+  const [yesResult, yesAction] = useActionState<FeedbackResult | null, FormData>(
+    async () => submitFeedback(nodeId, "yes"),
+    null
+  );
+  const [commentResult, commentAction] = useActionState<FeedbackResult | null, FormData>(
+    async (_previous, formData) => {
+      const skip = formData.get("skip") === "1";
+      const raw = formData.get("comment");
+      const comment = skip || typeof raw !== "string" || !raw.trim() ? undefined : raw;
+      return submitFeedback(nodeId, "no", comment);
+    },
+    null
+  );
 
-  async function handleYes() {
-    "use server";
-    await submitFeedback(nodeId, "yes");
-    const cs = await cookies();
-    cs.set(`fb_${nodeId}`, "yes-done", { path: "/", maxAge: 2_592_000 }); // 30 days
-  }
-
-  async function handleComment(formData: FormData) {
-    "use server";
-    const skip = formData.get("skip") === "1";
-    const raw = (formData.get("comment") as string)?.trim();
-    const comment = skip || !raw ? undefined : raw;
-    await submitFeedback(nodeId, "no", comment);
-    const cs = await cookies();
-    cs.set(`fb_${nodeId}`, "no-done", { path: "/", maxAge: 2_592_000 }); // 30 days
-  }
+  const completed = voted ?? (yesResult?.ok ? "yes-done" : commentResult?.ok ? "no-done" : null);
 
   // ── Already voted ─────────────────────────────────────────────────────────
-  if (voted === "yes-done" || voted === "no-done") {
+  if (completed === "yes-done" || completed === "no-done") {
     return (
       <div className="mt-4 bg-white border border-gray-200 rounded-xl px-6 py-5 text-center">
         <p className="text-sm text-gray-600">
-          {voted === "yes-done"
+          {completed === "yes-done"
             ? "Glad it helped — thanks for telling us."
             : "Thanks — we'll use this to improve the answer."}
         </p>
@@ -44,7 +50,7 @@ export default async function FeedbackWidget({ nodeId }: { nodeId: string }) {
   return (
     <div className="mt-4 bg-white border border-gray-200 rounded-xl px-6 py-5">
       {/* Hidden checkbox — toggled by the "Not really" label, never visible */}
-      <input type="checkbox" id="fb-no-toggle" className="hidden peer/fb" />
+      <input type="checkbox" id={toggleId} className="hidden peer/fb" />
 
       {/* Prompt panel — hidden once checkbox is checked */}
       <div className="peer-checked/fb:hidden">
@@ -52,7 +58,7 @@ export default async function FeedbackWidget({ nodeId }: { nodeId: string }) {
           Did this answer your question?
         </p>
         <div className="flex gap-3">
-          <form action={handleYes} className="flex-1">
+          <form action={yesAction} className="flex-1">
             <button
               type="submit"
               className="w-full text-sm border border-gray-200 hover:border-green-300 hover:bg-green-50 text-gray-700 px-4 py-2.5 rounded-lg transition-colors"
@@ -61,16 +67,21 @@ export default async function FeedbackWidget({ nodeId }: { nodeId: string }) {
             </button>
           </form>
           <label
-            htmlFor="fb-no-toggle"
+            htmlFor={toggleId}
             className="flex-1 text-sm border border-gray-200 hover:border-amber-300 hover:bg-amber-50 text-gray-700 px-4 py-2.5 rounded-lg transition-colors cursor-pointer text-center"
           >
             👎 Not really
           </label>
         </div>
+        {yesResult && !yesResult.ok && (
+          <p role="alert" className="text-xs text-red-600 mt-2">
+            {yesResult.error}
+          </p>
+        )}
       </div>
 
       {/* Comment panel — revealed when checkbox is checked */}
-      <form action={handleComment} className="hidden peer-checked/fb:block">
+      <form action={commentAction} className="hidden peer-checked/fb:block">
         <p className="text-sm font-medium text-gray-700 mb-2">
           What were you looking for?
         </p>
@@ -80,9 +91,15 @@ export default async function FeedbackWidget({ nodeId }: { nodeId: string }) {
         <textarea
           name="comment"
           rows={3}
+          maxLength={MAX_FEEDBACK_COMMENT_LENGTH}
           placeholder="e.g. I wanted to know how to top up without a Chinese bank card"
           className="w-full text-sm border border-gray-200 rounded-lg px-3 py-2 text-gray-700 placeholder-gray-300 focus:outline-none focus:border-gray-400 resize-none"
         />
+        {commentResult && !commentResult.ok && (
+          <p role="alert" className="text-xs text-red-600 mt-2">
+            {commentResult.error}
+          </p>
+        )}
         <div className="flex gap-3 mt-3">
           <button
             type="submit"

@@ -4,9 +4,11 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "prebuild": "npm run validate:diagnosis",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "validate:diagnosis": "node scripts/validate-diagnosis.mjs"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",

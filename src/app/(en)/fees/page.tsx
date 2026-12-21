@@ -1,5 +1,8 @@
 import Link from "next/link";
 import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
+import { BASE_URL } from "@/lib/i18n";
+import { feesLastModified } from "@/lib/content-dates";
+import { formatMonthYear } from "@/lib/meta";
 
 export const metadata = {
   // H6: keyword-rich title, ~64 chars with template suffix
@@ -7,13 +10,13 @@ export const metadata = {
   // H7: expanded to ~150 chars with concrete data points
   description:
     "Alipay & WeChat Pay fees for tourists: foreign-card payments up to ¥200 are free; above ¥200 a 3% fee applies to the full amount. Limit: US$5,000 per payment.",
-  alternates: { canonical: "https://payinchina.app/fees" },
+  alternates: { canonical: `${BASE_URL}/fees` },
   // H9: page-level OG/Twitter
   openGraph: {
     title: "WeChat Pay & Alipay Fees for Foreign Cards in China — China Pay Guide",
     description:
       "Alipay & WeChat Pay fees for tourists: foreign-card payments up to ¥200 are free; above ¥200 a 3% fee applies to the full amount. Limit: US$5,000 per payment.",
-    url: "https://payinchina.app/fees",
+    url: `${BASE_URL}/fees`,
     images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Alipay & WeChat Pay Fees & Limits" }],
   },
   twitter: {
@@ -31,8 +34,8 @@ export default function FeesPage() {
       {/* M1: BreadcrumbList JSON-LD */}
       <BreadcrumbJsonLd
         items={[
-          { name: "Home", url: "https://payinchina.app" },
-          { name: "Fees & Limits", url: "https://payinchina.app/fees" },
+          { name: "Home", url: BASE_URL },
+          { name: "Fees & Limits", url: `${BASE_URL}/fees` },
         ]}
       />
       <Link href="/" className="text-sm text-gray-400 hover:text-gray-600 mb-4 inline-flex items-center gap-1">
@@ -41,7 +44,7 @@ export default function FeesPage() {
       {/* H8: keyword-rich H1 */}
       <h1 className="text-2xl font-bold text-gray-900 mb-2">Alipay &amp; WeChat Pay Fees &amp; Limits for Foreign Cards</h1>
       <p className="text-gray-500 text-sm mb-8">
-        For foreign cards in tourist mode. Last verified October 2026.
+        For foreign cards in tourist mode. Last verified {formatMonthYear(feesLastModified)}.
       </p>
 
       {/* Fee table */}

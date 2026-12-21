@@ -2,12 +2,16 @@ import Link from "next/link";
 import { errorEntries, ERROR_CATEGORIES } from "@/data/errors";
 import type { Metadata } from "next";
 import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
+import { BASE_URL } from "@/lib/i18n";
+import { errorAppShortLabel } from "@/lib/errors";
+import { errorsIndexLastModified } from "@/lib/content-dates";
+import { formatMonthYear } from "@/lib/meta";
 
 export const metadata: Metadata = {
   title: "Error & Decline Message Lookup",
   description:
     "Every Alipay and WeChat Pay error message foreigners see — what it means and the exact fix. Search by the message shown on your screen.",
-  alternates: { canonical: "https://payinchina.app/errors" },
+  alternates: { canonical: `${BASE_URL}/errors` },
 };
 
 export default function ErrorsPage() {
@@ -16,17 +20,17 @@ export default function ErrorsPage() {
       {/* M1: BreadcrumbList JSON-LD */}
       <BreadcrumbJsonLd
         items={[
-          { name: "Home", url: "https://payinchina.app" },
-          { name: "Error & Decline Message Lookup", url: "https://payinchina.app/errors" },
+          { name: "Home", url: BASE_URL },
+          { name: "Error & Decline Message Lookup", url: `${BASE_URL}/errors` },
         ]}
       />
       <Link href="/" className="text-sm text-gray-400 hover:text-gray-600 mb-4 inline-flex items-center gap-1">
         ← Home
       </Link>
       <h1 className="text-2xl font-bold text-gray-900 mb-2">Error &amp; Decline Message Lookup</h1>
-      {/* M7: subtitle already contains "Verified October 2026" */}
+      {/* M7: subtitle date is derived from the error entries' lastVerified dates */}
       <p className="text-gray-500 text-sm mb-8">
-        See a message on Alipay or WeChat Pay? Find it below for the cause and fix. Verified October 2026.
+        See a message on Alipay or WeChat Pay? Find it below for the cause and fix. Verified {formatMonthYear(errorsIndexLastModified)}.
       </p>
 
       {/* Search hint */}
@@ -42,8 +46,7 @@ export default function ErrorsPage() {
             <h2 className="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-3">{cat.label}</h2>
             <div className="flex flex-col gap-2">
               {items.map((e) => {
-                const appLabel =
-                  e.app === "both" ? "Both" : e.app === "alipay" ? "Alipay" : "WeChat";
+                const appLabel = errorAppShortLabel(e.app);
                 return (
                   <Link
                     key={e.slug}

@@ -3,7 +3,8 @@
 // everything else links to the English site and is labelled as such.
 import Link from "next/link";
 import LangSwitch from "@/components/LangSwitch";
-import SourceList from "./SourceList";
+import SourceList from "@/components/SourceList";
+import JsonLd from "@/components/JsonLd";
 import { CONTENT } from "@/data/i18n";
 import { BASE_URL, absolute, localePath, type TranslatedLocale } from "@/lib/i18n";
 
@@ -21,7 +22,7 @@ export default function LocalizedHome({ locale }: { locale: TranslatedLocale }) 
 
   return (
     <div className="bg-[#f5f5f2]">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageJsonLd) }} />
+      <JsonLd data={webPageJsonLd} />
 
       {/* ── Hero ── */}
       <section

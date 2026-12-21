@@ -1,11 +1,12 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { faqItems } from "@/data/faq";
+import { faqItems, type FaqItem } from "@/data/faq";
 import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
+import JsonLd from "@/components/JsonLd";
+import SourceList from "@/components/SourceList";
 import LangSwitch from "@/components/LangSwitch";
-import { hreflangFor, isPilotPath } from "@/lib/i18n";
-
-const BASE_URL = "https://payinchina.app";
+import { BASE_URL, hreflangFor, isPilotPath } from "@/lib/i18n";
+import { faqLastVerified } from "@/lib/content-dates";
 
 export function generateStaticParams() {
   return faqItems.map((item) => ({ slug: item.slug }));
@@ -38,16 +39,14 @@ export default async function FaqDetailPage({ params }: { params: Promise<{ slug
 
   const related = (item.relatedSlugs || [])
     .map((s) => faqItems.find((f) => f.slug === s))
-    .filter(Boolean);
+    .filter((r): r is FaqItem => Boolean(r));
   const relatedLinks = item.relatedLinks ?? [];
 
   const url = `${BASE_URL}/faq/${item.slug}`;
   const enPath = `/faq/${item.slug}`;
 
   // M2: Article schema replaces per-question FAQPage on detail pages
-  const dateModified = /^\d{4}-\d{2}-\d{2}$/.test(item.lastVerified)
-    ? item.lastVerified
-    : "2026-10-27";
+  const dateModified = faqLastVerified(item.slug);
 
   const articleJsonLd = {
     "@context": "https://schema.org",
@@ -78,17 +77,14 @@ export default async function FaqDetailPage({ params }: { params: Promise<{ slug
         ]}
       />
       {/* M2: Article schema */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
-      />
+      <JsonLd data={articleJsonLd} />
       <Link href="/faq" className="text-sm text-gray-400 hover:text-gray-600 mb-4 inline-flex items-center gap-1">
         ← All FAQs
       </Link>
       {isPilotPath(enPath) && <LangSwitch enPath={enPath} current="en" className="ml-4 text-gray-500" />}
 
       <div className="text-xs text-gray-400 mb-2">
-        {item.category.replace("-", " ")} · Last verified: {item.lastVerified}
+        {item.category.replace("-", " ")} · Last verified: {dateModified}
       </div>
       <h1 className="text-2xl font-bold text-gray-900 mb-4 leading-tight">{item.question}</h1>
 
@@ -129,14 +125,7 @@ export default async function FaqDetailPage({ params }: { params: Promise<{ slug
       {item.sources && item.sources.length > 0 && (
         <div className="text-xs text-gray-500 mb-6">
           <span className="font-semibold">Sources: </span>
-          {item.sources.map((s, i) => (
-            <span key={s.url}>
-              {i > 0 && " · "}
-              <a href={s.url} target="_blank" rel="noopener noreferrer" className="underline hover:text-gray-700">
-                {s.label}
-              </a>
-            </span>
-          ))}
+          <SourceList sources={item.sources} separator=" · " />
         </div>
       )}
 
@@ -146,12 +135,12 @@ export default async function FaqDetailPage({ params }: { params: Promise<{ slug
           <div className="space-y-2">
             {related.map((r) => (
               <Link
-                key={r!.slug}
-                href={`/faq/${r!.slug}`}
+                key={r.slug}
+                href={`/faq/${r.slug}`}
                 className="flex items-center gap-3 text-sm text-blue-700 hover:text-blue-900"
               >
                 <span>›</span>
-                {r!.question}
+                {r.question}
               </Link>
             ))}
             {relatedLinks.map((r) => (

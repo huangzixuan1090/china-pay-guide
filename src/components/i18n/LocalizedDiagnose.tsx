@@ -3,7 +3,8 @@
 import Link from "next/link";
 import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import LangSwitch from "@/components/LangSwitch";
-import SourceList from "./SourceList";
+import SourceList from "@/components/SourceList";
+import JsonLd from "@/components/JsonLd";
 import { CONTENT } from "@/data/i18n";
 import { absolute, localePath, type TranslatedLocale } from "@/lib/i18n";
 
@@ -35,7 +36,7 @@ export default function LocalizedDiagnose({
           { name: page.title, url },
         ]}
       />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <JsonLd data={jsonLd} />
       <div className="max-w-2xl mx-auto px-4 py-10">
         <Link href={home} className="text-sm text-gray-400 hover:text-gray-600 mb-4 inline-flex items-center gap-1">
           {ui.back}

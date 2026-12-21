@@ -1,41 +1,18 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import diagnosisData from "@/data/diagnosis.json";
 import type { Metadata } from "next";
 import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
+import JsonLd from "@/components/JsonLd";
+import SourceList from "@/components/SourceList";
 import LangSwitch from "@/components/LangSwitch";
-import { hreflangFor, isPilotPath } from "@/lib/i18n";
+import { BASE_URL, hreflangFor, isPilotPath } from "@/lib/i18n";
+import { diagnosisNodes, nodeIdToSlug, slugToNodeId } from "@/lib/diagnosis";
 import { REDIRECTED_PATHS } from "@/lib/content-redirects";
-import { formatIsoDate, truncateAtWord } from "@/lib/meta";
-
-const BASE_URL = "https://payinchina.app";
-
-type DiagnosisNode = {
-  id: string;
-  isResult?: boolean;
-  title?: string;
-  cause?: string;
-  metaDescription?: string;
-  steps?: string[];
-  alternatives?: string[];
-  sources?: { label: string; url: string }[];
-  related?: { href: string; label: string }[];
-  lastModified?: string;
-  canonicalPath?: string;
-};
-
-const data = diagnosisData as Record<string, DiagnosisNode>;
-
-function nodeIdToSlug(id: string): string {
-  return id.replace(/^result_/, "").replace(/_/g, "-");
-}
-
-function slugToNodeId(slug: string): string {
-  return "result_" + slug.replace(/-/g, "_");
-}
+import { diagnosisLastModified } from "@/lib/content-dates";
+import { assertIsoDate, formatIsoDate, truncateAtWord } from "@/lib/meta";
 
 export function generateStaticParams() {
-  return Object.values(data)
+  return Object.values(diagnosisNodes)
     .filter((n) => n.isResult)
     .map((n) => ({ slug: nodeIdToSlug(n.id) }))
     .filter(({ slug }) => !REDIRECTED_PATHS.has(`/diagnose/${slug}`));
@@ -47,7 +24,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const node = data[slugToNodeId(slug)];
+  const node = diagnosisNodes[slugToNodeId(slug)];
   if (!node) return {};
   const url = `${BASE_URL}/diagnose/${slug}`;
   const desc = node.metaDescription
@@ -77,9 +54,10 @@ export default async function DiagnoseSlugPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const node = data[slugToNodeId(slug)];
+  const node = diagnosisNodes[slugToNodeId(slug)];
   if (!node || !node.isResult) notFound();
   const enPath = `/diagnose/${slug}`;
+  const lastModified = formatIsoDate(assertIsoDate(diagnosisLastModified(node.id), node.id));
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -103,10 +81,7 @@ export default async function DiagnoseSlugPage({
           { name: node.title ?? slug, url: `${BASE_URL}/diagnose/${slug}` },
         ]}
       />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      <JsonLd data={jsonLd} />
       <div className="max-w-2xl mx-auto px-4 py-10">
         <Link
           href="/diagnose"
@@ -124,7 +99,7 @@ export default async function DiagnoseSlugPage({
             <h1 className="text-2xl font-bold text-gray-900">{node.title}</h1>
             {/* M7: last-updated date */}
             <p className="text-gray-400 text-xs mt-1">
-              Last updated: {node.lastModified && formatIsoDate(node.lastModified) ? formatIsoDate(node.lastModified) : "October 2026"}
+              Last updated: {lastModified}
             </p>
           </div>
 
@@ -178,14 +153,7 @@ export default async function DiagnoseSlugPage({
             {node.sources && node.sources.length > 0 && (
               <div className="text-xs text-gray-500">
                 <span className="font-semibold">Source: </span>
-                {node.sources.map((s, i) => (
-                  <span key={s.url}>
-                    {i > 0 && "; "}
-                    <a href={s.url} target="_blank" rel="noopener noreferrer" className="underline hover:text-gray-700">
-                      {s.label}
-                    </a>
-                  </span>
-                ))}
+                <SourceList sources={node.sources} separator="; " />
               </div>
             )}
 
