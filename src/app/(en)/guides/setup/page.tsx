@@ -2,6 +2,8 @@ import Link from "next/link";
 import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import JsonLd from "@/components/JsonLd";
 import { BASE_URL } from "@/lib/i18n";
+import { setupLastModified } from "@/lib/content-dates";
+import { formatMonthYear } from "@/lib/meta";
 
 export const metadata = {
   // H6: keyword-rich title, ~67 chars with template suffix
@@ -33,7 +35,7 @@ const articleJsonLd = {
   "@type": "Article",
   headline: "Set Up Alipay & WeChat Pay Before Your China Trip",
   url: `${BASE_URL}/guides/setup`,
-  dateModified: "2026-12-11",
+  dateModified: setupLastModified,
   author: {
     "@type": "Organization",
     name: "China Pay Guide",
@@ -53,7 +55,6 @@ export default function SetupGuidePage() {
       <BreadcrumbJsonLd
         items={[
           { name: "Home", url: BASE_URL },
-          { name: "Guides", url: `${BASE_URL}/guides/setup` },
           { name: "Set Up Alipay & WeChat Pay Before Your China Trip", url: `${BASE_URL}/guides/setup` },
         ]}
       />
@@ -65,7 +66,7 @@ export default function SetupGuidePage() {
       {/* H8: keyword-rich H1 */}
       <h1 className="text-2xl font-bold text-gray-900 mb-1">Set Up Alipay &amp; WeChat Pay Before You Fly</h1>
       {/* M7: visible last-updated date */}
-      <p className="text-gray-400 text-xs mb-2">Last updated: December 2026</p>
+      <p className="text-gray-400 text-xs mb-2">Last updated: {formatMonthYear(setupLastModified)}</p>
       <p className="text-gray-500 text-sm mb-8">
         Do this well before your trip so you have time to fix any card or verification issues.
       </p>

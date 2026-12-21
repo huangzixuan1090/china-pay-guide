@@ -8,7 +8,8 @@ import LangSwitch from "@/components/LangSwitch";
 import { BASE_URL, hreflangFor, isPilotPath } from "@/lib/i18n";
 import { diagnosisNodes, nodeIdToSlug, slugToNodeId } from "@/lib/diagnosis";
 import { REDIRECTED_PATHS } from "@/lib/content-redirects";
-import { formatIsoDate, truncateAtWord } from "@/lib/meta";
+import { diagnosisLastModified } from "@/lib/content-dates";
+import { assertIsoDate, formatIsoDate, truncateAtWord } from "@/lib/meta";
 
 export function generateStaticParams() {
   return Object.values(diagnosisNodes)
@@ -56,6 +57,7 @@ export default async function DiagnoseSlugPage({
   const node = diagnosisNodes[slugToNodeId(slug)];
   if (!node || !node.isResult) notFound();
   const enPath = `/diagnose/${slug}`;
+  const lastModified = formatIsoDate(assertIsoDate(diagnosisLastModified(node.id), node.id));
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -97,7 +99,7 @@ export default async function DiagnoseSlugPage({
             <h1 className="text-2xl font-bold text-gray-900">{node.title}</h1>
             {/* M7: last-updated date */}
             <p className="text-gray-400 text-xs mt-1">
-              Last updated: {node.lastModified && formatIsoDate(node.lastModified) ? formatIsoDate(node.lastModified) : "October 2026"}
+              Last updated: {lastModified}
             </p>
           </div>
 

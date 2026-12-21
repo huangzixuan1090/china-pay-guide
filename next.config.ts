@@ -5,7 +5,7 @@ import { CONTENT_REDIRECTS } from "./src/lib/content-redirects";
 const nextConfig: NextConfig = {
   async redirects() {
     return [
-      { source: "/setup", destination: "/guides/setup", permanent: true },
+      { source: "/setup", destination: "/guides/setup", statusCode: 301 },
       ...CONTENT_REDIRECTS.map((redirect) => ({
         source: redirect.source,
         destination: redirect.destination,

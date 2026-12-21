@@ -1,4 +1,5 @@
 "use client";
+import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -13,6 +14,7 @@ const links = [
 export default function Nav() {
   const pathname = usePathname();
   const isHome = pathname === "/";
+  const [menuOpen, setMenuOpen] = useState(false);
 
   return (
     <header
@@ -22,12 +24,10 @@ export default function Nav() {
           : "sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-gray-100"
       }
     >
-      {/* CSS-only mobile menu: hidden checkbox drives open/close */}
-      <input type="checkbox" id="nav-toggle" className="hidden peer/nav" />
-
       <div className="max-w-6xl mx-auto px-6 flex items-center justify-between h-16">
         <Link
           href="/"
+          onClick={() => setMenuOpen(false)}
           className={`font-bold text-base tracking-tight ${isHome ? "text-white" : "text-gray-900"}`}
         >
           China<span style={{ color: "#c8ff00" }}>Pay</span> Guide
@@ -60,35 +60,33 @@ export default function Nav() {
           Diagnose issue
         </Link>
 
-        {/* Hamburger label — works before JS loads */}
-        <label
-          htmlFor="nav-toggle"
-          className={`md:hidden p-2 cursor-pointer ${isHome ? "text-white" : "text-gray-700"}`}
-          aria-label="Toggle menu"
+        {/* Mobile menu button — keyboard accessible and reflects open state */}
+        <button
+          type="button"
+          onClick={() => setMenuOpen((open) => !open)}
+          className={`md:hidden p-2 cursor-pointer rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-current ${
+            isHome ? "text-white" : "text-gray-700"
+          }`}
+          aria-label={menuOpen ? "Close menu" : "Open menu"}
+          aria-expanded={menuOpen}
+          aria-controls="mobile-nav"
         >
-          {/* hamburger icon — always visible; X shown via CSS when checked */}
-          <svg
-            className="w-5 h-5 peer-checked/nav:hidden"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-          </svg>
-          <svg
-            className="w-5 h-5 hidden peer-checked/nav:block"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </label>
+          {menuOpen ? (
+            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          ) : (
+            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          )}
+        </button>
       </div>
 
-      {/* Mobile dropdown — shown when checkbox is checked, pure CSS */}
+      {/* Mobile dropdown */}
       <div
-        className={`md:hidden hidden peer-checked/nav:block border-t ${
+        id="mobile-nav"
+        className={`md:hidden border-t ${menuOpen ? "block" : "hidden"} ${
           isHome
             ? "bg-[#0d1f14]/95 backdrop-blur border-white/10"
             : "bg-white border-gray-100"
@@ -98,6 +96,7 @@ export default function Nav() {
           <Link
             key={l.href}
             href={l.href}
+            onClick={() => setMenuOpen(false)}
             className={`block px-6 py-3.5 text-sm border-b ${
               isHome
                 ? "text-white/80 border-white/5 hover:text-white"
@@ -109,6 +108,7 @@ export default function Nav() {
         ))}
         <Link
           href="/diagnose"
+          onClick={() => setMenuOpen(false)}
           className="block mx-6 my-3 text-center text-sm font-semibold px-4 py-2.5 rounded-full"
           style={{ background: "#c8ff00", color: "#111" }}
         >

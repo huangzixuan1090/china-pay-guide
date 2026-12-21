@@ -3,6 +3,9 @@ import { errorEntries } from "@/data/errors";
 import LangSwitch from "@/components/LangSwitch";
 import JsonLd from "@/components/JsonLd";
 import { BASE_URL, hreflangFor } from "@/lib/i18n";
+import { diagnosisNodes } from "@/lib/diagnosis";
+import { homeLastModified } from "@/lib/content-dates";
+import { formatMonthYear } from "@/lib/meta";
 
 export const metadata = {
   title: "Alipay & WeChat Pay for Tourists in China — China Pay Guide",
@@ -104,6 +107,8 @@ const webSiteJsonLd = {
 };
 
 export default function HomePage() {
+  const diagnosticPathCount = Object.values(diagnosisNodes).length;
+  const updatedLabel = formatMonthYear(homeLastModified);
   return (
     <div className="bg-[#f5f5f2]">
       <JsonLd data={webPageJsonLd} />
@@ -168,8 +173,8 @@ export default function HomePage() {
 
             {/* trust bar */}
             <div className="flex flex-wrap gap-x-6 gap-y-1 text-xs text-white/40">
-              <span>✓ 38 diagnostic paths</span>
-              <span>✓ Updated Oct 2026</span>
+              <span>✓ {diagnosticPathCount} diagnostic paths</span>
+              <span>✓ Updated {updatedLabel}</span>
               <span>✓ Alipay &amp; WeChat Pay</span>
               <LangSwitch enPath="/" current="en" className="text-white/60" />
             </div>

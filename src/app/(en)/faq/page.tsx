@@ -3,6 +3,8 @@ import { faqItems, FAQ_CATEGORIES } from "@/data/faq";
 import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import JsonLd from "@/components/JsonLd";
 import { BASE_URL } from "@/lib/i18n";
+import { faqIndexLastModified } from "@/lib/content-dates";
+import { formatMonthYear } from "@/lib/meta";
 
 export const metadata = {
   // H6: title without duplicate suffix (template appends " — China Pay Guide")
@@ -55,7 +57,7 @@ export default function FaqPage() {
       {/* H8: keyword-rich H1 */}
       <h1 className="text-2xl font-bold text-gray-900 mb-1">Alipay &amp; WeChat Pay FAQ for Tourists in China</h1>
       {/* M7: visible last-updated date */}
-      <p className="text-gray-400 text-xs mb-2">Last updated: October 2026</p>
+      <p className="text-gray-400 text-xs mb-2">Last updated: {formatMonthYear(faqIndexLastModified)}</p>
       <p className="text-gray-500 text-sm mb-10">All {faqItems.length} questions, organized by topic.</p>
 
       <div className="space-y-10">

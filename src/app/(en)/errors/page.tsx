@@ -4,6 +4,8 @@ import type { Metadata } from "next";
 import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import { BASE_URL } from "@/lib/i18n";
 import { errorAppShortLabel } from "@/lib/errors";
+import { errorsIndexLastModified } from "@/lib/content-dates";
+import { formatMonthYear } from "@/lib/meta";
 
 export const metadata: Metadata = {
   title: "Error & Decline Message Lookup",
@@ -26,9 +28,9 @@ export default function ErrorsPage() {
         ← Home
       </Link>
       <h1 className="text-2xl font-bold text-gray-900 mb-2">Error &amp; Decline Message Lookup</h1>
-      {/* M7: subtitle already contains "Verified October 2026" */}
+      {/* M7: subtitle date is derived from the error entries' lastVerified dates */}
       <p className="text-gray-500 text-sm mb-8">
-        See a message on Alipay or WeChat Pay? Find it below for the cause and fix. Verified October 2026.
+        See a message on Alipay or WeChat Pay? Find it below for the cause and fix. Verified {formatMonthYear(errorsIndexLastModified)}.
       </p>
 
       {/* Search hint */}

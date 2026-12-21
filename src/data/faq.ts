@@ -41,7 +41,7 @@ export const faqItems: FaqItem[] = [
       "WeChat Pay requires a friend to 'verify' your new account in some regions, which can be a blocker before you arrive.",
     ],
     relatedSlugs: ["link-foreign-card", "passport-verification-failed"],
-    lastVerified: "2026-10",
+    lastVerified: "2026-10-25",
   },
   {
     slug: "link-foreign-card",
@@ -227,7 +227,7 @@ export const faqItems: FaqItem[] = [
       "Taxis increasingly prefer mobile payment but will accept cash.",
     ],
     relatedSlugs: ["fees-and-limits"],
-    lastVerified: "2026-10",
+    lastVerified: "2026-10-27",
   },
   {
     slug: "card-binding-failed",

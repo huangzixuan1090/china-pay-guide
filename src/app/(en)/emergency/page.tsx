@@ -1,6 +1,8 @@
 import Link from "next/link";
 import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import { BASE_URL } from "@/lib/i18n";
+import { emergencyLastModified } from "@/lib/content-dates";
+import { formatMonthYear } from "@/lib/meta";
 
 export const metadata = {
   // H6: standalone absolute title (no template suffix) — 63 chars
@@ -42,7 +44,7 @@ export default function EmergencyPage() {
       {/* H8: keyword-rich H1 */}
       <h1 className="text-2xl font-bold text-gray-900 mb-1">Payment Not Working in China? Emergency Alternatives</h1>
       {/* M7: visible last-updated date */}
-      <p className="text-gray-400 text-xs mb-2">Last updated: December 2026</p>
+      <p className="text-gray-400 text-xs mb-2">Last updated: {formatMonthYear(emergencyLastModified)}</p>
       <p className="text-gray-500 text-sm mb-8">
         If both apps are down or restricted, here&apos;s how to get through the day.
       </p>

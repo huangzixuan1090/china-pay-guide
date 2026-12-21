@@ -1,6 +1,8 @@
 import Link from "next/link";
 import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import { BASE_URL } from "@/lib/i18n";
+import { feesLastModified } from "@/lib/content-dates";
+import { formatMonthYear } from "@/lib/meta";
 
 export const metadata = {
   // H6: keyword-rich title, ~64 chars with template suffix
@@ -42,7 +44,7 @@ export default function FeesPage() {
       {/* H8: keyword-rich H1 */}
       <h1 className="text-2xl font-bold text-gray-900 mb-2">Alipay &amp; WeChat Pay Fees &amp; Limits for Foreign Cards</h1>
       <p className="text-gray-500 text-sm mb-8">
-        For foreign cards in tourist mode. Last verified October 2026.
+        For foreign cards in tourist mode. Last verified {formatMonthYear(feesLastModified)}.
       </p>
 
       {/* Fee table */}

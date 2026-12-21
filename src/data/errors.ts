@@ -58,7 +58,7 @@ export const errorEntries: ErrorEntry[] = [
       "Cards with weak 3DS implementation (some prepaid, some credit-union cards) may fail repeatedly — switch to a major-bank Visa/Mastercard.",
     ],
     relatedSlugs: ["payment-declined-by-bank", "card-binding-failed", "name-mismatch"],
-    lastVerified: "2026-10",
+    lastVerified: "2026-10-27",
   },
   {
     slug: "name-mismatch",
@@ -74,7 +74,7 @@ export const errorEntries: ErrorEntry[] = [
       "If the card name can't be made to match (e.g. card uses initials), use a different card whose name matches your passport fully.",
     ],
     relatedSlugs: ["passport-verification-failed", "card-binding-failed", "3d-secure-failed"],
-    lastVerified: "2026-10",
+    lastVerified: "2026-10-27",
   },
   {
     slug: "insufficient-funds-foreign",
@@ -90,7 +90,7 @@ export const errorEntries: ErrorEntry[] = [
       "Use a debit card or a different credit card if your bank won't reclassify.",
     ],
     relatedSlugs: ["payment-declined-by-bank", "fees-and-limits"],
-    lastVerified: "2026-10",
+    lastVerified: "2026-10-27",
   },
   {
     slug: "verification-needed-relink",
@@ -98,16 +98,17 @@ export const errorEntries: ErrorEntry[] = [
     app: "both",
     category: "verification",
     cause:
-      "The app lost the verified link between your card and your identity — usually after an app update, a card reissue, or a security re-check. You need to re-link the card (which re-runs 3D Secure).",
+      "The app is asking you to re-link your card. We have not found an official English source that explains why this message appears. Re-adding the card follows the standard card-linking steps in the app.",
     steps: [
       "Open Alipay → Me → Bank Cards (or WeChat → Me → Services → Wallet → Bank Cards).",
-      "Tap the affected card → Remove / Unlink.",
-      "Re-add the same card. The 3D Secure prompt will reappear — complete it.",
-      "Make sure your passport verification is still valid. If the app also asks to re-verify identity, do that first (see the identity re-verify guide).",
-      "Test with a small payment before relying on it.",
+      "Select the affected card and remove or unlink it.",
+      "Add the same card again and follow the on-screen prompts.",
+      "If your bank or the app shows a verification prompt (for example a 3D Secure / Verified by Visa / Mastercard ID Check step, if your bank offers 3D Secure), complete it promptly.",
+      "If the app also asks you to re-verify your identity, follow that prompt first (see the identity re-verify guide).",
+      "Test with a small payment before relying on the card.",
     ],
     relatedSlugs: ["3d-secure-failed", "passport-verification-failed", "account-restricted-verify"],
-    lastVerified: "2026-10",
+    lastVerified: "2026-10-27",
   },
   {
     slug: "account-restricted-24h",

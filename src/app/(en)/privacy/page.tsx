@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { BASE_URL } from "@/lib/i18n";
+import { privacyLastModified } from "@/lib/content-dates";
+import { formatIsoDateDayMonthYear } from "@/lib/meta";
 
 export const metadata = {
   title: "Privacy Policy",
@@ -16,7 +18,7 @@ export default function PrivacyPage() {
       </Link>
       <h1 className="text-2xl font-bold text-gray-900 mb-2">Privacy Policy</h1>
       <p className="text-gray-500 text-sm mb-8">
-        Last updated: 27 October 2026
+        Last updated: {formatIsoDateDayMonthYear(privacyLastModified)}
       </p>
 
       {/* Analytics */}

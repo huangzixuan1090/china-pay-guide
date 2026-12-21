@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { cookies } from "next/headers";
 import { diagnosisNodes as data, nodeIdToSlug } from "@/lib/diagnosis";
 import FeedbackWidget from "./FeedbackWidget";
 
@@ -6,7 +7,7 @@ import FeedbackWidget from "./FeedbackWidget";
 // Navigation is driven by the URL (?path=a,b,c) via <Link>, so every option
 // works as a plain <a> before any JavaScript hydrates. This is what makes the
 // tool reliable on slow mobile networks: no hydration race, no silent buttons.
-export default function DiagnoseTool({ path }: { path: string[] }) {
+export default async function DiagnoseTool({ path }: { path: string[] }) {
   // Keep only node IDs that actually exist; fall back to the start node.
   const validPath = path.filter((id) => data[id]);
   if (validPath.length === 0) validPath.push("start");
@@ -14,6 +15,11 @@ export default function DiagnoseTool({ path }: { path: string[] }) {
   const currentId = validPath[validPath.length - 1];
   const current = data[currentId];
   if (!current) return null;
+
+  const cookieStore = await cookies();
+  const votedCookie = cookieStore.get(`fb_${currentId}`)?.value;
+  const voted =
+    votedCookie === "yes-done" || votedCookie === "no-done" ? votedCookie : null;
 
   // Comma-joined path strings for building navigation URLs.
   const joinedPath = validPath.join(",");
@@ -115,7 +121,7 @@ export default function DiagnoseTool({ path }: { path: string[] }) {
         </div>
 
         {/* Feedback — cookie-based, no URL params needed */}
-        <FeedbackWidget nodeId={currentId} />
+        <FeedbackWidget nodeId={currentId} voted={voted} />
         </>
       ) : (
         /* Question card — options are <Link>s, navigable without JS. */

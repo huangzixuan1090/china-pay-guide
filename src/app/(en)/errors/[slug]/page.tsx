@@ -8,6 +8,8 @@ import JsonLd from "@/components/JsonLd";
 import SourceList from "@/components/SourceList";
 import { BASE_URL } from "@/lib/i18n";
 import { errorAppLabel } from "@/lib/errors";
+import { errorLastVerified } from "@/lib/content-dates";
+import { formatMonthYear } from "@/lib/meta";
 
 export async function generateStaticParams() {
   return errorEntries.map((e) => ({ slug: e.slug }));
@@ -26,7 +28,7 @@ export async function generateMetadata({
     title: `"${entry.message}"`,
     description:
       entry.metaDescription ??
-      `Why you see "${entry.message}" on ${appLabel} and exactly how to fix it. Verified October 2026.`,
+      `Why you see "${entry.message}" on ${appLabel} and exactly how to fix it. Verified ${formatMonthYear(errorLastVerified(entry.slug))}.`,
     alternates: { canonical: `${BASE_URL}/errors/${slug}` },
     openGraph: {
       type: "article",
@@ -104,7 +106,7 @@ export default async function ErrorPage({
           <h1 className="text-2xl font-bold text-gray-900 mb-2">
             &ldquo;{entry.message}&rdquo;
           </h1>
-          <p className="text-gray-500 text-sm">Last verified {entry.lastVerified}</p>
+          <p className="text-gray-500 text-sm">Last verified {errorLastVerified(entry.slug)}</p>
         </div>
 
         {/* Cause */}

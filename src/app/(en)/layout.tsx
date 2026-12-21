@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Geist } from "next/font/google";
 import "../globals.css";
-import NavWrapper from "@/components/NavWrapper";
+import Nav from "@/components/Nav";
 import Link from "next/link";
 import { Analytics } from "@vercel/analytics/next";
 import { BASE_URL } from "@/lib/i18n";
@@ -55,7 +55,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${geist.variable} h-full`}>
       <body className="min-h-full flex flex-col antialiased" style={{ background: "#f5f5f2" }}>
-        <NavWrapper />
+        <Nav />
         <main className="flex-1">{children}</main>
         <Analytics />
         <footer style={{ background: "#111", color: "white" }} className="mt-0">

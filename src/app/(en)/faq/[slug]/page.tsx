@@ -6,6 +6,7 @@ import JsonLd from "@/components/JsonLd";
 import SourceList from "@/components/SourceList";
 import LangSwitch from "@/components/LangSwitch";
 import { BASE_URL, hreflangFor, isPilotPath } from "@/lib/i18n";
+import { faqLastVerified } from "@/lib/content-dates";
 
 export function generateStaticParams() {
   return faqItems.map((item) => ({ slug: item.slug }));
@@ -45,9 +46,7 @@ export default async function FaqDetailPage({ params }: { params: Promise<{ slug
   const enPath = `/faq/${item.slug}`;
 
   // M2: Article schema replaces per-question FAQPage on detail pages
-  const dateModified = /^\d{4}-\d{2}-\d{2}$/.test(item.lastVerified)
-    ? item.lastVerified
-    : "2026-10-27";
+  const dateModified = faqLastVerified(item.slug);
 
   const articleJsonLd = {
     "@context": "https://schema.org",
@@ -85,7 +84,7 @@ export default async function FaqDetailPage({ params }: { params: Promise<{ slug
       {isPilotPath(enPath) && <LangSwitch enPath={enPath} current="en" className="ml-4 text-gray-500" />}
 
       <div className="text-xs text-gray-400 mb-2">
-        {item.category.replace("-", " ")} · Last verified: {item.lastVerified}
+        {item.category.replace("-", " ")} · Last verified: {dateModified}
       </div>
       <h1 className="text-2xl font-bold text-gray-900 mb-4 leading-tight">{item.question}</h1>
 
