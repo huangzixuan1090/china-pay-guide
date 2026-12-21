@@ -1,5 +1,6 @@
 import Link from "next/link";
 import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
+import { BASE_URL } from "@/lib/i18n";
 
 export const metadata = {
   // H6: standalone absolute title (no template suffix) — 63 chars
@@ -7,13 +8,13 @@ export const metadata = {
   // H7: expanded to ~159 chars
   description:
     "Alipay and WeChat Pay not working? Six emergency options for tourists: cash from ATMs, card payments at hotels, the other app, and more backups.",
-  alternates: { canonical: "https://payinchina.app/emergency" },
+  alternates: { canonical: `${BASE_URL}/emergency` },
   // H9: page-level OG/Twitter
   openGraph: {
     title: "Alipay & WeChat Pay Not Working? Emergency Options for Tourists",
     description:
       "Alipay and WeChat Pay not working? Six emergency options for tourists: cash from ATMs, card payments at hotels, the other app, and more backups.",
-    url: "https://payinchina.app/emergency",
+    url: `${BASE_URL}/emergency`,
     images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Emergency payment options in China" }],
   },
   twitter: {
@@ -31,8 +32,8 @@ export default function EmergencyPage() {
       {/* M1: BreadcrumbList JSON-LD */}
       <BreadcrumbJsonLd
         items={[
-          { name: "Home", url: "https://payinchina.app" },
-          { name: "Emergency payment options", url: "https://payinchina.app/emergency" },
+          { name: "Home", url: BASE_URL },
+          { name: "Emergency payment options", url: `${BASE_URL}/emergency` },
         ]}
       />
       <Link href="/" className="text-sm text-gray-400 hover:text-gray-600 mb-4 inline-flex items-center gap-1">

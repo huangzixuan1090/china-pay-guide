@@ -4,6 +4,10 @@ import { errorEntries } from "@/data/errors";
 import { faqItems } from "@/data/faq";
 import type { Metadata } from "next";
 import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
+import JsonLd from "@/components/JsonLd";
+import SourceList from "@/components/SourceList";
+import { BASE_URL } from "@/lib/i18n";
+import { errorAppLabel } from "@/lib/errors";
 
 export async function generateStaticParams() {
   return errorEntries.map((e) => ({ slug: e.slug }));
@@ -17,13 +21,13 @@ export async function generateMetadata({
   const { slug } = await params;
   const entry = errorEntries.find((e) => e.slug === slug);
   if (!entry) return {};
-  const appLabel = entry.app === "both" ? "Alipay & WeChat Pay" : entry.app === "alipay" ? "Alipay" : "WeChat Pay";
+  const appLabel = errorAppLabel(entry.app);
   return {
     title: `"${entry.message}"`,
     description:
       entry.metaDescription ??
       `Why you see "${entry.message}" on ${appLabel} and exactly how to fix it. Verified October 2026.`,
-    alternates: { canonical: `https://payinchina.app/errors/${slug}` },
+    alternates: { canonical: `${BASE_URL}/errors/${slug}` },
     openGraph: {
       type: "article",
       title: `"${entry.message}"`,
@@ -41,8 +45,7 @@ export default async function ErrorPage({
   const entry = errorEntries.find((e) => e.slug === slug);
   if (!entry) notFound();
 
-  const appLabel =
-    entry.app === "both" ? "Alipay & WeChat Pay" : entry.app === "alipay" ? "Alipay" : "WeChat Pay";
+  const appLabel = errorAppLabel(entry.app);
 
   const appColor =
     entry.app === "alipay"
@@ -51,9 +54,14 @@ export default async function ErrorPage({
       ? "bg-green-50 text-green-700 border-green-200"
       : "bg-gray-100 text-gray-600 border-gray-200";
 
-  const related = (entry.relatedSlugs ?? [])
-    .map((s) => faqItems.find((f) => f.slug === s) ?? errorEntries.find((e) => e.slug === s))
-    .filter(Boolean) as Array<{ slug: string; question?: string; message?: string }>;
+  type RelatedItem = { kind: "faq" | "error"; slug: string; label: string };
+  const related = (entry.relatedSlugs ?? []).flatMap((s): RelatedItem[] => {
+    const faq = faqItems.find((f) => f.slug === s);
+    if (faq) return [{ kind: "faq", slug: faq.slug, label: faq.question }];
+    const error = errorEntries.find((e) => e.slug === s);
+    if (error) return [{ kind: "error", slug: error.slug, label: error.message }];
+    return [];
+  });
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -77,12 +85,12 @@ export default async function ErrorPage({
       {/* M1: BreadcrumbList JSON-LD */}
       <BreadcrumbJsonLd
         items={[
-          { name: "Home", url: "https://payinchina.app" },
-          { name: "Error & Decline Message Lookup", url: "https://payinchina.app/errors" },
-          { name: entry.message, url: `https://payinchina.app/errors/${slug}` },
+          { name: "Home", url: BASE_URL },
+          { name: "Error & Decline Message Lookup", url: `${BASE_URL}/errors` },
+          { name: entry.message, url: `${BASE_URL}/errors/${slug}` },
         ]}
       />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <JsonLd data={jsonLd} />
       <div className="max-w-2xl mx-auto px-4 py-10">
         <Link href="/errors" className="text-sm text-gray-400 hover:text-gray-600 mb-4 inline-flex items-center gap-1">
           ← All errors
@@ -128,14 +136,7 @@ export default async function ErrorPage({
         {entry.sources && entry.sources.length > 0 && (
           <div className="text-xs text-gray-500 mb-6">
             <span className="font-semibold">Sources: </span>
-            {entry.sources.map((s, i) => (
-              <span key={s.url}>
-                {i > 0 && " · "}
-                <a href={s.url} target="_blank" rel="noopener noreferrer" className="underline hover:text-gray-700">
-                  {s.label}
-                </a>
-              </span>
-            ))}
+            <SourceList sources={entry.sources} separator=" · " />
           </div>
         )}
 
@@ -145,16 +146,14 @@ export default async function ErrorPage({
             <h2 className="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-3">Related</h2>
             <div className="flex flex-col gap-2">
               {related.map((r) => {
-                const isError = "message" in r;
-                const href = isError ? `/errors/${r.slug}` : `/faq/${r.slug}`;
-                const label = isError ? r.message! : r.question!;
+                const href = r.kind === "error" ? `/errors/${r.slug}` : `/faq/${r.slug}`;
                 return (
                   <Link
-                    key={r.slug}
+                    key={`${r.kind}:${r.slug}`}
                     href={href}
                     className="text-sm text-gray-700 hover:text-gray-900 bg-white border border-gray-200 rounded-lg px-4 py-3 hover:border-gray-400 transition-colors"
                   >
-                    {label} →
+                    {r.label} →
                   </Link>
                 );
               })}

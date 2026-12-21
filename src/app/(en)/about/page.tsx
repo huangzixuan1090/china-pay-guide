@@ -1,10 +1,11 @@
 import Link from "next/link";
+import { BASE_URL } from "@/lib/i18n";
 
 export const metadata = {
   title: "About",
   description:
     "About China Pay Guide — an independent tourist-focused reference for using Alipay and WeChat Pay as a foreign visitor in China.",
-  alternates: { canonical: "https://payinchina.app/about" },
+  alternates: { canonical: `${BASE_URL}/about` },
 };
 
 export default function AboutPage() {
@@ -41,7 +42,7 @@ export default function AboutPage() {
           reports from real users encountered in the feedback widget.
         </p>
         <p className="text-sm text-gray-700 leading-relaxed">
-          Every page shows a "Last verified" date so you can tell how recently the information
+          Every page shows a &quot;Last verified&quot; date so you can tell how recently the information
           was checked. Payment app policies change without notice — if something looks out of
           date, please email us or file an issue (see below).
         </p>

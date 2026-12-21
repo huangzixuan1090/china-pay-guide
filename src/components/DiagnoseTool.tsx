@@ -1,20 +1,6 @@
 import Link from "next/link";
-import diagnosisData from "@/data/diagnosis.json";
+import { diagnosisNodes as data, nodeIdToSlug } from "@/lib/diagnosis";
 import FeedbackWidget from "./FeedbackWidget";
-
-type DiagnosisNode = {
-  id: string;
-  question?: string;
-  options?: { label: string; next: string }[];
-  isResult?: boolean;
-  title?: string;
-  cause?: string;
-  steps?: string[];
-  alternatives?: string[];
-  canonicalPath?: string;
-};
-
-const data = diagnosisData as Record<string, DiagnosisNode>;
 
 // Pure server component — no "use client", no useState.
 // Navigation is driven by the URL (?path=a,b,c) via <Link>, so every option
@@ -108,7 +94,7 @@ export default function DiagnoseTool({ path }: { path: string[] }) {
               Diagnose another issue
             </Link>
             <Link
-              href={current.canonicalPath ?? `/diagnose/${currentId.replace(/^result_/, "").replace(/_/g, "-")}`}
+              href={current.canonicalPath ?? `/diagnose/${nodeIdToSlug(currentId)}`}
               className="text-sm border border-gray-200 hover:border-gray-300 text-gray-600 px-4 py-2 rounded-lg transition-colors"
             >
               🔗 Bookmark this fix

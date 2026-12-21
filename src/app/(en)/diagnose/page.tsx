@@ -2,8 +2,8 @@ import { Suspense } from "react";
 import DiagnoseTool from "@/components/DiagnoseTool";
 import type { Metadata } from "next";
 import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
-
-const BASE_URL = "https://payinchina.app";
+import JsonLd from "@/components/JsonLd";
+import { BASE_URL } from "@/lib/i18n";
 
 // M9: noindex,follow when ?start= or ?path= params are present
 export async function generateMetadata({
@@ -73,10 +73,7 @@ export default function DiagnosePage({
   return (
     <>
       {/* M4: WebApplication JSON-LD */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(webAppJsonLd) }}
-      />
+      <JsonLd data={webAppJsonLd} />
       {/* M1: BreadcrumbList JSON-LD */}
       <BreadcrumbJsonLd
         items={[

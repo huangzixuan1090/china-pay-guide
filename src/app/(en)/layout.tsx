@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import { Geist } from "next/font/google";
 import "../globals.css";
 import NavWrapper from "@/components/NavWrapper";
+import Link from "next/link";
 import { Analytics } from "@vercel/analytics/next";
+import { BASE_URL } from "@/lib/i18n";
 
 const geist = Geist({ subsets: ["latin"], variable: "--font-geist", display: "swap" });
-
-const BASE_URL = "https://payinchina.app";
 
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
@@ -69,18 +69,18 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <div className="flex gap-8 text-sm text-white/50">
               <div className="flex flex-col gap-2">
                 <span className="text-white/20 text-xs uppercase tracking-widest mb-1">Pages</span>
-                <a href="/guides/setup" className="hover:text-white transition-colors">Setup Guide</a>
-                <a href="/diagnose" className="hover:text-white transition-colors">Diagnose</a>
-                <a href="/faq" className="hover:text-white transition-colors">FAQ</a>
-                <a href="/emergency" className="hover:text-white transition-colors">Emergency</a>
-                <a href="/fees" className="hover:text-white transition-colors">Fees &amp; Limits</a>
+                <Link href="/guides/setup" className="hover:text-white transition-colors">Setup Guide</Link>
+                <Link href="/diagnose" className="hover:text-white transition-colors">Diagnose</Link>
+                <Link href="/faq" className="hover:text-white transition-colors">FAQ</Link>
+                <Link href="/emergency" className="hover:text-white transition-colors">Emergency</Link>
+                <Link href="/fees" className="hover:text-white transition-colors">Fees &amp; Limits</Link>
               </div>
               <div className="flex flex-col gap-2">
                 <span className="text-white/20 text-xs uppercase tracking-widest mb-1">Site</span>
-                <a href="/about" className="hover:text-white transition-colors">About</a>
-                <a href="/contact" className="hover:text-white transition-colors">Contact</a>
-                <a href="/terms" className="hover:text-white transition-colors">Terms</a>
-                <a href="/privacy" className="hover:text-white transition-colors">Privacy</a>
+                <Link href="/about" className="hover:text-white transition-colors">About</Link>
+                <Link href="/contact" className="hover:text-white transition-colors">Contact</Link>
+                <Link href="/terms" className="hover:text-white transition-colors">Terms</Link>
+                <Link href="/privacy" className="hover:text-white transition-colors">Privacy</Link>
               </div>
             </div>
           </div>

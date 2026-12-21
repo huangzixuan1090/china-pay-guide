@@ -4,8 +4,9 @@
 // sources; drop any sentence that has no official English primary source
 // rather than "localising" it with new claims.
 import type { PilotPath } from "@/lib/i18n";
+import type { Source } from "@/data/types";
 
-export type Source = { label: string; url: string };
+export type { Source } from "@/data/types";
 
 export const SOURCES = {
   NIA_GUIDE: {

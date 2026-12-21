@@ -1,14 +1,9 @@
 import { MetadataRoute } from "next";
 import { faqItems } from "@/data/faq";
 import { errorEntries } from "@/data/errors";
-import diagnosisData from "@/data/diagnosis.json";
-import { PILOT_PATHS, TRANSLATED_LOCALES, LOCALE_LASTMOD, hreflangFor, localePath } from "@/lib/i18n";
+import { diagnosisNodes, nodeIdToSlug } from "@/lib/diagnosis";
+import { absolute, PILOT_PATHS, TRANSLATED_LOCALES, LOCALE_LASTMOD, hreflangFor, localePath } from "@/lib/i18n";
 import { REDIRECTED_PATHS } from "@/lib/content-redirects";
-
-const BASE_URL = "https://payinchina.app";
-
-type DiagnosisNode = { id: string; isResult?: boolean; lastModified?: string };
-const diagnosis = diagnosisData as Record<string, DiagnosisNode>;
 
 // Last-modified dates derived from git history of the source file or data
 // that generates each route. Pages edited in the 2026-11-14 branch use that
@@ -90,7 +85,7 @@ function lastmod(value: string): Date {
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes: MetadataRoute.Sitemap = Object.entries(STATIC_LASTMOD).map(
     ([path, date]) => ({
-      url: path === "/" ? BASE_URL : `${BASE_URL}${path}`,
+      url: absolute(path),
       lastModified: lastmod(date),
       changeFrequency: "monthly" as const,
       priority:
@@ -104,7 +99,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   );
 
   const faqRoutes: MetadataRoute.Sitemap = faqItems.map((item) => ({
-    url: `${BASE_URL}/faq/${item.slug}`,
+    url: absolute(`/faq/${item.slug}`),
     lastModified: lastmod(
       requireIsoDate(
         isIsoDate(item.lastVerified) ? item.lastVerified : FAQ_LASTMOD[item.slug],
@@ -116,7 +111,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }));
 
   const errorRoutes: MetadataRoute.Sitemap = errorEntries.map((item) => ({
-    url: `${BASE_URL}/errors/${item.slug}`,
+    url: absolute(`/errors/${item.slug}`),
     lastModified: lastmod(
       isIsoDate(item.lastVerified) && item.lastVerified > ERROR_TITLE_SUFFIX_UPDATED
         ? item.lastVerified
@@ -129,15 +124,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Exclude /diagnose/test from the sitemap — "result_test" is the "ready to
   // test your setup" leaf node, not a standalone guide. The page stays live
   // and reachable via the interactive tool, but is noindex.
-  const diagnoseResultRoutes: MetadataRoute.Sitemap = Object.values(diagnosis)
+  const diagnoseResultRoutes: MetadataRoute.Sitemap = Object.values(diagnosisNodes)
     .filter((n) => n.isResult && n.id !== "result_test")
     .map((n) => {
-      const path = `/diagnose/${n.id.replace(/^result_/, "").replace(/_/g, "-")}`;
+      const path = `/diagnose/${nodeIdToSlug(n.id)}`;
       return { path, n };
     })
     .filter(({ path }) => !REDIRECTED_PATHS.has(path))
     .map(({ path, n }) => ({
-      url: `${BASE_URL}${path}`,
+      url: absolute(path),
       lastModified: lastmod(
         requireIsoDate(
           isIsoDate(n.lastModified) ? n.lastModified : DIAGNOSE_LASTMOD[n.id],
@@ -151,7 +146,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Translation pilot: only the translated pages, each with its hreflang set.
   const translatedRoutes: MetadataRoute.Sitemap = TRANSLATED_LOCALES.flatMap((locale) =>
     PILOT_PATHS.map((enPath) => ({
-      url: `${BASE_URL}${localePath(enPath, locale)}`,
+      url: absolute(localePath(enPath, locale)),
       lastModified: lastmod(LOCALE_LASTMOD[locale]),
       changeFrequency: "monthly" as const,
       priority: 0.6,

@@ -1,7 +1,7 @@
 // Metadata helpers for the translated pilot pages.
 import type { Metadata } from "next";
 import { CONTENT } from "@/data/i18n";
-import { absolute, hreflangFor, localePath, type PilotPath, type TranslatedLocale } from "@/lib/i18n";
+import { BASE_URL, absolute, hreflangFor, localePath, type PilotPath, type TranslatedLocale } from "@/lib/i18n";
 
 export const OG_LOCALE: Record<TranslatedLocale, string> = {
   "zh-Hant": "zh_TW",
@@ -17,7 +17,7 @@ const DEFAULT_TITLE: Record<TranslatedLocale, string> = {
 
 export function layoutMetadata(locale: TranslatedLocale): Metadata {
   return {
-    metadataBase: new URL("https://payinchina.app"),
+    metadataBase: new URL(BASE_URL),
     title: { default: DEFAULT_TITLE[locale], template: "%s — China Pay Guide" },
     authors: [{ name: "China Pay Guide" }],
     openGraph: {

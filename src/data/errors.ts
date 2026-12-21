@@ -1,3 +1,5 @@
+import type { Source } from "@/data/types";
+
 export interface ErrorEntry {
   slug: string;
   errorCode?: string;
@@ -9,7 +11,7 @@ export interface ErrorEntry {
   relatedSlugs?: string[];
   lastVerified: string;
   metaDescription?: string;
-  sources?: { label: string; url: string }[];
+  sources?: Source[];
 }
 
 export const ERROR_CATEGORIES = [

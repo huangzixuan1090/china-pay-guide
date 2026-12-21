@@ -1,4 +1,4 @@
-import type { Source } from "@/data/i18n/types";
+import type { Source } from "@/data/types";
 
 export default function SourceList({ sources, separator }: { sources: Source[]; separator: string }) {
   return (

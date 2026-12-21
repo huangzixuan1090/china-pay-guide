@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { faqItems, FAQ_CATEGORIES } from "@/data/faq";
 import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
+import JsonLd from "@/components/JsonLd";
+import { BASE_URL } from "@/lib/i18n";
 
 export const metadata = {
   // H6: title without duplicate suffix (template appends " — China Pay Guide")
@@ -8,13 +10,13 @@ export const metadata = {
   // H7: expanded to 150-160 chars
   description:
     "Alipay and WeChat Pay questions for tourists in China, by topic: card linking, account restrictions, fees, setup steps, and common payment failures.",
-  alternates: { canonical: "https://payinchina.app/faq" },
+  alternates: { canonical: `${BASE_URL}/faq` },
   // H9: page-level OG/Twitter
   openGraph: {
     title: "Alipay & WeChat Pay FAQ for China Tourists — China Pay Guide",
     description:
       "Alipay and WeChat Pay questions for tourists in China, by topic: card linking, account restrictions, fees, setup steps, and common payment failures.",
-    url: "https://payinchina.app/faq",
+    url: `${BASE_URL}/faq`,
     images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "China Pay Guide FAQ" }],
   },
   twitter: {
@@ -45,14 +47,11 @@ export default function FaqPage() {
       {/* M1: BreadcrumbList JSON-LD */}
       <BreadcrumbJsonLd
         items={[
-          { name: "Home", url: "https://payinchina.app" },
-          { name: "FAQ", url: "https://payinchina.app/faq" },
+          { name: "Home", url: BASE_URL },
+          { name: "FAQ", url: `${BASE_URL}/faq` },
         ]}
       />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqPageJsonLd) }}
-      />
+      <JsonLd data={faqPageJsonLd} />
       {/* H8: keyword-rich H1 */}
       <h1 className="text-2xl font-bold text-gray-900 mb-1">Alipay &amp; WeChat Pay FAQ for Tourists in China</h1>
       {/* M7: visible last-updated date */}

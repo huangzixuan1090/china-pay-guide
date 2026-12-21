@@ -1,13 +1,14 @@
 import Link from "next/link";
 import { errorEntries } from "@/data/errors";
 import LangSwitch from "@/components/LangSwitch";
-import { hreflangFor } from "@/lib/i18n";
+import JsonLd from "@/components/JsonLd";
+import { BASE_URL, hreflangFor } from "@/lib/i18n";
 
 export const metadata = {
   title: "Alipay & WeChat Pay for Tourists in China — China Pay Guide",
   description:
     "Fix Alipay payment failures, link your foreign card, and set up WeChat Pay step by step. Free interactive diagnosis tool for foreign visitors.",
-  alternates: { canonical: "https://payinchina.app", languages: hreflangFor("/") },
+  alternates: { canonical: BASE_URL, languages: hreflangFor("/") },
 };
 
 const scenarios = [
@@ -77,19 +78,19 @@ const quickLinks = [
 const webPageJsonLd = {
   "@context": "https://schema.org",
   "@type": "WebPage",
-  url: "https://payinchina.app/",
+  url: `${BASE_URL}/`,
   name: "China Pay Guide — Alipay & WeChat Pay for Tourists",
   description:
     "Interactive troubleshooting and setup guides for Alipay and WeChat Pay as a foreign visitor in China.",
   inLanguage: "en",
-  isPartOf: { "@type": "WebSite", url: "https://payinchina.app/" },
+  isPartOf: { "@type": "WebSite", url: `${BASE_URL}/` },
 };
 
 // H4: WebSite + Organization schema
 const webSiteJsonLd = {
   "@context": "https://schema.org",
   "@type": "WebSite",
-  url: "https://payinchina.app/",
+  url: `${BASE_URL}/`,
   name: "China Pay Guide",
   description:
     "Independent diagnostic guide for Alipay and WeChat Pay for foreign tourists in China.",
@@ -97,7 +98,7 @@ const webSiteJsonLd = {
   publisher: {
     "@type": "Organization",
     name: "China Pay Guide",
-    url: "https://payinchina.app/",
+    url: `${BASE_URL}/`,
     description: "Not affiliated with Alipay or WeChat Pay.",
   },
 };
@@ -105,14 +106,8 @@ const webSiteJsonLd = {
 export default function HomePage() {
   return (
     <div className="bg-[#f5f5f2]">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageJsonLd) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(webSiteJsonLd) }}
-      />
+      <JsonLd data={webPageJsonLd} />
+      <JsonLd data={webSiteJsonLd} />
 
       {/* ── Hero ── */}
       <section

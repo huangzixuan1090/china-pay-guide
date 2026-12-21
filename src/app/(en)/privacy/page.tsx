@@ -1,10 +1,11 @@
 import Link from "next/link";
+import { BASE_URL } from "@/lib/i18n";
 
 export const metadata = {
   title: "Privacy Policy",
   description:
     "Privacy policy for China Pay Guide — what data is collected, how it is used, and your rights.",
-  alternates: { canonical: "https://payinchina.app/privacy" },
+  alternates: { canonical: `${BASE_URL}/privacy` },
 };
 
 export default function PrivacyPage() {
@@ -50,7 +51,7 @@ export default function PrivacyPage() {
           Feedback widget
         </h2>
         <p className="text-sm text-gray-700 leading-relaxed mb-3">
-          Some pages show a "Did this answer your question?" widget. If you interact with it,
+          Some pages show a &quot;Did this answer your question?&quot; widget. If you interact with it,
           the following is recorded server-side:
         </p>
         <ul className="text-sm text-gray-700 leading-relaxed list-disc list-inside mb-3 space-y-1">
@@ -68,7 +69,7 @@ export default function PrivacyPage() {
         <p className="text-sm text-gray-700 leading-relaxed mb-3">
           A first-party browser cookie named{" "}
           <code className="bg-gray-100 px-1 rounded text-xs">fb_[page-id]</code> is set after
-          you submit feedback. Its only purpose is to show a "thanks" state instead of the
+          you submit feedback. Its only purpose is to show a &quot;thanks&quot; state instead of the
           voting widget on your next visit. It expires after 30 days and contains no personal
           data. No third-party cookie is set by this widget.
         </p>
@@ -111,7 +112,7 @@ export default function PrivacyPage() {
         </h2>
         <p className="text-sm text-gray-700 leading-relaxed">
           Some pages contain links to external sites. When you follow an
-          external link you leave this site, and the third party's own privacy policy applies.
+          external link you leave this site, and the third party&apos;s own privacy policy applies.
           This site has no control over, and accepts no responsibility for, the content or
           privacy practices of any linked external site.
         </p>
@@ -166,7 +167,7 @@ export default function PrivacyPage() {
 
       <div className="bg-amber-50 border border-amber-200 rounded-xl px-5 py-4 text-sm text-amber-900">
         <strong>Changes to this policy.</strong> If we add new data collection to the site, this
-        page will be updated before the change goes live. The "Last updated" date at the top
+        page will be updated before the change goes live. The &quot;Last updated&quot; date at the top
         reflects when the policy was last revised.
       </div>
     </div>

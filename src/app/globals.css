@@ -2,10 +2,6 @@
 
 @theme inline {
   --font-sans: var(--font-geist);
-  --color-lime: #c8ff00;
-  --color-lime-dark: #a8d800;
-  --color-hero-from: #0a1a1a;
-  --color-hero-to: #0d2b1e;
 }
 
 html {

@@ -1,7 +1,6 @@
 import Link from "next/link";
 import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
-
-const BASE_URL = "https://payinchina.app";
+import { BASE_URL } from "@/lib/i18n";
 
 export const metadata = {
   title: "Terms of Use",
@@ -92,7 +91,7 @@ export default function TermsPage() {
           Changes to these terms
         </h2>
         <p className="text-sm text-gray-700 leading-relaxed">
-          These terms may be updated from time to time. The "Last updated" date at the top of this
+          These terms may be updated from time to time. The &quot;Last updated&quot; date at the top of this
           page reflects when they were last revised. Continued use of the site after an update
           constitutes acceptance of the revised terms.
         </p>

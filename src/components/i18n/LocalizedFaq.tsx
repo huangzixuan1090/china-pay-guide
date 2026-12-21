@@ -2,7 +2,8 @@
 import Link from "next/link";
 import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import LangSwitch from "@/components/LangSwitch";
-import SourceList from "./SourceList";
+import SourceList from "@/components/SourceList";
+import JsonLd from "@/components/JsonLd";
 import { CONTENT } from "@/data/i18n";
 import { BASE_URL, absolute, localePath, type TranslatedLocale } from "@/lib/i18n";
 
@@ -29,7 +30,7 @@ export default function LocalizedFaq({ locale }: { locale: TranslatedLocale }) {
           { name: item.question, url },
         ]}
       />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }} />
+      <JsonLd data={articleJsonLd} />
       <Link href={home} className="text-sm text-gray-400 hover:text-gray-600 mb-4 inline-flex items-center gap-1">
         {ui.back}
       </Link>

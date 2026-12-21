@@ -1,3 +1,5 @@
+import type { Source } from "@/data/types";
+
 export interface FaqItem {
   slug: string;
   question: string;
@@ -9,7 +11,7 @@ export interface FaqItem {
   relatedLinks?: { href: string; label: string }[];
   metaDescription?: string;
   lastVerified: string;
-  sources?: { label: string; url: string }[];
+  sources?: Source[];
 }
 
 export const FAQ_CATEGORIES = [

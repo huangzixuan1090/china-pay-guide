@@ -1,36 +1,30 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# China Pay Guide
 
-## Getting Started
+Source for [payinchina.app](https://payinchina.app), an independent guide for foreign visitors using Alipay and WeChat Pay in mainland China. The site includes an interactive diagnosis tool, error-message lookup, setup guide, fees and limits reference, and a translation pilot for 繁體中文, 日本語, and 한국어.
 
-First, run the development server:
+## Development
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm ci
+npm run dev      # local development server
+npm run lint     # ESLint
+npm run build    # production build
+npm run start    # serve the production build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Project structure
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- `src/app/(en)/` — English pages (home, diagnosis tool, FAQ, error lookup, guides, fees, emergency, legal pages).
+- `src/app/(zh-hant|ja|ko)/` — translated pilot routes for the four paths listed in `PILOT_PATHS` in `src/lib/i18n.ts`.
+- `src/components/` — shared UI components, including translated-page components under `src/components/i18n/`.
+- `src/data/` — FAQ/error content, diagnosis decision tree (`diagnosis.json`), and translated copy.
+- `src/lib/` — i18n/locale helpers, diagnosis helpers, metadata helpers, and redirect definitions.
+- `src/app/sitemap.ts`, `src/app/robots.ts`, `next.config.ts` — sitemap, robots, redirects, and security headers.
+- `public/` — static assets, `llms.txt`, and `ai-catalog.json`.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Content and data notes
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Source citations and visible factual copy are kept in the data/page files; factual edits should be verified against official English sources.
+- Redirects are defined in `src/lib/content-redirects.ts` and `next.config.ts`.
+- The diagnosis tool is URL-driven (`/diagnose?path=...`), so navigation works without client-side JavaScript.
+- Feedback is best-effort and stored as JSON lines; see `src/app/actions/feedback.ts` and the privacy policy.

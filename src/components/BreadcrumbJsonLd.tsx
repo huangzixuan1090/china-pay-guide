@@ -1,3 +1,5 @@
+import JsonLd from "@/components/JsonLd";
+
 type BreadcrumbItem = { name: string; url: string };
 
 export default function BreadcrumbJsonLd({ items }: { items: BreadcrumbItem[] }) {
@@ -11,10 +13,5 @@ export default function BreadcrumbJsonLd({ items }: { items: BreadcrumbItem[] })
       item: item.url,
     })),
   };
-  return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
-    />
-  );
+  return <JsonLd data={schema} />;
 }

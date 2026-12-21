@@ -1,7 +1,7 @@
 import Link from "next/link";
 import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
-
-const BASE_URL = "https://payinchina.app";
+import JsonLd from "@/components/JsonLd";
+import { BASE_URL } from "@/lib/i18n";
 
 export const metadata = {
   // H6: keyword-rich title, ~67 chars with template suffix
@@ -9,13 +9,13 @@ export const metadata = {
   // H7: expanded to ~158 chars
   description:
     "How to set up Alipay and WeChat Pay for your China trip: verify your passport, enable 3D Secure on your card, and do a test payment before you fly.",
-  alternates: { canonical: "https://payinchina.app/guides/setup" },
+  alternates: { canonical: `${BASE_URL}/guides/setup` },
   // H9: page-level OG/Twitter
   openGraph: {
     title: "Set Up Alipay & WeChat Pay Before Your China Trip — China Pay Guide",
     description:
       "How to set up Alipay and WeChat Pay for your China trip: verify your passport, enable 3D Secure on your card, and do a test payment before you fly.",
-    url: "https://payinchina.app/guides/setup",
+    url: `${BASE_URL}/guides/setup`,
     images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Set Up Alipay & WeChat Pay Before Your China Trip" }],
   },
   twitter: {
@@ -58,10 +58,7 @@ export default function SetupGuidePage() {
         ]}
       />
       {/* M3: Article schema */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
-      />
+      <JsonLd data={articleJsonLd} />
       <Link href="/" className="text-sm text-gray-400 hover:text-gray-600 mb-4 inline-flex items-center gap-1">
         ← Home
       </Link>

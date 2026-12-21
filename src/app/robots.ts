@@ -1,4 +1,5 @@
 import { MetadataRoute } from "next";
+import { BASE_URL } from "@/lib/i18n";
 
 export default function robots(): MetadataRoute.Robots {
   // M6: explicit Allow for major AI/search bots so their directives are unambiguous
@@ -17,6 +18,6 @@ export default function robots(): MetadataRoute.Robots {
       { userAgent: "*", allow: "/" },
       ...aiBots.map((bot) => ({ userAgent: bot, allow: "/" })),
     ],
-    sitemap: "https://payinchina.app/sitemap.xml",
+    sitemap: `${BASE_URL}/sitemap.xml`,
   };
 }
